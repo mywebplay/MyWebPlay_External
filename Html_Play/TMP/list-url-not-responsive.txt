@@ -11,3 +11,4 @@
 /play-karaoke-2
 /karaoke
 /get-stoducu-document
+/Admin/DownloadContentPrivateFileAdmin
