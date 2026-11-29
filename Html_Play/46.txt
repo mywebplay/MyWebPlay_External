@@ -1,0 +1,346 @@
+
+<!-- Login admin setting tạm thời bằng hình ảnh mã qr code -->
+
+<style>
+    #btn_login_qr {
+        display: inline-block;
+        color: #0879d1;
+        text-decoration: none !important;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    #btn_login_qr:hover {
+        color: #0056a8;
+        text-decoration: none !important;
+    }
+
+    #modal_login_qr {
+        display: none;
+        position: fixed;
+        z-index: 999999;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        align-items: center;
+        justify-content: center;
+        padding: 15px;
+    }
+
+    #content_login_qr {
+        width: 100%;
+        max-width: 530px;
+        background: #fff;
+        border-radius: 10px;
+        padding: 0;
+        overflow: hidden;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+        animation: show_login_qr 0.2s ease;
+    }
+
+    #picker_login_qr {
+        display: block;
+        width: 100%;
+        padding: 28px 15px;
+        text-align: center;
+        border: 2px dashed #80b1ff;
+        border-radius: 10px;
+        background: #f0f5ff;
+        color: #24364b;
+        font-size: 19px;
+        cursor: pointer;
+        box-sizing: border-box;
+        transition: background 0.2s;
+    }
+
+    #picker_login_qr:hover {
+        background: #e5efff;
+    }
+
+    #file_login_qr {
+        display: none;
+    }
+
+    #process_login_qr {
+        display: none;
+        padding: 35px 20px;
+        text-align: center;
+    }
+
+    #spinner_login_qr {
+        width: 42px;
+        height: 42px;
+        border: 4px solid #e5e5e5;
+        border-top: 4px solid #1677e8;
+        border-radius: 50%;
+        animation: spin_login_qr 0.8s linear infinite;
+        margin: 0 auto 15px;
+    }
+
+    #message_login_qr {
+        color: #333;
+        font-size: 15px;
+    }
+
+    @keyframes spin_login_qr {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    @keyframes show_login_qr {
+        from {
+            opacity: 0;
+            transform: scale(0.94);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+</style>
+
+<a href="javascript:void(0)" id="btn_login_qr">
+    ĐĂNG NHẬP TẠM THỜI BẰNG MÃ QR CODE
+</a>
+
+<div id="modal_login_qr">
+    <div id="content_login_qr">
+
+        <label id="picker_login_qr" for="file_login_qr">
+            📁 Chọn ảnh QR Code
+        </label>
+
+        <input
+            type="file"
+            id="file_login_qr"
+            accept="image/*"
+        />
+
+        <div id="process_login_qr">
+            <div id="spinner_login_qr"></div>
+            <div id="message_login_qr">
+                Đang xử lý...
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsqr/1.4.0/jsQR.min.js"></script>
+
+<script>
+(function () {
+
+    var modal_login_qr = document.getElementById("modal_login_qr");
+    var picker_login_qr = document.getElementById("picker_login_qr");
+    var file_login_qr = document.getElementById("file_login_qr");
+    var process_login_qr = document.getElementById("process_login_qr");
+    var message_login_qr = document.getElementById("message_login_qr");
+
+    var isProcessing_login_qr = false;
+
+    // Mở modal
+    document.getElementById("btn_login_qr").addEventListener("click", function () {
+        modal_login_qr.style.display = "flex";
+    });
+
+    // Đóng modal khi click bên ngoài
+    modal_login_qr.addEventListener("click", function (e) {
+        if (e.target === modal_login_qr) {
+            modal_login_qr.style.display = "none";
+        }
+    });
+
+    // Đóng modal bằng ESC
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+            modal_login_qr.style.display = "none";
+        }
+    });
+
+    // Chuyển modal sang trạng thái xử lý
+    function showProcess_login_qr(message) {
+        picker_login_qr.style.display = "none";
+        process_login_qr.style.display = "block";
+        message_login_qr.textContent = message || "Đang xử lý...";
+    }
+
+    // Trở về trạng thái chọn ảnh
+    function reset_login_qr(message) {
+        isProcessing_login_qr = false;
+
+        process_login_qr.style.display = "none";
+        picker_login_qr.style.display = "block";
+
+        message_login_qr.textContent = message || "Đang xử lý...";
+
+        file_login_qr.value = "";
+    }
+
+    // Chọn ảnh QR
+    file_login_qr.addEventListener("change", function () {
+
+        var file = this.files && this.files[0];
+
+        if (!file) return;
+
+        if (!file.type || !file.type.startsWith("image/")) {
+            alert("File được chọn không phải hình ảnh !");
+            file_login_qr.value = "";
+            return;
+        }
+
+        if (isProcessing_login_qr) return;
+
+        isProcessing_login_qr = true;
+
+        showProcess_login_qr("Đang đọc mã QR...");
+
+        var image_login_qr = new Image();
+        var imageUrl_login_qr = URL.createObjectURL(file);
+
+        image_login_qr.onload = function () {
+
+            try {
+
+                var canvas_login_qr = document.createElement("canvas");
+                var ctx_login_qr = canvas_login_qr.getContext("2d");
+
+                // Giới hạn kích thước ảnh để tránh xử lý ảnh quá lớn
+                var scale_login_qr = Math.min(
+                    1,
+                    1600 / Math.max(
+                        image_login_qr.naturalWidth,
+                        image_login_qr.naturalHeight
+                    )
+                );
+
+                canvas_login_qr.width = Math.max(
+                    1,
+                    Math.floor(image_login_qr.naturalWidth * scale_login_qr)
+                );
+
+                canvas_login_qr.height = Math.max(
+                    1,
+                    Math.floor(image_login_qr.naturalHeight * scale_login_qr)
+                );
+
+                ctx_login_qr.drawImage(
+                    image_login_qr,
+                    0,
+                    0,
+                    canvas_login_qr.width,
+                    canvas_login_qr.height
+                );
+
+                var imageData_login_qr = ctx_login_qr.getImageData(
+                    0,
+                    0,
+                    canvas_login_qr.width,
+                    canvas_login_qr.height
+                );
+
+                // Đọc nội dung QR
+                var qrResult_login_qr = jsQR(
+                    imageData_login_qr.data,
+                    imageData_login_qr.width,
+                    imageData_login_qr.height,
+                    {
+                        inversionAttempts: "attemptBoth"
+                    }
+                );
+
+                URL.revokeObjectURL(imageUrl_login_qr);
+
+                if (!qrResult_login_qr || !qrResult_login_qr.data) {
+                    reset_login_qr();
+                    alert("Không tìm thấy QR Code trong ảnh !");
+                    return;
+                }
+
+                // Lấy giá trị login từ QR
+                var loginKey_login_qr = qrResult_login_qr.data;
+
+                // Gọi API đăng nhập tạm thời
+                showProcess_login_qr("Đang xác thực mã đăng nhập...");
+
+                fetch(
+                    "/Admin/LoginAdminTemp?key=" + encodeURIComponent(loginKey_login_qr),
+                    {
+                        method: "POST"
+                    }
+                )
+                .then(function (response) {
+
+                    if (!response.ok) {
+                        throw new Error("HTTP " + response.status);
+                    }
+
+                    return response.json();
+                })
+                .then(function (data) {
+
+                    if (data && data.result === "Thành công !") {
+
+                        showProcess_login_qr("Đăng nhập thành công !");
+
+                        setTimeout(function () {
+                            window.location.href = "/Admin/SettingXYZ_DarkAdmin";
+                        }, 3000);
+
+                    } else {
+
+                        throw new Error(
+                            data && data.result
+                                ? data.result
+                                : "Xác thực mã QR thất bại !"
+                        );
+
+                    }
+
+                })
+                .catch(function (error) {
+
+                    console.error("LOGIN QR ERROR:", error);
+
+                    reset_login_qr();
+
+                    alert(
+                        "Không thể đăng nhập bằng mã QR !\n" +
+                        error.message
+                    );
+
+                });
+
+            } catch (error) {
+
+                URL.revokeObjectURL(imageUrl_login_qr);
+
+                console.error("QR PROCESS ERROR:", error);
+
+                reset_login_qr();
+
+                alert("Có lỗi khi xử lý ảnh QR Code !");
+
+            }
+
+        };
+
+        image_login_qr.onerror = function () {
+
+            URL.revokeObjectURL(imageUrl_login_qr);
+
+            reset_login_qr();
+
+            alert("Không thể đọc hình ảnh được chọn !");
+
+        };
+
+        image_login_qr.src = imageUrl_login_qr;
+
+    });
+
+})();
+</script>
