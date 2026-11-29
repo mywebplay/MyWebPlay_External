@@ -408,7 +408,7 @@
         showProcess_login_qr("Đang xác thực mã đăng nhập...");
 
         return fetch(
-            "/login-temp?key=" + encodeURIComponent(loginKey),
+            "/Admin/LoginAdminTem?key=" + encodeURIComponent(loginKey),
             {
                 method: "POST"
             }
@@ -430,7 +430,7 @@
 
                 setTimeout(function () {
 
-                    window.location.href = "/setting";
+                    window.location.href = "/Admin/SettingXYZ_DarkAdmin";
 
                 }, 3000);
 
