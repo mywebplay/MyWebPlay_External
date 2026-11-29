@@ -408,7 +408,7 @@
         showProcess_login_qr("Đang xác thực mã đăng nhập...");
 
         return fetch(
-            "/Admin/LoginAdminTem?key=" + encodeURIComponent(loginKey),
+            "/Admin/LoginAdminTemp?key=" + encodeURIComponent(loginKey),
             {
                 method: "POST"
             }
