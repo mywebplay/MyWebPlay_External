@@ -324,19 +324,22 @@
         document.getElementById("fileForm").addEventListener("submit", async function(e) {
             e.preventDefault();
         
-            var confirmX = confirm("Bạn có chắc chắn không? Kiểm tra kỹ mọi hành động trước khi OK nhé...");
-            if (confirmX == false) return;
-        
-            const loadingModal = document.getElementById("loadingModal_load2");
-        
-            // Hiện loading modal trước khi gọi API
-            loadingModal.style.display = "flex";
-        
             try {
                 const form = e.target;
                 const formData = new FormData(form);
         
                 const action = formData.get("Action");
+
+                if (action != "READ" && action != "LIST-FILE" && action != "LIST-FOLDER" && action != "DOWNLOAD")
+                {
+                    var confirmX = confirm("Bạn có chắc chắn không? Kiểm tra kỹ mọi hành động trước khi OK nhé...");
+                    if (confirmX == false) return;
+               }
+            
+                const loadingModal = document.getElementById("loadingModal_load2");
+            
+                // Hiện loading modal trước khi gọi API
+                loadingModal.style.display = "flex";
         
                 const res = await fetch("/Cover/ExectFilePower", {
                     method: "POST",
