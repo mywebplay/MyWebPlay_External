@@ -641,4 +641,10 @@ var seeTitleData = [
         NguyenNhan: "Khi IP đột ngột bị thay đổi thì chưa gọi API đến trang sub để lấy/kiểm tra thông tin IP mà vẫn dùng lại session cũ.",
         GiaiPhap: null
     },
+    {
+        Index: 150,
+        Status: "FIXED",
+        NguyenNhan: null,
+        GiaiPhap: null
+    },
 ];
