@@ -647,4 +647,16 @@ var seeTitleData = [
         NguyenNhan: null,
         GiaiPhap: null
     },
+    {
+        Index: 153,
+        Status: "PART",
+        NguyenNhan: null,
+        GiaiPhap: null
+    },
+    {
+        Index: 154,
+        Status: "TRICK",
+        NguyenNhan: null,
+        GiaiPhap: null
+    },
 ];
