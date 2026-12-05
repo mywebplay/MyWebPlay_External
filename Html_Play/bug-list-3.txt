@@ -651,7 +651,7 @@ var seeTitleData = [
         Index: 153,
         Status: "PART",
         NguyenNhan: null,
-        GiaiPhap: null
+        GiaiPhap: "[Temp Note] Hiện tại chỉ fix bug mục số 1 trong mô tả, chưa fix bug mục số 2."
     },
     {
         Index: 154,
