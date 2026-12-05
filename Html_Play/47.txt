@@ -1,0 +1,20 @@
+<!-- Xóa param welcome khỏi thanh địa chỉ URL mà không reload trang (sau khi Welcome UI) -->
+<script>
+(function () {
+    try {
+        var url = new URL(window.location.href);
+
+        if (url.searchParams.has("welcome")) {
+            url.searchParams.delete("welcome");
+
+            window.history.replaceState(
+                window.history.state,
+                "",
+                url.pathname + url.search + url.hash
+            );
+        }
+    } catch (e) {
+        // Bỏ qua nếu URL không hợp lệ hoặc trình duyệt không hỗ trợ.
+    }
+})();
+</script>
