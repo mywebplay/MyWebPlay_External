@@ -1,372 +1,311 @@
 <!-- Layout mùa giáng sinh -->
+<div id="mwp_hp_xmas_20261205_d92a7c41e8b64f30_root">
+    <canvas id="mwp_hp_xmas_20261205_d92a7c41e8b64f30_snow"></canvas>
 
-<!-- MYWEBPLAY CHRISTMAS OVERLAY 3.0 -->
-<meta name="robots" content="noindex,nofollow">
+    <div class="mwp_hp_xmas_20261205_d92a7c41e8b64f30_moon"></div>
 
-<div id="mwp_hp_xmas_20261205_b71e93c82a6d4f50_root">
-
-    <canvas id="mwp_hp_xmas_20261205_b71e93c82a6d4f50_snow"></canvas>
-
-    <!-- Ánh sáng nền -->
-    <div class="mwp_hp_xmas_20261205_b71e93c82a6d4f50_ambient"></div>
-
-    <!-- Trăng tròn -->
-    <div class="mwp_hp_xmas_20261205_b71e93c82a6d4f50_moon"></div>
-
-    <!-- Sao -->
-    <div class="mwp_hp_xmas_20261205_b71e93c82a6d4f50_stars">
+    <div class="mwp_hp_xmas_20261205_d92a7c41e8b64f30_stars">
         <span>✦</span><span>✧</span><span>✦</span>
         <span>✧</span><span>✦</span><span>✧</span>
-        <span>✦</span><span>✧</span><span>✦</span>
     </div>
 
-    <!-- Lời chúc -->
-    <div class="mwp_hp_xmas_20261205_b71e93c82a6d4f50_greeting">
-        <div class="mwp_hp_xmas_20261205_b71e93c82a6d4f50_title">
-            MERRY CHRISTMAS
-        </div>
-        <div class="mwp_hp_xmas_20261205_b71e93c82a6d4f50_subtitle">
+    <div class="mwp_hp_xmas_20261205_d92a7c41e8b64f30_greeting">
+        <div class="mwp_hp_xmas_20261205_d92a7c41e8b64f30_title">MERRY CHRISTMAS</div>
+        <div class="mwp_hp_xmas_20261205_d92a7c41e8b64f30_subtitle">
             ✨ Wishing You A Magical Christmas ✨
         </div>
     </div>
 
-    <!-- Đoàn tuần lộc và xe Noel -->
-    <div class="mwp_hp_xmas_20261205_b71e93c82a6d4f50_flying">
-
-        <svg viewBox="0 0 1120 260"
-             xmlns="http://www.w3.org/2000/svg"
-             aria-label="Santa Claus and five reindeer">
+    <!-- ĐÀN TUẦN LỘC KÉO XE NOEL -->
+    <div class="mwp_hp_xmas_20261205_d92a7c41e8b64f30_flying">
+        <svg viewBox="0 0 1100 250" xmlns="http://www.w3.org/2000/svg">
 
             <defs>
-                <linearGradient id="mwp_hp_xmas_20261205_b71e93c82a6d4f50_deercoat" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#c38b58"/>
-                    <stop offset="100%" stop-color="#70452d"/>
+                <linearGradient id="mwp_hp_xmas_20261205_d92a7c41e8b64f30_deercoat" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#c99460"/>
+                    <stop offset="100%" stop-color="#80502f"/>
                 </linearGradient>
 
-                <linearGradient id="mwp_hp_xmas_20261205_b71e93c82a6d4f50_sleighred" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#d94b50"/>
-                    <stop offset="100%" stop-color="#791222"/>
+                <linearGradient id="mwp_hp_xmas_20261205_d92a7c41e8b64f30_sleigh" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#d84a50"/>
+                    <stop offset="100%" stop-color="#801629"/>
                 </linearGradient>
 
-                <linearGradient id="mwp_hp_xmas_20261205_b71e93c82a6d4f50_gold" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#fff1b0"/>
-                    <stop offset="100%" stop-color="#c48d35"/>
-                </linearGradient>
-
-                <!-- Một tuần lộc hướng sang phải -->
-                <g id="mwp_hp_xmas_20261205_b71e93c82a6d4f50_deer">
+                <!-- Tuần lộc quay đầu sang trái, bay trên không -->
+                <g id="mwp_hp_xmas_20261205_d92a7c41e8b64f30_deer">
 
                     <!-- Đuôi -->
-                    <path d="M12 104 Q-2 95 2 112"
-                          fill="none" stroke="#8e5837" stroke-width="5"
+                    <path d="M132 91 Q147 82 151 95"
+                          fill="none" stroke="#80502f" stroke-width="5"
                           stroke-linecap="round"/>
 
                     <!-- Thân -->
-                    <ellipse cx="63" cy="104" rx="49" ry="23"
-                             fill="url(#mwp_hp_xmas_20261205_b71e93c82a6d4f50_deercoat)"/>
+                    <ellipse cx="83" cy="101" rx="49" ry="23"
+                             fill="url(#mwp_hp_xmas_20261205_d92a7c41e8b64f30_deercoat)"/>
 
                     <!-- Bụng -->
-                    <ellipse cx="66" cy="116" rx="29" ry="9"
-                             fill="#e6c39e" opacity=".65"/>
+                    <ellipse cx="82" cy="113" rx="30" ry="9"
+                             fill="#e8c9a6" opacity=".65"/>
 
                     <!-- Cổ -->
-                    <path d="M94 96 Q105 65 123 70
-                             L140 93 L119 111Z"
-                          fill="#a46e43"/>
+                    <path d="M47 91 Q35 66 20 70 L9 91 L29 108 L53 109Z"
+                          fill="#a87549"/>
 
                     <!-- Đầu -->
-                    <path d="M121 73 Q137 52 155 65
-                             Q170 76 158 91 L137 98 L121 86Z"
-                          fill="#c08a59"/>
+                    <path d="M24 72 Q8 53 -8 68 Q-20 82 -7 96
+                             L15 101 L30 88Z"
+                          fill="#c18a58"/>
 
                     <!-- Mõm -->
-                    <ellipse cx="160" cy="84" rx="13" ry="8"
-                             fill="#e5bd94"/>
-
-                    <!-- Mũi -->
-                    <circle cx="171" cy="82" r="3.5" fill="#42271f"/>
+                    <ellipse cx="-10" cy="87" rx="12" ry="8" fill="#e5bd94"/>
+                    <circle cx="-20" cy="85" r="3.5" fill="#42271f"/>
 
                     <!-- Mắt -->
-                    <circle cx="148" cy="71" r="3.2" fill="#fff"/>
-                    <circle cx="149" cy="71" r="1.8" fill="#241b16"/>
+                    <circle cx="2" cy="72" r="3.5" fill="#fff"/>
+                    <circle cx="1" cy="72" r="1.8" fill="#241b16"/>
 
                     <!-- Tai -->
-                    <path d="M126 65 Q111 47 104 61 Q112 75 128 78Z"
+                    <path d="M13 67 Q23 48 32 59 Q29 72 14 77Z"
                           fill="#a36c43"/>
 
                     <!-- Sừng -->
-                    <g fill="none" stroke="#e3c99e"
+                    <g fill="none" stroke="#e8d2ad"
                        stroke-width="4" stroke-linecap="round">
-                        <path d="M130 60 Q121 37 112 26
-                                 M120 42 L105 37
-                                 M124 49 L136 35"/>
-                        <path d="M148 59 Q153 36 166 24
-                                 M157 42 L173 36
-                                 M155 49 L144 35"/>
+                        <path d="M7 60 Q-1 39 -14 29
+                                 M-3 43 L-20 39
+                                 M2 51 L13 37"/>
+                        <path d="M23 59 Q27 36 40 26
+                                 M30 43 L45 37
+                                 M27 50 L17 36"/>
                     </g>
 
                     <!-- Vòng cổ -->
-                    <path d="M109 89 Q121 101 137 87"
+                    <path d="M25 88 Q36 101 49 91"
                           fill="none" stroke="#a91e30" stroke-width="6"/>
-                    <circle cx="124" cy="96" r="4"
-                            fill="#e8c15e"/>
+                    <circle cx="37" cy="98" r="4" fill="#e8c15e"/>
 
-                    <!-- Chân trước -->
-                    <path d="M91 117 Q91 135 84 149
-                             M107 115 Q111 135 119 149"
-                          fill="none" stroke="#80502f"
-                          stroke-width="6" stroke-linecap="round"/>
-
-                    <!-- Chân sau -->
-                    <path d="M38 120 Q28 138 23 150
-                             M57 123 Q59 140 66 150"
-                          fill="none" stroke="#80502f"
-                          stroke-width="6" stroke-linecap="round"/>
+                    <!-- Chân co tự nhiên khi bay -->
+                    <g fill="none" stroke="#80502f"
+                       stroke-width="6" stroke-linecap="round">
+                        <path d="M48 116 Q39 130 25 126 L15 117"/>
+                        <path d="M65 119 Q64 135 78 138 L88 132"/>
+                        <path d="M103 116 Q111 130 125 124 L132 116"/>
+                        <path d="M116 112 Q124 123 136 117"/>
+                    </g>
 
                     <!-- Móng -->
-                    <g stroke="#e8d7c0" stroke-width="4"
-                       stroke-linecap="round">
-                        <path d="M79 150 L88 150"/>
-                        <path d="M115 150 L124 150"/>
-                        <path d="M18 150 L27 150"/>
-                        <path d="M62 150 L71 150"/>
+                    <g fill="none" stroke="#e8d7c0"
+                       stroke-width="4" stroke-linecap="round">
+                        <path d="M12 115 L19 120"/>
+                        <path d="M85 132 L92 129"/>
+                        <path d="M130 114 L137 110"/>
                     </g>
 
                     <!-- Dây đai trên thân -->
-                    <path d="M30 83 Q65 66 96 84"
+                    <path d="M40 79 Q82 65 123 82"
                           fill="none" stroke="#d8b76c" stroke-width="3"/>
 
-                    <!-- Yên nhỏ -->
-                    <path d="M49 79 Q65 70 80 80"
-                          fill="none" stroke="#f0d28c" stroke-width="3"/>
+                    <!-- Dây đai ngực -->
+                    <path d="M35 86 Q40 101 45 117"
+                          fill="none" stroke="#e4c16f" stroke-width="3"/>
 
-                    <!-- Vòng nối dây cương phía sau -->
-                    <circle cx="8" cy="104" r="4"
-                            fill="#e9c56e"/>
-
-                    <!-- Vòng nối dây cương phía trước -->
-                    <circle cx="139" cy="104" r="4"
-                            fill="#e9c56e"/>
+                    <!-- Điểm nối dây phía trước và phía sau -->
+                    <circle cx="27" cy="103" r="4" fill="#f0d18a"/>
+                    <circle cx="137" cy="101" r="4" fill="#f0d18a"/>
 
                 </g>
             </defs>
 
-            <!-- =================================================
-                 NĂM TUẦN LỘC XẾP THÀNH MỘT HÀNG DÀI
-                 ================================================= -->
+            <!-- DÂY CƯƠNG NỐI GIỮA CÁC TUẦN LỘC -->
+            <!-- Dây chỉ nối phần thân sau với phần ngực con kế tiếp -->
 
-            <!-- Dây nối tuần lộc 1 đến 2 -->
-            <path d="M139 104 Q147 96 158 104"
-                  fill="none" stroke="#dfbd73" stroke-width="3"/>
+            <g fill="none" stroke="#d7b66d" stroke-width="3"
+               stroke-linecap="round">
 
-            <!-- Dây nối tuần lộc 2 đến 3 -->
-            <path d="M297 104 Q305 96 316 104"
-                  fill="none" stroke="#dfbd73" stroke-width="3"/>
+                <path d="M137 101 Q151 91 177 103"/>
+                <path d="M292 101 Q306 91 332 103"/>
+                <path d="M447 101 Q461 91 487 103"/>
+                <path d="M602 101 Q616 91 642 103"/>
 
-            <!-- Dây nối tuần lộc 3 đến 4 -->
-            <path d="M455 104 Q463 96 474 104"
-                  fill="none" stroke="#dfbd73" stroke-width="3"/>
-
-            <!-- Dây nối tuần lộc 4 đến 5 -->
-            <path d="M613 104 Q621 96 632 104"
-                  fill="none" stroke="#dfbd73" stroke-width="3"/>
-
-            <!-- Dây nối tuần lộc cuối đến xe -->
-            <path d="M771 104 Q790 104 814 125"
-                  fill="none" stroke="#dfbd73" stroke-width="3"/>
-
-            <!-- Dây cương phía dưới -->
-            <path d="M139 119 Q340 145 474 119
-                     Q620 95 814 141"
-                  fill="none" stroke="#c6a15c"
-                  stroke-width="2" opacity=".8"/>
-
-            <!-- 5 tuần lộc cùng một hàng -->
-            <use href="#mwp_hp_xmas_20261205_b71e93c82a6d4f50_deer"
-                 transform="translate(0,0) scale(.78)"/>
-
-            <use href="#mwp_hp_xmas_20261205_b71e93c82a6d4f50_deer"
-                 transform="translate(123,0) scale(.78)"/>
-
-            <use href="#mwp_hp_xmas_20261205_b71e93c82a6d4f50_deer"
-                 transform="translate(246,0) scale(.78)"/>
-
-            <use href="#mwp_hp_xmas_20261205_b71e93c82a6d4f50_deer"
-                 transform="translate(369,0) scale(.78)"/>
-
-            <use href="#mwp_hp_xmas_20261205_b71e93c82a6d4f50_deer"
-                 transform="translate(492,0) scale(.78)"/>
-
-            <!-- =================================================
-                 XE KÉO NOEL
-                 ================================================= -->
-
-            <!-- Vệt sáng -->
-            <path d="M795 173 Q850 148 920 171"
-                  fill="none" stroke="#ffe5a2"
-                  stroke-width="3" stroke-dasharray="4 10" opacity=".65"/>
-
-            <!-- Càng xe -->
-            <path d="M814 127 Q843 144 860 161"
-                  fill="none" stroke="#dcb75d" stroke-width="4"/>
-
-            <!-- Khung xe -->
-            <path d="M828 177 Q850 232 963 228
-                     Q1033 220 1050 176"
-                  fill="none" stroke="#e9bd65"
-                  stroke-width="9" stroke-linecap="round"/>
-
-            <!-- Thân xe -->
-            <path d="M829 128
-                     Q861 104 897 116
-                     L994 132
-                     Q1030 143 1041 178
-                     L1021 204
-                     Q967 228 891 205
-                     Q844 188 829 128Z"
-                  fill="url(#mwp_hp_xmas_20261205_b71e93c82a6d4f50_sleighred)"
-                  stroke="#e6bd63" stroke-width="4"/>
-
-            <!-- Viền vàng -->
-            <path d="M839 139 Q887 120 931 143
-                     Q978 158 1029 180"
-                  fill="none" stroke="#f9d987" stroke-width="5"/>
-
-            <!-- Hoa văn -->
-            <path d="M871 158 Q893 179 912 157
-                     Q931 137 950 167
-                     M970 168 Q990 188 1008 173"
-                  fill="none" stroke="#f7d98c" stroke-width="3"/>
-
-            <!-- Đèn xe -->
-            <circle cx="1019" cy="160" r="7"
-                    fill="#fff2b0"/>
-
-            <!-- Ghế -->
-            <path d="M884 123 Q890 89 930 94
-                     Q957 98 957 139"
-                  fill="#7e1023" stroke="#eac66c" stroke-width="5"/>
-
-            <!-- Ông già Noel -->
-            <g>
-
-                <!-- Thân -->
-                <path d="M908 111 Q915 78 944 77
-                         Q972 78 979 116
-                         L967 158 L913 151Z"
-                      fill="#c82035"/>
-
-                <!-- Áo lông -->
-                <path d="M913 147 Q944 159 971 145"
-                      fill="none" stroke="#fff" stroke-width="9"/>
-
-                <path d="M943 83 L944 148"
-                      stroke="#fff" stroke-width="6"/>
-
-                <!-- Thắt lưng -->
-                <path d="M912 120 Q945 130 973 118"
-                      fill="none" stroke="#34201c" stroke-width="8"/>
-                <rect x="938" y="116" width="14" height="12"
-                      fill="#edc75e" stroke="#fff0a7" stroke-width="2"/>
-
-                <!-- Đầu -->
-                <circle cx="944" cy="67" r="23" fill="#f0bd97"/>
-
-                <!-- Râu -->
-                <path d="M923 73 Q914 85 925 100
-                         Q944 114 962 98
-                         Q976 84 964 72
-                         Q954 87 944 81
-                         Q931 87 923 73Z"
-                      fill="#fff" stroke="#eee" stroke-width="2"/>
-
-                <!-- Mũ -->
-                <path d="M921 51 Q916 12 955 24
-                         Q974 29 969 54
-                         Q944 43 921 51Z"
-                      fill="#c71931"/>
-
-                <path d="M919 51 Q943 57 970 51"
-                      fill="none" stroke="#fff" stroke-width="9"
-                      stroke-linecap="round"/>
-
-                <circle cx="958" cy="24" r="8" fill="#fff"/>
-
-                <!-- Mắt -->
-                <circle cx="936" cy="63" r="3" fill="#35251e"/>
-                <circle cx="953" cy="63" r="3" fill="#35251e"/>
-
-                <!-- Mũi -->
-                <ellipse cx="945" cy="74" rx="6" ry="5" fill="#e7a17e"/>
-
-                <!-- Tay -->
-                <path d="M918 111 Q896 112 885 93"
-                      fill="none" stroke="#c82035"
-                      stroke-width="10" stroke-linecap="round"/>
-                <circle cx="884" cy="91" r="7" fill="#efc29f"/>
-
+                <!-- Dây kéo chính từ tuần lộc cuối đến xe -->
+                <path d="M757 101 Q790 111 824 139"/>
             </g>
 
-            <!-- Túi quà lớn -->
-            <path d="M975 112 Q967 84 1000 76
-                     Q1039 75 1051 111
-                     Q1059 141 1036 164
-                     Q1001 171 982 146Z"
-                  fill="#8c1728" stroke="#dfbd72" stroke-width="4"/>
+            <!-- 5 TUẦN LỘC CÙNG MỘT HÀNG -->
+            <use href="#mwp_hp_xmas_20261205_d92a7c41e8b64f30_deer"
+                 transform="translate(0 0)"/>
 
-            <!-- Miệng túi -->
-            <path d="M978 113 Q1011 125 1050 109"
-                  fill="none" stroke="#f0d58c" stroke-width="6"/>
+            <use href="#mwp_hp_xmas_20261205_d92a7c41e8b64f30_deer"
+                 transform="translate(155 0)"/>
 
-            <!-- Nơ -->
-            <path d="M1007 91 Q982 67 989 59
-                     Q1007 55 1012 83
-                     Q1033 57 1044 68
-                     Q1048 84 1016 94Z"
-                  fill="#e8bd58" stroke="#fff0af" stroke-width="2"/>
+            <use href="#mwp_hp_xmas_20261205_d92a7c41e8b64f30_deer"
+                 transform="translate(310 0)"/>
 
-            <!-- Hộp quà trong túi -->
-            <g transform="translate(988,116) rotate(-10)">
-                <rect width="25" height="25" rx="2" fill="#267b50" stroke="#f7d881" stroke-width="2"/>
-                <path d="M12 0 V25 M0 12 H25" stroke="#f5d26c" stroke-width="4"/>
-            </g>
+            <use href="#mwp_hp_xmas_20261205_d92a7c41e8b64f30_deer"
+                 transform="translate(465 0)"/>
 
-            <g transform="translate(1017,130) rotate(12)">
-                <rect width="24" height="20" rx="2" fill="#e8b944" stroke="#fff0b0" stroke-width="2"/>
-                <path d="M12 0 V20 M0 10 H24" stroke="#c51b31" stroke-width="4"/>
-            </g>
+            <use href="#mwp_hp_xmas_20261205_d92a7c41e8b64f30_deer"
+                 transform="translate(620 0)"/>
 
-            <!-- Hộp quà đặt cạnh xe -->
-            <g transform="translate(846,151)">
-                <rect width="27" height="26" rx="2" fill="#278052" stroke="#f2d07b" stroke-width="2"/>
-                <path d="M13 0 V26 M0 13 H27" stroke="#eac55e" stroke-width="4"/>
+            <!-- XE TRƯỢT Ở PHÍA SAU ĐÀN TUẦN LỘC -->
+            <g transform="translate(820 0)">
+
+                <!-- Càng xe -->
+                <path d="M0 139 Q20 146 37 164"
+                      fill="none" stroke="#dcb75d" stroke-width="4"/>
+
+                <!-- Thanh trượt dưới -->
+                <path d="M15 192 Q39 232 117 232
+                         Q196 232 224 190"
+                      fill="none" stroke="#e9bd65"
+                      stroke-width="8" stroke-linecap="round"/>
+
+                <path d="M21 198 Q55 218 105 215"
+                      fill="none" stroke="#fff0ad"
+                      stroke-width="2" opacity=".8"/>
+
+                <!-- Thân xe -->
+                <path d="M20 137 Q56 113 91 125
+                         L187 142 Q214 151 225 183
+                         L207 207 Q142 226 76 205
+                         Q33 190 20 137Z"
+                      fill="url(#mwp_hp_xmas_20261205_d92a7c41e8b64f30_sleigh)"
+                      stroke="#e6bd63" stroke-width="4"/>
+
+                <!-- Viền vàng -->
+                <path d="M29 146 Q73 128 112 149
+                         Q166 172 216 183"
+                      fill="none" stroke="#f9d987" stroke-width="5"/>
+
+                <!-- Hoa văn thân xe -->
+                <path d="M61 157 Q81 180 99 157
+                         Q117 139 135 168
+                         M151 169 Q173 188 193 173"
+                      fill="none" stroke="#f7d98c" stroke-width="3"/>
+
+                <!-- Ghế ngồi -->
+                <path d="M72 130 Q78 91 116 93
+                         Q146 96 147 139"
+                      fill="#7e1023" stroke="#eac66c" stroke-width="5"/>
+
+                <!-- Ông già Noel ngồi trên xe -->
+                <g transform="translate(0 0)">
+
+                    <!-- Thân -->
+                    <path d="M89 116 Q94 83 119 83
+                             Q148 84 151 121
+                             L143 159 L96 151Z"
+                          fill="#c82035"/>
+
+                    <!-- Viền áo -->
+                    <path d="M95 148 Q119 158 145 145"
+                          fill="none" stroke="#fff" stroke-width="9"/>
+
+                    <path d="M120 89 L120 151"
+                          stroke="#fff" stroke-width="6"/>
+
+                    <!-- Thắt lưng -->
+                    <path d="M94 123 Q120 132 148 121"
+                          fill="none" stroke="#34201c" stroke-width="8"/>
+                    <rect x="114" y="119" width="14" height="12"
+                          fill="#edc75e" stroke="#fff0a7" stroke-width="2"/>
+
+                    <!-- Đầu -->
+                    <circle cx="120" cy="72" r="23" fill="#f0bd97"/>
+
+                    <!-- Râu -->
+                    <path d="M99 78 Q91 91 102 104
+                             Q120 119 138 103
+                             Q151 90 140 77
+                             Q130 91 120 85
+                             Q107 91 99 78Z"
+                          fill="#fff" stroke="#eee" stroke-width="2"/>
+
+                    <!-- Mũ -->
+                    <path d="M97 56 Q92 17 132 29
+                             Q150 34 145 58
+                             Q121 48 97 56Z"
+                          fill="#c71931"/>
+
+                    <path d="M95 56 Q120 62 147 56"
+                          fill="none" stroke="#fff" stroke-width="9"
+                          stroke-linecap="round"/>
+
+                    <circle cx="135" cy="29" r="8" fill="#fff"/>
+
+                    <!-- Mắt và mũi -->
+                    <circle cx="112" cy="68" r="3" fill="#35251e"/>
+                    <circle cx="129" cy="68" r="3" fill="#35251e"/>
+                    <ellipse cx="120" cy="79" rx="6" ry="5" fill="#e7a17e"/>
+
+                    <!-- Tay cầm dây điều khiển -->
+                    <path d="M97 112 Q79 112 67 98"
+                          fill="none" stroke="#c82035"
+                          stroke-width="10" stroke-linecap="round"/>
+                    <circle cx="66" cy="97" r="7" fill="#efc29f"/>
+
+                </g>
+
+                <!-- Túi quà phía sau ghế -->
+                <path d="M157 119 Q150 88 181 80
+                         Q217 79 229 112
+                         Q237 143 214 164
+                         Q181 171 164 148Z"
+                      fill="#8c1728" stroke="#dfbd72" stroke-width="4"/>
+
+                <path d="M158 119 Q190 131 228 112"
+                      fill="none" stroke="#f0d58c" stroke-width="6"/>
+
+                <!-- Nơ túi -->
+                <path d="M187 94 Q164 69 173 62
+                         Q190 58 194 86
+                         Q215 60 226 71
+                         Q230 87 198 97Z"
+                      fill="#e8bd58" stroke="#fff0af" stroke-width="2"/>
+
+                <!-- Quà trong túi -->
+                <g transform="translate(169 119) rotate(-10)">
+                    <rect width="25" height="25" rx="2"
+                          fill="#267b50" stroke="#f7d881" stroke-width="2"/>
+                    <path d="M12 0 V25 M0 12 H25"
+                          stroke="#f5d26c" stroke-width="4"/>
+                </g>
+
+                <g transform="translate(198 132) rotate(12)">
+                    <rect width="24" height="20" rx="2"
+                          fill="#e8b944" stroke="#fff0b0" stroke-width="2"/>
+                    <path d="M12 0 V20 M0 10 H24"
+                          stroke="#c51b31" stroke-width="4"/>
+                </g>
+
+                <!-- Quà đặt trong xe -->
+                <g transform="translate(34 159)">
+                    <rect width="27" height="26" rx="2"
+                          fill="#278052" stroke="#f2d07b" stroke-width="2"/>
+                    <path d="M13 0 V26 M0 13 H27"
+                          stroke="#eac55e" stroke-width="4"/>
+                </g>
+
             </g>
 
             <!-- Hạt sáng -->
             <g fill="#ffe7a5">
-                <path d="M795 69 L799 78 L808 82 L799 86 L795 95 L791 86 L782 82 L791 78Z"/>
+                <path d="M790 48 L794 57 L803 61 L794 65 L790 74 L786 65 L777 61 L786 57Z"/>
                 <path d="M1070 99 L1073 106 L1080 109 L1073 112 L1070 119 L1067 112 L1060 109 L1067 106Z"/>
                 <circle cx="833" cy="54" r="3"/>
-                <circle cx="1072" cy="202" r="3"/>
             </g>
 
         </svg>
     </div>
 
-    <!-- Cây thông trái -->
-    <div class="mwp_hp_xmas_20261205_b71e93c82a6d4f50_tree mwp_hp_xmas_20261205_b71e93c82a6d4f50_tree_left">
+    <!-- CÂY THÔNG BÊN TRÁI -->
+    <div class="mwp_hp_xmas_20261205_d92a7c41e8b64f30_tree mwp_hp_xmas_20261205_d92a7c41e8b64f30_tree_left">
         <svg viewBox="0 0 180 300" xmlns="http://www.w3.org/2000/svg">
-            <path d="M90 4 L100 27 L123 28 L105 43 L111 66 L90 53 L69 66 L75 43 L57 28 L80 27Z"
-                  fill="#f6d779"/>
-            <path d="M90 49 L35 125 L61 117 L14 180 L50 173 L0 246 L180 246 L130 173 L166 180 L119 117 L145 125Z"
-                  fill="#17613e" stroke="#3a9563" stroke-width="2"/>
-            <path d="M90 49 L35 125 M61 117 L14 180 M50 173 L0 246"
-                  fill="none" stroke="#fff" stroke-width="6" opacity=".7"/>
-            <path d="M90 49 L145 125 M119 117 L166 180 M130 173 L180 246"
-                  fill="none" stroke="#fff" stroke-width="5" opacity=".55"/>
+            <path d="M90 4 L100 27 L123 28 L105 43 L111 66 L90 53 L69 66 L75 43 L57 28 L80 27Z" fill="#f6d779"/>
+            <path d="M90 49 L35 125 L61 117 L14 180 L50 173 L0 246 L180 246 L130 173 L166 180 L119 117 L145 125Z" fill="#17613e" stroke="#3a9563" stroke-width="2"/>
+            <path d="M90 49 L35 125 M61 117 L14 180 M50 173 L0 246" fill="none" stroke="#fff" stroke-width="6" opacity=".7"/>
             <rect x="80" y="241" width="20" height="48" fill="#76502f"/>
-            <path d="M60 100 Q125 120 57 160 Q30 190 124 216"
-                  fill="none" stroke="#e5c66e" stroke-width="3"/>
+            <path d="M60 100 Q125 120 57 160 Q30 190 124 216" fill="none" stroke="#e5c66e" stroke-width="3"/>
             <g>
                 <circle cx="66" cy="105" r="5" fill="#e34c54"/>
                 <circle cx="110" cy="125" r="5" fill="#f4d36b"/>
@@ -387,20 +326,14 @@
         </svg>
     </div>
 
-    <!-- Cây thông phải -->
-    <div class="mwp_hp_xmas_20261205_b71e93c82a6d4f50_tree mwp_hp_xmas_20261205_b71e93c82a6d4f50_tree_right">
+    <!-- CÂY THÔNG BÊN PHẢI -->
+    <div class="mwp_hp_xmas_20261205_d92a7c41e8b64f30_tree mwp_hp_xmas_20261205_d92a7c41e8b64f30_tree_right">
         <svg viewBox="0 0 180 300" xmlns="http://www.w3.org/2000/svg">
-            <path d="M90 4 L100 27 L123 28 L105 43 L111 66 L90 53 L69 66 L75 43 L57 28 L80 27Z"
-                  fill="#f6d779"/>
-            <path d="M90 49 L35 125 L61 117 L14 180 L50 173 L0 246 L180 246 L130 173 L166 180 L119 117 L145 125Z"
-                  fill="#17613e" stroke="#3a9563" stroke-width="2"/>
-            <path d="M90 49 L35 125 M61 117 L14 180 M50 173 L0 246"
-                  fill="none" stroke="#fff" stroke-width="6" opacity=".7"/>
-            <path d="M90 49 L145 125 M119 117 L166 180 M130 173 L180 246"
-                  fill="none" stroke="#fff" stroke-width="5" opacity=".55"/>
+            <path d="M90 4 L100 27 L123 28 L105 43 L111 66 L90 53 L69 66 L75 43 L57 28 L80 27Z" fill="#f6d779"/>
+            <path d="M90 49 L35 125 L61 117 L14 180 L50 173 L0 246 L180 246 L130 173 L166 180 L119 117 L145 125Z" fill="#17613e" stroke="#3a9563" stroke-width="2"/>
+            <path d="M90 49 L35 125 M61 117 L14 180 M50 173 L0 246" fill="none" stroke="#fff" stroke-width="6" opacity=".7"/>
             <rect x="80" y="241" width="20" height="48" fill="#76502f"/>
-            <path d="M60 100 Q125 120 57 160 Q30 190 124 216"
-                  fill="none" stroke="#e5c66e" stroke-width="3"/>
+            <path d="M60 100 Q125 120 57 160 Q30 190 124 216" fill="none" stroke="#e5c66e" stroke-width="3"/>
             <g>
                 <circle cx="66" cy="105" r="5" fill="#e34c54"/>
                 <circle cx="110" cy="125" r="5" fill="#f4d36b"/>
@@ -421,17 +354,12 @@
         </svg>
     </div>
 
-    <!-- Tuyết mờ phía dưới -->
-    <div class="mwp_hp_xmas_20261205_b71e93c82a6d4f50_ground"></div>
+    <div class="mwp_hp_xmas_20261205_d92a7c41e8b64f30_ground"></div>
 
 </div>
 
 <style>
-/* ==============================================
-   OVERLAY - TRANG CHA LUÔN ĐƯỢC ƯU TIÊN
-   ============================================== */
-
-#mwp_hp_xmas_20261205_b71e93c82a6d4f50_root {
+#mwp_hp_xmas_20261205_d92a7c41e8b64f30_root {
     position: fixed !important;
     inset: 0 !important;
     width: 100% !important;
@@ -439,44 +367,30 @@
     height: 100dvh !important;
     overflow: hidden !important;
     pointer-events: none !important;
-    z-index: 2147483000 !important;
+    z-index: 1 !important;
     isolation: isolate;
     user-select: none;
     -webkit-user-select: none;
 }
 
-#mwp_hp_xmas_20261205_b71e93c82a6d4f50_root *,
-#mwp_hp_xmas_20261205_b71e93c82a6d4f50_root *::before,
-#mwp_hp_xmas_20261205_b71e93c82a6d4f50_root *::after {
+#mwp_hp_xmas_20261205_d92a7c41e8b64f30_root *,
+#mwp_hp_xmas_20261205_d92a7c41e8b64f30_root *::before,
+#mwp_hp_xmas_20261205_d92a7c41e8b64f30_root *::after {
     pointer-events: none !important;
     box-sizing: border-box;
 }
 
 /* Tuyết */
-#mwp_hp_xmas_20261205_b71e93c82a6d4f50_snow {
+#mwp_hp_xmas_20261205_d92a7c41e8b64f30_snow {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    opacity: .48;
+    opacity: .38;
 }
 
-/* Ánh sáng nền */
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_ambient {
-    position: absolute;
-    width: 65vw;
-    height: 65vw;
-    max-width: 650px;
-    max-height: 650px;
-    left: 50%;
-    top: 48%;
-    transform: translate(-50%,-50%);
-    border-radius: 50%;
-    background: radial-gradient(circle,rgba(255,194,85,.055),transparent 70%);
-}
-
-/* Trăng tròn - không dùng hình tròn bị che lệch */
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_moon {
+/* Trăng tròn */
+.mwp_hp_xmas_20261205_d92a7c41e8b64f30_moon {
     position: absolute;
     top: 9%;
     right: 12%;
@@ -484,36 +398,33 @@
     height: 65px;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%,#fffef0,#f9e8b7 70%,#d9bb7b);
-    opacity: .28;
-    box-shadow: 0 0 20px rgba(255,235,178,.3);
+    opacity: .23;
+    box-shadow: 0 0 20px rgba(255,235,178,.25);
 }
 
 /* Sao */
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_stars span {
+.mwp_hp_xmas_20261205_d92a7c41e8b64f30_stars span {
     position: absolute;
     color: #fff2c6;
-    opacity: .3;
+    opacity: .25;
     text-shadow: 0 0 8px #ffe8a4;
-    animation: mwp_hp_xmas_20261205_b71e93c82a6d4f50_twinkle 3s ease-in-out infinite alternate;
+    animation: mwp_hp_xmas_20261205_d92a7c41e8b64f30_twinkle 3s ease-in-out infinite alternate;
 }
 
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_stars span:nth-child(1){top:15%;left:10%;font-size:22px;}
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_stars span:nth-child(2){top:30%;left:30%;font-size:16px;animation-delay:1s;}
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_stars span:nth-child(3){top:12%;left:50%;font-size:20px;animation-delay:2s;}
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_stars span:nth-child(4){top:40%;right:15%;font-size:17px;animation-delay:.5s;}
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_stars span:nth-child(5){top:55%;left:15%;font-size:19px;animation-delay:1.5s;}
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_stars span:nth-child(6){top:72%;left:35%;font-size:15px;animation-delay:2.2s;}
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_stars span:nth-child(7){top:25%;right:35%;font-size:19px;animation-delay:.8s;}
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_stars span:nth-child(8){top:62%;right:25%;font-size:21px;animation-delay:1.8s;}
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_stars span:nth-child(9){top:8%;left:75%;font-size:16px;animation-delay:1.2s;}
+.mwp_hp_xmas_20261205_d92a7c41e8b64f30_stars span:nth-child(1){top:15%;left:10%;font-size:22px;}
+.mwp_hp_xmas_20261205_d92a7c41e8b64f30_stars span:nth-child(2){top:30%;left:30%;font-size:16px;animation-delay:1s;}
+.mwp_hp_xmas_20261205_d92a7c41e8b64f30_stars span:nth-child(3){top:12%;left:50%;font-size:20px;animation-delay:2s;}
+.mwp_hp_xmas_20261205_d92a7c41e8b64f30_stars span:nth-child(4){top:40%;right:15%;font-size:17px;animation-delay:.5s;}
+.mwp_hp_xmas_20261205_d92a7c41e8b64f30_stars span:nth-child(5){top:55%;left:15%;font-size:19px;animation-delay:1.5s;}
+.mwp_hp_xmas_20261205_d92a7c41e8b64f30_stars span:nth-child(6){top:72%;left:35%;font-size:15px;animation-delay:2.2s;}
 
-@keyframes mwp_hp_xmas_20261205_b71e93c82a6d4f50_twinkle {
-    from {opacity:.12;transform:scale(.7);}
-    to {opacity:.42;transform:scale(1.2);}
+@keyframes mwp_hp_xmas_20261205_d92a7c41e8b64f30_twinkle {
+    from {opacity:.1;transform:scale(.7);}
+    to {opacity:.35;transform:scale(1.2);}
 }
 
 /* Lời chúc */
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_greeting {
+.mwp_hp_xmas_20261205_d92a7c41e8b64f30_greeting {
     position: absolute;
     top: 43%;
     left: 0;
@@ -521,10 +432,10 @@
     padding: 0 12px;
     text-align: center;
     opacity: 0;
-    animation: mwp_hp_xmas_20261205_b71e93c82a6d4f50_greeting 19s ease-in-out infinite;
+    animation: mwp_hp_xmas_20261205_d92a7c41e8b64f30_greeting 19s ease-in-out infinite;
 }
 
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_title {
+.mwp_hp_xmas_20261205_d92a7c41e8b64f30_title {
     font-family: Georgia,serif;
     font-size: clamp(28px,5.5vw,70px);
     font-weight: bold;
@@ -533,64 +444,62 @@
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 0 5px rgba(255,237,184,.7))
-            drop-shadow(0 0 15px rgba(235,190,91,.5));
+    filter: drop-shadow(0 0 5px rgba(255,237,184,.5));
 }
 
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_subtitle {
+.mwp_hp_xmas_20261205_d92a7c41e8b64f30_subtitle {
     margin-top: 18px;
-    color: rgba(255,245,218,.65);
+    color: rgba(255,245,218,.55);
     font-family: Georgia,serif;
     font-size: clamp(11px,1.7vw,17px);
     letter-spacing: .13em;
-    text-shadow: 0 0 8px rgba(255,225,157,.5);
 }
 
-@keyframes mwp_hp_xmas_20261205_b71e93c82a6d4f50_greeting {
+@keyframes mwp_hp_xmas_20261205_d92a7c41e8b64f30_greeting {
     0%,8% {opacity:0;filter:blur(10px);transform:scale(.85);}
-    17% {opacity:.8;filter:blur(0);transform:scale(1.03);}
-    27%,43% {opacity:.8;filter:blur(0);transform:scale(1);}
+    17% {opacity:.7;filter:blur(0);transform:scale(1.03);}
+    27%,43% {opacity:.7;filter:blur(0);transform:scale(1);}
     54% {opacity:0;filter:blur(12px);transform:scale(1.1);}
     100% {opacity:0;filter:blur(12px);transform:scale(.85);}
 }
 
-/* Đoàn xe */
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_flying {
+/* Đoàn tuần lộc và xe trượt */
+.mwp_hp_xmas_20261205_d92a7c41e8b64f30_flying {
     position: absolute;
-    width: min(1120px,95vw);
-    top: 11%;
+    width: min(1100px,95vw);
+    top: 12%;
     left: 0;
     opacity: 0;
-    filter: drop-shadow(0 0 7px rgba(255,210,140,.3));
-    animation: mwp_hp_xmas_20261205_b71e93c82a6d4f50_fly 34s linear infinite;
+    filter: drop-shadow(0 0 6px rgba(255,210,140,.25));
+    animation: mwp_hp_xmas_20261205_d92a7c41e8b64f30_fly 34s linear infinite;
     animation-delay: 2s;
 }
 
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_flying svg {
+.mwp_hp_xmas_20261205_d92a7c41e8b64f30_flying svg {
     width: 100%;
     height: auto;
     display: block;
 }
 
-@keyframes mwp_hp_xmas_20261205_b71e93c82a6d4f50_fly {
+@keyframes mwp_hp_xmas_20261205_d92a7c41e8b64f30_fly {
     0% {
         transform: translateX(-115%) translateY(15px) scale(.68);
         opacity: 0;
     }
-    7% {opacity:.55;}
+    7% {opacity:.48;}
     25% {
         transform: translateX(-45%) translateY(-8px) scale(.76);
-        opacity:.55;
+        opacity:.48;
     }
     50% {
         transform: translateX(0%) translateY(10px) scale(.8);
-        opacity:.55;
+        opacity:.48;
     }
     75% {
         transform: translateX(55%) translateY(-8px) scale(.76);
-        opacity:.55;
+        opacity:.48;
     }
-    94% {opacity:.55;}
+    94% {opacity:.48;}
     100% {
         transform: translateX(115vw) translateY(12px) scale(.68);
         opacity:0;
@@ -598,66 +507,61 @@
 }
 
 /* Cây thông */
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_tree {
+.mwp_hp_xmas_20261205_d92a7c41e8b64f30_tree {
     position: absolute;
     bottom: -8px;
     width: clamp(95px,14vw,180px);
-    opacity: .22;
+    opacity: .2;
 }
 
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_tree svg {
+.mwp_hp_xmas_20261205_d92a7c41e8b64f30_tree svg {
     width: 100%;
     height: auto;
     display: block;
 }
 
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_tree_left {
-    left: 0;
-}
+.mwp_hp_xmas_20261205_d92a7c41e8b64f30_tree_left {left:0;}
+.mwp_hp_xmas_20261205_d92a7c41e8b64f30_tree_right {right:0;}
 
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_tree_right {
-    right: 0;
-}
-
-.mwp_hp_xmas_20261205_b71e93c82a6d4f50_ground {
+.mwp_hp_xmas_20261205_d92a7c41e8b64f30_ground {
     position: absolute;
     bottom: -35px;
     left: -5%;
     width: 110%;
     height: 65px;
     border-radius: 50%;
-    background: rgba(230,242,255,.08);
+    background: rgba(230,242,255,.07);
     filter: blur(12px);
 }
 
 @media (max-width:600px) {
-    .mwp_hp_xmas_20261205_b71e93c82a6d4f50_moon {
+    .mwp_hp_xmas_20261205_d92a7c41e8b64f30_moon {
         width: 43px;
         height: 43px;
         top: 8%;
         right: 10%;
     }
 
-    .mwp_hp_xmas_20261205_b71e93c82a6d4f50_flying {
+    .mwp_hp_xmas_20261205_d92a7c41e8b64f30_flying {
         width: 125vw;
         top: 17%;
     }
 
-    .mwp_hp_xmas_20261205_b71e93c82a6d4f50_greeting {
+    .mwp_hp_xmas_20261205_d92a7c41e8b64f30_greeting {
         top: 43%;
     }
 
-    .mwp_hp_xmas_20261205_b71e93c82a6d4f50_title {
+    .mwp_hp_xmas_20261205_d92a7c41e8b64f30_title {
         letter-spacing: .05em;
     }
 
-    .mwp_hp_xmas_20261205_b71e93c82a6d4f50_tree {
+    .mwp_hp_xmas_20261205_d92a7c41e8b64f30_tree {
         width: 24vw;
     }
 }
 
 @media (prefers-reduced-motion:reduce) {
-    #mwp_hp_xmas_20261205_b71e93c82a6d4f50_root * {
+    #mwp_hp_xmas_20261205_d92a7c41e8b64f30_root * {
         animation-duration: 60s !important;
     }
 }
@@ -665,12 +569,12 @@
 
 <script>
 (function () {
-    var root = document.getElementById('mwp_hp_xmas_20261205_b71e93c82a6d4f50_root');
+    var root = document.getElementById('mwp_hp_xmas_20261205_d92a7c41e8b64f30_root');
     if (!root || root.getAttribute('data-mwp-xmas-init') === '1') return;
 
-    root.setAttribute('data-mwp-xmas-init', '1');
+    root.setAttribute('data-mwp-xmas-init','1');
 
-    var canvas = document.getElementById('mwp_hp_xmas_20261205_b71e93c82a6d4f50_snow');
+    var canvas = document.getElementById('mwp_hp_xmas_20261205_d92a7c41e8b64f30_snow');
     if (!canvas) return;
 
     var ctx = canvas.getContext('2d');
@@ -683,11 +587,12 @@
     var frame = null;
     var running = true;
     var count = 75;
+    var observer = null;
 
     function resize() {
         width = window.innerWidth;
         height = window.innerHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dpr = Math.min(window.devicePixelRatio || 1,2);
 
         canvas.width = Math.floor(width * dpr);
         canvas.height = Math.floor(height * dpr);
@@ -700,10 +605,10 @@
             flakes.push({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                r: Math.random() * 2.3 + .5,
-                speed: Math.random() * 1.2 + .4,
+                r: Math.random() * 2.1 + .5,
+                speed: Math.random() * 1.1 + .4,
                 wind: Math.random() * .5 - .25,
-                alpha: Math.random() * .4 + .2,
+                alpha: Math.random() * .35 + .15,
                 phase: Math.random() * Math.PI * 2
             });
         }
@@ -745,6 +650,7 @@
     function onVisibilityChange() {
         if (document.hidden) {
             running = false;
+
             if (frame !== null) {
                 cancelAnimationFrame(frame);
                 frame = null;
@@ -765,7 +671,8 @@
 
         window.removeEventListener('resize',resize);
         document.removeEventListener('visibilitychange',onVisibilityChange);
-        observer.disconnect();
+
+        if (observer) observer.disconnect();
     }
 
     window.addEventListener('resize',resize);
@@ -774,10 +681,8 @@
     resize();
     draw();
 
-    var observer = new MutationObserver(function () {
-        if (!root.isConnected) {
-            cleanup();
-        }
+    observer = new MutationObserver(function () {
+        if (!root.isConnected) cleanup();
     });
 
     observer.observe(document.documentElement,{
