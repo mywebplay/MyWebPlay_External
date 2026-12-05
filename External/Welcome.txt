@@ -549,7 +549,7 @@ If you are accessing this request through a non-browser client (such as an API t
             </div>
 
             <div class="mwp_error_message">
-                Rất tiếc, chúng tôi chưa thể hoàn tất yêu cầu của bạn.<br>
+                Rất tiếc, hệ thống chưa thể hoàn tất yêu cầu của bạn.<br>
                 Vui lòng thử lại sau nhé!
             </div>
 
@@ -559,6 +559,8 @@ If you are accessing this request through a non-browser client (such as an API t
 
             <div class="mwp_error_footer">
                 MyWebPlay rất xin lỗi vì sự bất tiện này.
+                <br />
+                Hoặc bạn có thể thử tắt trình duyệt và mở lại!
             </div>
         </div>
     </div>
