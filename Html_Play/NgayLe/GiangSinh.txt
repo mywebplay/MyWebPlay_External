@@ -1,0 +1,498 @@
+<!-- Layout mùa giáng sinh -->
+<!-- ==========================================================
+     MYWEBPLAY - CHRISTMAS FANTASY
+     Snowfall + Magical Christmas Greeting + Santa Sleigh
+     Namespace: mwp_hp_20261205151000_7f3a91c8d62e4b05
+     ========================================================== -->
+<meta name="robots" content="noindex,nofollow">
+
+<div id="mwp_hp_20261205151000_7f3a91c8d62e4b05_root">
+
+    <canvas id="mwp_hp_20261205151000_7f3a91c8d62e4b05_snow"></canvas>
+
+    <div class="mwp_hp_20261205151000_7f3a91c8d62e4b05_glow"></div>
+
+    <!-- Christmas greeting -->
+    <div class="mwp_hp_20261205151000_7f3a91c8d62e4b05_greeting">
+        <div class="mwp_hp_20261205151000_7f3a91c8d62e4b05_greeting_text">
+            MERRY CHRISTMAS
+        </div>
+        <div class="mwp_hp_20261205151000_7f3a91c8d62e4b05_subtitle">
+            ✨ Wishing You A Magical Christmas ✨
+        </div>
+    </div>
+
+    <!-- Santa and reindeer flying -->
+    <div class="mwp_hp_20261205151000_7f3a91c8d62e4b05_sleigh">
+
+        <svg viewBox="0 0 540 190"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Santa Claus flying with reindeer">
+
+            <defs>
+                <linearGradient id="mwp_hp_20261205151000_7f3a91c8d62e4b05_gold"
+                                x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fff5b0"/>
+                    <stop offset="100%" stop-color="#d99b32"/>
+                </linearGradient>
+
+                <linearGradient id="mwp_hp_20261205151000_7f3a91c8d62e4b05_red"
+                                x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ff6969"/>
+                    <stop offset="100%" stop-color="#9c101e"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Reindeer 1 -->
+            <g transform="translate(0,0)">
+                <ellipse cx="105" cy="91" rx="30" ry="13" fill="#9b6239"/>
+                <path d="M125 87 L143 67 L155 70 L148 94 L130 100Z"
+                      fill="#9b6239"/>
+                <circle cx="156" cy="69" r="9" fill="#b87b47"/>
+                <circle cx="160" cy="67" r="2" fill="#fff"/>
+                <circle cx="161" cy="67" r="1" fill="#252525"/>
+
+                <!-- Antlers -->
+                <path d="M152 61 Q146 47 139 42 M146 51 L134 48
+                         M157 60 Q161 46 169 41 M162 50 L174 47"
+                      fill="none" stroke="#d9b77e" stroke-width="3"
+                      stroke-linecap="round"/>
+
+                <!-- Legs -->
+                <path d="M88 99 L81 117 L73 121
+                         M105 100 L109 116 L117 120
+                         M124 99 L130 115 L138 118"
+                      fill="none" stroke="#8b542f" stroke-width="4"
+                      stroke-linecap="round"/>
+
+                <path d="M77 119 L70 120 M116 119 L124 121"
+                      stroke="#f2e3cb" stroke-width="3"
+                      stroke-linecap="round"/>
+
+                <!-- Tail -->
+                <path d="M77 89 Q62 83 65 94"
+                      fill="none" stroke="#9b6239" stroke-width="4"/>
+            </g>
+
+            <!-- Reindeer 2 -->
+            <g transform="translate(0,-40) scale(.83)">
+                <ellipse cx="105" cy="91" rx="30" ry="13" fill="#b17a4a"/>
+                <path d="M125 87 L143 67 L155 70 L148 94 L130 100Z"
+                      fill="#b17a4a"/>
+                <circle cx="156" cy="69" r="9" fill="#c99560"/>
+                <circle cx="160" cy="67" r="2" fill="#fff"/>
+                <path d="M152 61 Q146 47 139 42 M146 51 L134 48
+                         M157 60 Q161 46 169 41 M162 50 L174 47"
+                      fill="none" stroke="#e3c18c" stroke-width="3"
+                      stroke-linecap="round"/>
+                <path d="M88 99 L81 117 M105 100 L109 116
+                         M124 99 L130 115"
+                      fill="none" stroke="#8b542f" stroke-width="4"
+                      stroke-linecap="round"/>
+            </g>
+
+            <!-- Reindeer 3 -->
+            <g transform="translate(0,39) scale(.83)">
+                <ellipse cx="105" cy="91" rx="30" ry="13" fill="#a16a3e"/>
+                <path d="M125 87 L143 67 L155 70 L148 94 L130 100Z"
+                      fill="#a16a3e"/>
+                <circle cx="156" cy="69" r="9" fill="#bd8551"/>
+                <circle cx="160" cy="67" r="2" fill="#fff"/>
+                <path d="M152 61 Q146 47 139 42 M146 51 L134 48
+                         M157 60 Q161 46 169 41 M162 50 L174 47"
+                      fill="none" stroke="#e3c18c" stroke-width="3"
+                      stroke-linecap="round"/>
+                <path d="M88 99 L81 117 M105 100 L109 116
+                         M124 99 L130 115"
+                      fill="none" stroke="#8b542f" stroke-width="4"
+                      stroke-linecap="round"/>
+            </g>
+
+            <!-- Golden harness -->
+            <path d="M165 70 Q205 65 270 95
+                     M165 91 Q210 100 270 105
+                     M165 110 Q210 130 270 115"
+                  fill="none" stroke="#e8c36b" stroke-width="2.5"/>
+
+            <!-- Santa sleigh -->
+            <path d="M275 110 Q300 137 354 127
+                     Q383 122 393 100
+                     L382 99 Q374 117 349 117
+                     L301 112"
+                  fill="none" stroke="#d99c39" stroke-width="6"
+                  stroke-linecap="round"/>
+
+            <path d="M278 100 Q300 123 359 109
+                     Q382 104 388 87
+                     L378 82 Q365 104 340 101
+                     L292 88Z"
+                  fill="url(#mwp_hp_20261205151000_7f3a91c8d62e4b05_red)"
+                  stroke="#ffd77c" stroke-width="2"/>
+
+            <!-- Santa body -->
+            <path d="M320 85 Q316 63 334 58
+                     Q351 54 359 75 L362 99
+                     L323 100Z"
+                  fill="#c51f2d"/>
+
+            <!-- Santa head -->
+            <circle cx="338" cy="51" r="14" fill="#ffd0a3"/>
+
+            <!-- Beard -->
+            <path d="M326 57 Q338 64 351 57
+                     Q352 75 340 79
+                     Q328 73 326 57Z"
+                  fill="#fff"/>
+
+            <!-- Santa hat -->
+            <path d="M325 43 Q326 17 356 32
+                     L361 44 Q342 39 325 43Z"
+                  fill="#c71929"/>
+            <path d="M325 43 Q340 47 359 44"
+                  fill="none" stroke="#fff" stroke-width="6"
+                  stroke-linecap="round"/>
+            <circle cx="357" cy="31" r="5" fill="#fff"/>
+
+            <!-- Santa arm -->
+            <path d="M322 70 Q307 75 302 90"
+                  fill="none" stroke="#c51f2d" stroke-width="9"
+                  stroke-linecap="round"/>
+
+            <!-- Gift bags -->
+            <rect x="361" y="70" width="17" height="17" rx="3"
+                  fill="#2d8c56" stroke="#f6d77a" stroke-width="2"/>
+            <path d="M369 70 V87 M361 78 H378"
+                  stroke="#f6d77a" stroke-width="2"/>
+
+            <!-- Magic sparkles -->
+            <g fill="#fff1a8">
+                <path d="M230 42 L233 51 L242 54 L233 57 L230 66 L227 57 L218 54 L227 51Z"/>
+                <path d="M404 58 L406 64 L412 66 L406 68 L404 74 L402 68 L396 66 L402 64Z"/>
+                <circle cx="250" cy="124" r="3"/>
+                <circle cx="419" cy="95" r="3"/>
+            </g>
+
+        </svg>
+    </div>
+
+    <!-- Decorative stars -->
+    <div class="mwp_hp_20261205151000_7f3a91c8d62e4b05_star mwp_hp_20261205151000_7f3a91c8d62e4b05_star1">✦</div>
+    <div class="mwp_hp_20261205151000_7f3a91c8d62e4b05_star mwp_hp_20261205151000_7f3a91c8d62e4b05_star2">✧</div>
+    <div class="mwp_hp_20261205151000_7f3a91c8d62e4b05_star mwp_hp_20261205151000_7f3a91c8d62e4b05_star3">✦</div>
+</div>
+
+<style>
+#mwp_hp_20261205151000_7f3a91c8d62e4b05_root {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2147483000;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(25, 69, 112, .25), transparent 60%);
+}
+
+#mwp_hp_20261205151000_7f3a91c8d62e4b05_root canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.mwp_hp_20261205151000_7f3a91c8d62e4b05_glow {
+    position: absolute;
+    width: 65vw;
+    height: 65vw;
+    max-width: 700px;
+    max-height: 700px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        rgba(255, 196, 95, .09),
+        rgba(80, 143, 220, .04) 40%,
+        transparent 70%);
+    animation: mwp_hp_20261205151000_7f3a91c8d62e4b05_glow 6s ease-in-out infinite alternate;
+}
+
+@keyframes mwp_hp_20261205151000_7f3a91c8d62e4b05_glow {
+    from { opacity: .4; transform: translate(-50%, -50%) scale(.85); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+}
+
+/* Christmas greeting */
+
+.mwp_hp_20261205151000_7f3a91c8d62e4b05_greeting {
+    position: absolute;
+    top: 43%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    transform: translateY(-50%);
+    animation: mwp_hp_20261205151000_7f3a91c8d62e4b05_appear 18s ease-in-out infinite;
+    opacity: 0;
+}
+
+.mwp_hp_20261205151000_7f3a91c8d62e4b05_greeting_text {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(30px, 6vw, 76px);
+    font-weight: bold;
+    letter-spacing: .12em;
+    padding: 0 10px;
+    background: linear-gradient(
+        180deg,
+        #fff 0%,
+        #fff5c2 25%,
+        #ffcf67 50%,
+        #fff 70%,
+        #dca43c 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 5px #fff1b0)
+            drop-shadow(0 0 16px #f6c75d)
+            drop-shadow(0 0 35px #d9a333);
+    animation: mwp_hp_20261205151000_7f3a91c8d62e4b05_shimmer 3s linear infinite;
+}
+
+.mwp_hp_20261205151000_7f3a91c8d62e4b05_subtitle {
+    margin-top: 20px;
+    font-family: Georgia, serif;
+    font-size: clamp(12px, 2vw, 19px);
+    letter-spacing: .18em;
+    color: #fff4d2;
+    text-shadow: 0 0 10px #ffe4a0, 0 0 22px #fff;
+}
+
+@keyframes mwp_hp_20261205151000_7f3a91c8d62e4b05_appear {
+    0%, 8% {
+        opacity: 0;
+        filter: blur(12px);
+        transform: translateY(-50%) scale(.8);
+    }
+    17% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(-50%) scale(1.04);
+    }
+    25%, 43% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(-50%) scale(1);
+    }
+    54% {
+        opacity: 0;
+        filter: blur(15px);
+        transform: translateY(-50%) scale(1.2);
+    }
+    100% {
+        opacity: 0;
+        filter: blur(15px);
+        transform: translateY(-50%) scale(.8);
+    }
+}
+
+@keyframes mwp_hp_20261205151000_7f3a91c8d62e4b05_shimmer {
+    0% { filter: brightness(1) drop-shadow(0 0 5px #fff1b0) drop-shadow(0 0 15px #f6c75d); }
+    50% { filter: brightness(1.5) drop-shadow(0 0 12px #fff) drop-shadow(0 0 35px #ffd65c); }
+    100% { filter: brightness(1) drop-shadow(0 0 5px #fff1b0) drop-shadow(0 0 15px #f6c75d); }
+}
+
+/* Santa flying */
+
+.mwp_hp_20261205151000_7f3a91c8d62e4b05_sleigh {
+    position: absolute;
+    width: min(540px, 85vw);
+    top: 13%;
+    left: 0;
+    opacity: 0;
+    animation: mwp_hp_20261205151000_7f3a91c8d62e4b05_fly 27s linear infinite;
+    animation-delay: 2s;
+    filter: drop-shadow(0 0 12px rgba(255, 204, 105, .55));
+}
+
+.mwp_hp_20261205151000_7f3a91c8d62e4b05_sleigh svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+@keyframes mwp_hp_20261205151000_7f3a91c8d62e4b05_fly {
+    0% {
+        transform: translateX(-110%) translateY(25px) scale(.72);
+        opacity: 0;
+    }
+    8% { opacity: 1; }
+    30% {
+        transform: translateX(30vw) translateY(-10px) scale(.9);
+        opacity: 1;
+    }
+    60% {
+        transform: translateX(90vw) translateY(15px) scale(.85);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(115vw) translateY(-20px) scale(.7);
+        opacity: 0;
+    }
+}
+
+/* Twinkling stars */
+
+.mwp_hp_20261205151000_7f3a91c8d62e4b05_star {
+    position: absolute;
+    color: #fff5bc;
+    text-shadow: 0 0 10px #fff, 0 0 20px #ffdf81;
+    animation: mwp_hp_20261205151000_7f3a91c8d62e4b05_twinkle 3s ease-in-out infinite alternate;
+}
+
+.mwp_hp_20261205151000_7f3a91c8d62e4b05_star1 {
+    top: 23%;
+    left: 18%;
+    font-size: 27px;
+}
+
+.mwp_hp_20261205151000_7f3a91c8d62e4b05_star2 {
+    top: 68%;
+    right: 17%;
+    font-size: 34px;
+    animation-delay: 1s;
+}
+
+.mwp_hp_20261205151000_7f3a91c8d62e4b05_star3 {
+    top: 82%;
+    left: 29%;
+    font-size: 19px;
+    animation-delay: 2s;
+}
+
+@keyframes mwp_hp_20261205151000_7f3a91c8d62e4b05_twinkle {
+    from { opacity: .2; transform: scale(.6) rotate(0deg); }
+    to { opacity: 1; transform: scale(1.4) rotate(45deg); }
+}
+
+@media (max-width: 600px) {
+    .mwp_hp_20261205151000_7f3a91c8d62e4b05_greeting {
+        top: 45%;
+    }
+
+    .mwp_hp_20261205151000_7f3a91c8d62e4b05_greeting_text {
+        letter-spacing: .07em;
+    }
+
+    .mwp_hp_20261205151000_7f3a91c8d62e4b05_sleigh {
+        top: 18%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mwp_hp_20261205151000_7f3a91c8d62e4b05_greeting,
+    .mwp_hp_20261205151000_7f3a91c8d62e4b05_sleigh,
+    .mwp_hp_20261205151000_7f3a91c8d62e4b05_glow,
+    .mwp_hp_20261205151000_7f3a91c8d62e4b05_star {
+        animation-duration: 60s;
+    }
+}
+</style>
+
+<script>
+(function () {
+    var root = document.getElementById('mwp_hp_20261205151000_7f3a91c8d62e4b05_root');
+    if (!root) return;
+
+    var canvas = document.getElementById('mwp_hp_20261205151000_7f3a91c8d62e4b05_snow');
+    if (!canvas) return;
+
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var width = 0;
+    var height = 0;
+    var dpr = 1;
+    var flakes = [];
+    var frame = null;
+    var count = window.innerWidth < 600 ? 65 : 125;
+
+    function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        count = width < 600 ? 65 : 125;
+
+        flakes = [];
+
+        for (var i = 0; i < count; i++) {
+            flakes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 2.7 + 0.5,
+                speed: Math.random() * 1.5 + 0.5,
+                wind: Math.random() * 0.7 - 0.35,
+                opacity: Math.random() * 0.65 + 0.25,
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+    }
+
+    function draw() {
+        if (!root.isConnected) {
+            window.removeEventListener('resize', resize);
+            if (frame !== null) cancelAnimationFrame(frame);
+            return;
+        }
+
+        ctx.clearRect(0, 0, width, height);
+
+        for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+
+            f.y += f.speed;
+            f.x += f.wind + Math.sin(f.phase) * 0.3;
+            f.phase += 0.012;
+
+            if (f.y > height + 5) {
+                f.y = -5;
+                f.x = Math.random() * width;
+            }
+
+            if (f.x > width + 5) f.x = -5;
+            if (f.x < -5) f.x = width + 5;
+
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255,255,255,' + f.opacity + ')';
+            ctx.shadowBlur = f.radius * 4;
+            ctx.shadowColor = '#ffffff';
+            ctx.fill();
+
+            ctx.shadowBlur = 0;
+
+            if (f.radius > 2.3) {
+                ctx.beginPath();
+                ctx.arc(f.x - 0.5, f.y - 0.5, 0.8, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255,255,255,0.9)';
+                ctx.fill();
+            }
+        }
+
+        frame = requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', resize);
+
+    resize();
+    draw();
+})();
+</script>
