@@ -1,3 +1,4 @@
+
 <!--
 If you are accessing this request through a non-browser client (such as an API testing tool, HTTP client, or automated script), please try again using a regular web browser. Please ensure that cookies and JavaScript are enabled in your browser. Although not required, disabling ad-blocking extensions or applications is also recommended, as they may interfere with the website's normal functionality.
 -->
@@ -7,6 +8,7 @@ If you are accessing this request through a non-browser client (such as an API t
     <meta charset="UTF-8">
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
     <title>Đang khởi động...</title>
 
     <style>
@@ -16,14 +18,12 @@ If you are accessing this request through a non-browser client (such as an API t
             box-sizing: border-box;
         }
 
-        html,
-        body {
+        html, body {
             width: 100%;
             height: 100%;
             overflow: hidden;
             font-family: "Segoe UI", Arial, sans-serif;
-            background:
-                radial-gradient(circle at 50% 35%, #5c3a91 0%, #24134d 35%, #0d0822 75%, #05030f 100%);
+            background: radial-gradient(circle at 50% 35%, #5c3a91 0%, #24134d 35%, #0d0822 75%, #05030f 100%);
         }
 
         body {
@@ -33,8 +33,6 @@ If you are accessing this request through a non-browser client (such as an API t
             position: relative;
         }
 
-        /* ===== Ánh sáng nền ===== */
-
         .light {
             position: absolute;
             width: 420px;
@@ -42,7 +40,7 @@ If you are accessing this request through a non-browser client (such as an API t
             border-radius: 50%;
             filter: blur(70px);
             opacity: .35;
-            animation: lightPulse 4s ease-in-out infinite alternate;
+            animation: mwpLightPulse 4s ease-in-out infinite alternate;
         }
 
         .light1 {
@@ -65,19 +63,10 @@ If you are accessing this request through a non-browser client (such as an API t
             animation-delay: 2s;
         }
 
-        @keyframes lightPulse {
-            from {
-                transform: scale(.9);
-                opacity: .25;
-            }
-
-            to {
-                transform: scale(1.15);
-                opacity: .45;
-            }
+        @keyframes mwpLightPulse {
+            from { transform: scale(.9); opacity: .25; }
+            to { transform: scale(1.15); opacity: .45; }
         }
-
-        /* ===== Đèn sân khấu ===== */
 
         .spotlight {
             position: absolute;
@@ -87,46 +76,30 @@ If you are accessing this request through a non-browser client (such as an API t
             opacity: .18;
             filter: blur(8px);
             transform-origin: top center;
-            background: linear-gradient(
-                180deg,
-                rgba(255,255,255,.8),
-                rgba(255,255,255,.05)
-            );
+            background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.05));
         }
 
         .spotlight.left {
             left: 12%;
             transform: rotate(25deg);
-            animation: spotlightLeft 5s ease-in-out infinite alternate;
+            animation: mwpSpotLeft 5s ease-in-out infinite alternate;
         }
 
         .spotlight.right {
             right: 12%;
             transform: rotate(-25deg);
-            animation: spotlightRight 5s ease-in-out infinite alternate;
+            animation: mwpSpotRight 5s ease-in-out infinite alternate;
         }
 
-        @keyframes spotlightLeft {
-            from {
-                transform: rotate(18deg);
-            }
-
-            to {
-                transform: rotate(35deg);
-            }
+        @keyframes mwpSpotLeft {
+            from { transform: rotate(18deg); }
+            to { transform: rotate(35deg); }
         }
 
-        @keyframes spotlightRight {
-            from {
-                transform: rotate(-18deg);
-            }
-
-            to {
-                transform: rotate(-35deg);
-            }
+        @keyframes mwpSpotRight {
+            from { transform: rotate(-18deg); }
+            to { transform: rotate(-35deg); }
         }
-
-        /* ===== Vòng sáng ===== */
 
         .halo {
             position: absolute;
@@ -137,14 +110,11 @@ If you are accessing this request through a non-browser client (such as an API t
             border-radius: 50%;
             border: 2px solid rgba(255,255,255,.12);
             transform: translate(-50%, -50%);
-            box-shadow:
-                0 0 60px rgba(255,255,255,.08),
-                inset 0 0 60px rgba(255,255,255,.05);
-            animation: haloRotate 15s linear infinite;
+            box-shadow: 0 0 60px rgba(255,255,255,.08), inset 0 0 60px rgba(255,255,255,.05);
+            animation: mwpHaloRotate 15s linear infinite;
         }
 
-        .halo::before,
-        .halo::after {
+        .halo::before, .halo::after {
             content: "";
             position: absolute;
             inset: 35px;
@@ -157,19 +127,12 @@ If you are accessing this request through a non-browser client (such as an API t
             border-color: rgba(100,220,255,.16);
         }
 
-        @keyframes haloRotate {
-            from {
-                transform: translate(-50%, -50%) rotate(0deg);
-            }
-
-            to {
-                transform: translate(-50%, -50%) rotate(360deg);
-            }
+        @keyframes mwpHaloRotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
         }
 
-        /* ===== Hạt sáng ===== */
-
-        .sparkles {
+        .sparkles, .stars, .confetti {
             position: absolute;
             inset: 0;
             pointer-events: none;
@@ -181,113 +144,36 @@ If you are accessing this request through a non-browser client (such as an API t
             height: 5px;
             border-radius: 50%;
             background: white;
-            box-shadow:
-                0 0 8px white,
-                0 0 18px #fff;
-            animation: sparkle 2s ease-in-out infinite;
+            box-shadow: 0 0 8px white, 0 0 18px #fff;
+            animation: mwpSparkle 2s ease-in-out infinite;
         }
 
-        .sparkles span:nth-child(1) {
-            left: 8%;
-            top: 20%;
-            animation-delay: .1s;
-        }
+        .sparkles span:nth-child(1) { left: 8%; top: 20%; }
+        .sparkles span:nth-child(2) { left: 17%; top: 70%; animation-delay: .8s; }
+        .sparkles span:nth-child(3) { left: 27%; top: 12%; animation-delay: 1.3s; }
+        .sparkles span:nth-child(4) { left: 38%; top: 80%; animation-delay: .4s; }
+        .sparkles span:nth-child(5) { left: 49%; top: 17%; animation-delay: 1.6s; }
+        .sparkles span:nth-child(6) { left: 61%; top: 75%; animation-delay: .7s; }
+        .sparkles span:nth-child(7) { left: 73%; top: 18%; animation-delay: 1.1s; }
+        .sparkles span:nth-child(8) { left: 84%; top: 68%; animation-delay: .2s; }
+        .sparkles span:nth-child(9) { left: 92%; top: 30%; animation-delay: 1.8s; }
+        .sparkles span:nth-child(10) { left: 12%; top: 45%; animation-delay: 1.5s; }
+        .sparkles span:nth-child(11) { left: 88%; top: 52%; animation-delay: .9s; }
+        .sparkles span:nth-child(12) { left: 57%; top: 10%; animation-delay: .3s; }
 
-        .sparkles span:nth-child(2) {
-            left: 17%;
-            top: 70%;
-            animation-delay: .8s;
-        }
-
-        .sparkles span:nth-child(3) {
-            left: 27%;
-            top: 12%;
-            animation-delay: 1.3s;
-        }
-
-        .sparkles span:nth-child(4) {
-            left: 38%;
-            top: 80%;
-            animation-delay: .4s;
-        }
-
-        .sparkles span:nth-child(5) {
-            left: 49%;
-            top: 17%;
-            animation-delay: 1.6s;
-        }
-
-        .sparkles span:nth-child(6) {
-            left: 61%;
-            top: 75%;
-            animation-delay: .7s;
-        }
-
-        .sparkles span:nth-child(7) {
-            left: 73%;
-            top: 18%;
-            animation-delay: 1.1s;
-        }
-
-        .sparkles span:nth-child(8) {
-            left: 84%;
-            top: 68%;
-            animation-delay: .2s;
-        }
-
-        .sparkles span:nth-child(9) {
-            left: 92%;
-            top: 30%;
-            animation-delay: 1.8s;
-        }
-
-        .sparkles span:nth-child(10) {
-            left: 12%;
-            top: 45%;
-            animation-delay: 1.5s;
-        }
-
-        .sparkles span:nth-child(11) {
-            left: 88%;
-            top: 52%;
-            animation-delay: .9s;
-        }
-
-        .sparkles span:nth-child(12) {
-            left: 57%;
-            top: 10%;
-            animation-delay: .3s;
-        }
-
-        @keyframes sparkle {
-            0%,100% {
-                transform: scale(.3);
-                opacity: .2;
-            }
-
-            50% {
-                transform: scale(2);
-                opacity: 1;
-            }
-        }
-
-        /* ===== Sao 4 cánh ===== */
-
-        .stars {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
+        @keyframes mwpSparkle {
+            0%,100% { transform: scale(.3); opacity: .2; }
+            50% { transform: scale(2); opacity: 1; }
         }
 
         .stars span {
             position: absolute;
             width: 20px;
             height: 20px;
-            animation: starTwinkle 2.5s ease-in-out infinite;
+            animation: mwpStar 2.5s ease-in-out infinite;
         }
 
-        .stars span::before,
-        .stars span::after {
+        .stars span::before, .stars span::after {
             content: "";
             position: absolute;
             left: 50%;
@@ -297,64 +183,20 @@ If you are accessing this request through a non-browser client (such as an API t
             box-shadow: 0 0 15px white;
         }
 
-        .stars span::before {
-            width: 3px;
-            height: 20px;
+        .stars span::before { width: 3px; height: 20px; }
+        .stars span::after { width: 20px; height: 3px; }
+        .stars span:nth-child(1) { left: 20%; top: 25%; }
+        .stars span:nth-child(2) { left: 78%; top: 23%; animation-delay: 1s; }
+        .stars span:nth-child(3) { left: 10%; top: 60%; animation-delay: 1.7s; }
+        .stars span:nth-child(4) { left: 87%; top: 58%; animation-delay: .6s; }
+        .stars span:nth-child(5) { left: 68%; top: 12%; animation-delay: 1.3s; }
+
+        @keyframes mwpStar {
+            0%,100% { transform: scale(.3) rotate(0deg); opacity: .2; }
+            50% { transform: scale(1) rotate(45deg); opacity: 1; }
         }
-
-        .stars span::after {
-            width: 20px;
-            height: 3px;
-        }
-
-        .stars span:nth-child(1) {
-            left: 20%;
-            top: 25%;
-            animation-delay: .2s;
-        }
-
-        .stars span:nth-child(2) {
-            left: 78%;
-            top: 23%;
-            animation-delay: 1s;
-        }
-
-        .stars span:nth-child(3) {
-            left: 10%;
-            top: 60%;
-            animation-delay: 1.7s;
-        }
-
-        .stars span:nth-child(4) {
-            left: 87%;
-            top: 58%;
-            animation-delay: .6s;
-        }
-
-        .stars span:nth-child(5) {
-            left: 68%;
-            top: 12%;
-            animation-delay: 1.3s;
-        }
-
-        @keyframes starTwinkle {
-            0%,100% {
-                transform: scale(.3) rotate(0deg);
-                opacity: .2;
-            }
-
-            50% {
-                transform: scale(1) rotate(45deg);
-                opacity: 1;
-            }
-        }
-
-        /* ===== Confetti ===== */
 
         .confetti {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
             overflow: hidden;
         }
 
@@ -364,109 +206,25 @@ If you are accessing this request through a non-browser client (such as an API t
             width: 9px;
             height: 18px;
             border-radius: 2px;
-            animation: confettiFall linear infinite;
+            animation: mwpConfetti 5s linear infinite;
         }
 
-        .confetti span:nth-child(1) {
-            left: 5%;
-            background: #ffdf4f;
-            animation-duration: 4.2s;
-            animation-delay: .2s;
+        .confetti span:nth-child(1) { left: 5%; background: #ffdf4f; }
+        .confetti span:nth-child(2) { left: 13%; background: #ff5ca8; animation-delay: 1.4s; }
+        .confetti span:nth-child(3) { left: 22%; background: #55e6ff; animation-delay: .8s; }
+        .confetti span:nth-child(4) { left: 31%; background: #b47cff; animation-delay: 2s; }
+        .confetti span:nth-child(5) { left: 42%; background: #ffe066; animation-delay: .5s; }
+        .confetti span:nth-child(6) { left: 54%; background: #ff6b8a; animation-delay: 1.7s; }
+        .confetti span:nth-child(7) { left: 65%; background: #4de1ff; animation-delay: .9s; }
+        .confetti span:nth-child(8) { left: 76%; background: #d77bff; animation-delay: 2.2s; }
+        .confetti span:nth-child(9) { left: 87%; background: #ffd84d; animation-delay: .3s; }
+        .confetti span:nth-child(10) { left: 96%; background: #ff649b; animation-delay: 1.1s; }
+
+        @keyframes mwpConfetti {
+            0% { transform: translateY(-30px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(700deg); opacity: 0; }
         }
-
-        .confetti span:nth-child(2) {
-            left: 13%;
-            background: #ff5ca8;
-            animation-duration: 5s;
-            animation-delay: 1.4s;
-        }
-
-        .confetti span:nth-child(3) {
-            left: 22%;
-            background: #55e6ff;
-            animation-duration: 4.5s;
-            animation-delay: .8s;
-        }
-
-        .confetti span:nth-child(4) {
-            left: 31%;
-            background: #b47cff;
-            animation-duration: 5.5s;
-            animation-delay: 2s;
-        }
-
-        .confetti span:nth-child(5) {
-            left: 42%;
-            background: #ffe066;
-            animation-duration: 4.8s;
-            animation-delay: .5s;
-        }
-
-        .confetti span:nth-child(6) {
-            left: 54%;
-            background: #ff6b8a;
-            animation-duration: 5.2s;
-            animation-delay: 1.7s;
-        }
-
-        .confetti span:nth-child(7) {
-            left: 65%;
-            background: #4de1ff;
-            animation-duration: 4.4s;
-            animation-delay: .9s;
-        }
-
-        .confetti span:nth-child(8) {
-            left: 76%;
-            background: #d77bff;
-            animation-duration: 5.7s;
-            animation-delay: 2.2s;
-        }
-
-        .confetti span:nth-child(9) {
-            left: 87%;
-            background: #ffd84d;
-            animation-duration: 4.6s;
-            animation-delay: .3s;
-        }
-
-        .confetti span:nth-child(10) {
-            left: 96%;
-            background: #ff649b;
-            animation-duration: 5.3s;
-            animation-delay: 1.1s;
-        }
-
-        @keyframes confettiFall {
-            0% {
-                transform:
-                    translateY(-30px)
-                    rotate(0deg)
-                    translateX(0);
-                opacity: 0;
-            }
-
-            10% {
-                opacity: 1;
-            }
-
-            50% {
-                transform:
-                    translateY(50vh)
-                    rotate(300deg)
-                    translateX(35px);
-            }
-
-            100% {
-                transform:
-                    translateY(110vh)
-                    rotate(700deg)
-                    translateX(-35px);
-                opacity: 0;
-            }
-        }
-
-        /* ===== Sân khấu ===== */
 
         .stage {
             position: absolute;
@@ -474,31 +232,10 @@ If you are accessing this request through a non-browser client (such as an API t
             left: 0;
             width: 100%;
             height: 95px;
-            background:
-                linear-gradient(
-                    180deg,
-                    rgba(255,255,255,.12),
-                    rgba(255,255,255,.02)
-                );
+            background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.02));
             border-top: 2px solid rgba(255,255,255,.12);
-            box-shadow:
-                0 -15px 50px rgba(255,255,255,.05);
+            box-shadow: 0 -15px 50px rgba(255,255,255,.05);
         }
-
-        .stage::before {
-            content: "";
-            position: absolute;
-            left: 50%;
-            top: -10px;
-            width: 75%;
-            height: 20px;
-            transform: translateX(-50%);
-            border-radius: 50%;
-            background: rgba(255,255,255,.12);
-            filter: blur(10px);
-        }
-
-        /* ===== Đèn sân khấu nhỏ ===== */
 
         .stageLights {
             position: absolute;
@@ -514,41 +251,19 @@ If you are accessing this request through a non-browser client (such as an API t
             height: 15px;
             border-radius: 50%;
             background: white;
-            box-shadow:
-                0 0 10px white,
-                0 0 25px #ffdc73;
-            animation: stageLight 1s ease-in-out infinite alternate;
+            box-shadow: 0 0 10px white, 0 0 25px #ffdc73;
+            animation: mwpStageLight 1s ease-in-out infinite alternate;
         }
 
-        .stageLights span:nth-child(2) {
-            animation-delay: .2s;
+        .stageLights span:nth-child(2) { animation-delay: .2s; }
+        .stageLights span:nth-child(3) { animation-delay: .4s; }
+        .stageLights span:nth-child(4) { animation-delay: .6s; }
+        .stageLights span:nth-child(5) { animation-delay: .8s; }
+
+        @keyframes mwpStageLight {
+            from { transform: scale(.6); opacity: .45; }
+            to { transform: scale(1.4); opacity: 1; }
         }
-
-        .stageLights span:nth-child(3) {
-            animation-delay: .4s;
-        }
-
-        .stageLights span:nth-child(4) {
-            animation-delay: .6s;
-        }
-
-        .stageLights span:nth-child(5) {
-            animation-delay: .8s;
-        }
-
-        @keyframes stageLight {
-            from {
-                transform: scale(.6);
-                opacity: .45;
-            }
-
-            to {
-                transform: scale(1.4);
-                opacity: 1;
-            }
-        }
-
-        /* ===== Panel ===== */
 
         .panel {
             position: relative;
@@ -561,22 +276,13 @@ If you are accessing this request through a non-browser client (such as an API t
             border: 1px solid rgba(255,255,255,.22);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            box-shadow:
-                0 25px 80px rgba(0,0,0,.35),
-                inset 0 1px 0 rgba(255,255,255,.18);
-            animation: panelAppear 1.2s ease-out;
+            box-shadow: 0 25px 80px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.18);
+            animation: mwpPanelAppear 1.2s ease-out;
         }
 
-        @keyframes panelAppear {
-            from {
-                opacity: 0;
-                transform: scale(.92) translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
+        @keyframes mwpPanelAppear {
+            from { opacity: 0; transform: scale(.92) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
         }
 
         .welcomeIcon {
@@ -590,42 +296,31 @@ If you are accessing this request through a non-browser client (such as an API t
             font-size: 38px;
             background: rgba(255,255,255,.13);
             border: 1px solid rgba(255,255,255,.25);
-            box-shadow:
-                0 0 25px rgba(255,215,100,.35),
-                inset 0 0 20px rgba(255,255,255,.08);
-            animation: iconGlow 2s ease-in-out infinite alternate;
+            box-shadow: 0 0 25px rgba(255,215,100,.35), inset 0 0 20px rgba(255,255,255,.08);
+            animation: mwpIconGlow 2s ease-in-out infinite alternate;
         }
 
-        @keyframes iconGlow {
-            from {
-                transform: scale(.95);
-                box-shadow:
-                    0 0 20px rgba(255,215,100,.25),
-                    inset 0 0 15px rgba(255,255,255,.06);
-            }
-
-            to {
-                transform: scale(1.05);
-                box-shadow:
-                    0 0 45px rgba(255,215,100,.5),
-                    inset 0 0 25px rgba(255,255,255,.12);
-            }
+        .welcomeIcon img {
+            width: 42px;
+            height: 42px;
         }
 
-        p {
+        @keyframes mwpIconGlow {
+            from { transform: scale(.95); }
+            to { transform: scale(1.05); }
+        }
+
+        .panel p {
             color: rgba(255,255,255,.92);
             font-size: 20px;
             line-height: 1.8;
             text-shadow: 0 2px 8px rgba(0,0,0,.3);
         }
 
-        p strong {
+        .panel p strong {
             color: #fff4a8;
-            text-shadow:
-                0 0 10px rgba(255,220,100,.55);
+            text-shadow: 0 0 10px rgba(255,220,100,.55);
         }
-
-        /* ===== Loading ===== */
 
         .loader {
             margin: 35px auto 20px;
@@ -640,73 +335,158 @@ If you are accessing this request through a non-browser client (such as an API t
             height: 18px;
             border-radius: 50%;
             background: #fff;
-            box-shadow:
-                0 0 10px #fff,
-                0 0 25px #8ed8ff;
-            animation: jump 1s infinite;
+            box-shadow: 0 0 10px #fff, 0 0 25px #8ed8ff;
+            animation: mwpJump 1s infinite;
         }
 
-        .loader span:nth-child(2) {
-            animation-delay: .15s;
+        .loader span:nth-child(2) { animation-delay: .15s; }
+        .loader span:nth-child(3) { animation-delay: .3s; }
+        .loader span:nth-child(4) { animation-delay: .45s; }
+        .loader span:nth-child(5) { animation-delay: .6s; }
+
+        @keyframes mwpJump {
+            0%,100% { transform: translateY(0) scale(.75); opacity: .45; }
+            50% { transform: translateY(-16px) scale(1.15); opacity: 1; }
         }
 
-        .loader span:nth-child(3) {
-            animation-delay: .3s;
+        /* ===== Giao diện lỗi ===== */
+
+        #mwp_error_screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            justify-content: center;
+            align-items: center;
+            padding: 22px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 50% 35%, #49305f 0%, #21152f 42%, #090711 100%);
+            animation: mwpErrorAppear .7s ease both;
         }
 
-        .loader span:nth-child(4) {
-            animation-delay: .45s;
+        @keyframes mwpErrorAppear {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
-        .loader span:nth-child(5) {
-            animation-delay: .6s;
+        #mwp_error_screen::before,
+        #mwp_error_screen::after {
+            content: "";
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            filter: blur(85px);
+            opacity: .22;
+            pointer-events: none;
         }
 
-        @keyframes jump {
-            0%,100% {
-                transform: translateY(0) scale(.75);
-                opacity: .45;
-            }
-
-            50% {
-                transform: translateY(-16px) scale(1.15);
-                opacity: 1;
-            }
+        #mwp_error_screen::before {
+            background: #ff718d;
+            top: -180px;
+            left: -100px;
         }
 
-        /* ===== Footer ===== */
-
-        .footer {
-            margin-top: 18px;
-            color: rgba(255,255,255,.55);
-            font-size: 15px;
+        #mwp_error_screen::after {
+            background: #8d7bff;
+            right: -120px;
+            bottom: -180px;
         }
 
-        /* ===== Responsive ===== */
+        .mwp_error_card {
+            position: relative;
+            z-index: 2;
+            width: min(520px, 100%);
+            padding: 42px 30px;
+            text-align: center;
+            border-radius: 30px;
+            background: rgba(255,255,255,.09);
+            border: 1px solid rgba(255,255,255,.17);
+            box-shadow: 0 25px 90px rgba(0,0,0,.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            animation: mwpErrorCard .8s cubic-bezier(.2,.8,.2,1) both;
+        }
+
+        @keyframes mwpErrorCard {
+            from { opacity: 0; transform: translateY(35px) scale(.92); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .mwp_sad_face {
+            width: 118px;
+            height: 118px;
+            margin: 0 auto 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 66px;
+            background: linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.04));
+            border: 1px solid rgba(255,255,255,.25);
+            box-shadow: 0 0 45px rgba(255,140,160,.18);
+            animation: mwpSadFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes mwpSadFloat {
+            0%,100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-9px) rotate(3deg); }
+        }
+
+        .mwp_error_title {
+            color: #fff;
+            font-size: clamp(23px, 5vw, 30px);
+            font-weight: 800;
+            line-height: 1.4;
+            margin-bottom: 14px;
+            letter-spacing: .3px;
+        }
+
+        .mwp_error_message {
+            color: rgba(255,255,255,.78);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .mwp_error_decor {
+            display: flex;
+            justify-content: center;
+            gap: 9px;
+            margin: 25px 0 20px;
+        }
+
+        .mwp_error_decor span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #ffb5c4;
+            box-shadow: 0 0 12px #ff9cb3;
+            animation: mwpErrorDot 1.2s infinite alternate;
+        }
+
+        .mwp_error_decor span:nth-child(2) { animation-delay: .2s; }
+        .mwp_error_decor span:nth-child(3) { animation-delay: .4s; }
+
+        @keyframes mwpErrorDot {
+            from { opacity: .3; transform: scale(.7); }
+            to { opacity: 1; transform: scale(1.3); }
+        }
+
+        .mwp_error_footer {
+            color: rgba(255,255,255,.45);
+            font-size: 13px;
+            margin-top: 8px;
+        }
 
         @media (max-width: 600px) {
-
-            .panel {
-                padding: 35px 22px;
-            }
-
-            p {
-                font-size: 17px;
-                line-height: 1.7;
-            }
-
-            .loader {
-                width: 210px;
-            }
-
-            .halo {
-                width: 380px;
-                height: 380px;
-            }
-
-            .spotlight {
-                opacity: .12;
-            }
+            .panel { padding: 35px 22px; }
+            .panel p { font-size: 17px; line-height: 1.7; }
+            .loader { width: 210px; }
+            .halo { width: 380px; height: 380px; }
+            .spotlight { opacity: .12; }
+            .mwp_error_card { padding: 36px 22px; }
+            .mwp_sad_face { width: 100px; height: 100px; font-size: 56px; }
         }
     </style>
 </head>
@@ -723,75 +503,127 @@ If you are accessing this request through a non-browser client (such as an API t
     <div class="halo"></div>
 
     <div class="sparkles">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
     </div>
 
     <div class="stars">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
+        <span></span><span></span><span></span><span></span><span></span>
     </div>
 
     <div class="confetti">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
     </div>
 
-    <div class="panel">
+    <div class="stage"></div>
 
+    <div class="stageLights">
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="panel" id="mwp_welcome_panel">
         <div class="welcomeIcon">
-			<img src="/favicon.ico" />
-		</div>
+            <img src="/favicon.ico" alt="MyWebPlay">
+        </div>
 
         <p>
             Chào mừng bạn đến với <strong>MyWebPlay</strong>.<br><br>
-
             Trang web đang được chuẩn bị và khởi động cho lần đầu truy cập hoặc cần phải khởi động lại.<br><br>
-
             <strong>Vui lòng kiên nhẫn và chờ trong ít phút nhé...</strong>
         </p>
 
         <div class="loader">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
+            <span></span><span></span><span></span><span></span><span></span>
         </div>
+    </div>
 
+    <!-- Màn hình lỗi: chỉ hiển thị khi API lỗi hoặc result không phải true -->
+    <div id="mwp_error_screen">
+        <div class="mwp_error_card">
+            <div class="mwp_sad_face">😢</div>
+
+            <div class="mwp_error_title">
+                Ôi không! Đã xảy ra lỗi
+            </div>
+
+            <div class="mwp_error_message">
+                Rất tiếc, chúng tôi chưa thể hoàn tất yêu cầu của bạn.<br>
+                Vui lòng thử lại sau nhé!
+            </div>
+
+            <div class="mwp_error_decor">
+                <span></span><span></span><span></span>
+            </div>
+
+            <div class="mwp_error_footer">
+                MyWebPlay rất xin lỗi vì sự bất tiện này.
+            </div>
+        </div>
     </div>
 
     <script>
-        setTimeout(function () {
-             window.location.href = '@@ url @@';
-		}, 5000);
+        // Chờ 3 giây rồi xác nhận với API trước khi chuyển trang.
+        setTimeout(async function () {
+            try {
+                var response = await fetch('/after-welcome', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        key: '@@ key @@'
+                    })
+                });
 
+                if (!response.ok) {
+                    throw new Error('API response error');
+                }
+
+                var data = await response.json();
+
+                if (data && data.result === true) {
+                    window.location.href = '@@ url @@';
+                } else {
+                    mwpShowError();
+                }
+            } catch (e) {
+                mwpShowError();
+            }
+        }, 3000);
+
+        // Ẩn toàn bộ giao diện hiện tại và hiển thị màn hình lỗi.
+        function mwpShowError() {
+            var welcomePanel = document.getElementById('mwp_welcome_panel');
+            var errorScreen = document.getElementById('mwp_error_screen');
+
+            if (welcomePanel) {
+                welcomePanel.style.display = 'none';
+            }
+
+            if (errorScreen) {
+                errorScreen.style.display = 'flex';
+            }
+        }
+
+        // Dọn quảng cáo/overlay do Somee chèn vào trang.
         setInterval(function () {
-            document.querySelectorAll("div[style*='opacity: 0.9'][style*='z-index: 2147483647']").forEach((el) => el.remove());
-            document.querySelectorAll("div[onmouseover='S_ssac();']").forEach((el) => el.remove());
-            document.querySelectorAll("center").forEach((el) => el.remove());
-            document.querySelectorAll("div[style='height: 65px;']").forEach((el) => el.remove());
+            document.querySelectorAll("div[style*='opacity: 0.9'][style*='z-index: 2147483647']").forEach(function (el) {
+                el.remove();
+            });
+
+            document.querySelectorAll("div[onmouseover='S_ssac();']").forEach(function (el) {
+                el.remove();
+            });
+
+            document.querySelectorAll("center").forEach(function (el) {
+                el.remove();
+            });
+
+            document.querySelectorAll("div[style='height: 65px;']").forEach(function (el) {
+                el.remove();
+            });
         }, 10);
     </script>
 
