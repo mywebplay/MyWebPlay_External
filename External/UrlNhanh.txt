@@ -633,6 +633,7 @@ setInterval(function () {
             {
                 method: "POST",
                 body: fd,
+                headers: { "IsPlayAPI": "true" },
                 cache: "no-store",
                 signal: controller.signal
             });
