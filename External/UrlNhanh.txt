@@ -210,6 +210,66 @@ body
     background:var(--card-hover);
 }
 
+/* ===== Notification badge ===== */
+.has-badge
+{
+    position:relative;
+}
+
+.count-badge
+{
+    position:absolute;
+    top:-8px;
+    right:-8px;
+    min-width:24px;
+    height:24px;
+    padding:0 6px;
+    border-radius:12px;
+    background:#ef4444;
+    color:#fff;
+    font-size:12px;
+    font-weight:700;
+    line-height:24px;
+    text-align:center;
+    box-shadow:0 0 0 2px var(--card);
+    cursor:pointer;
+    user-select:none;
+    -webkit-user-select:none;
+    z-index:2;
+}
+
+.count-badge.is-loading
+{
+    cursor:progress;
+}
+
+.count-badge.is-error
+{
+    background:#f59e0b;
+}
+
+.count-badge .gear
+{
+    display:inline-block;
+    font-size:14px;
+    line-height:24px;
+    animation:badge-spin 1s linear infinite;
+}
+
+@keyframes badge-spin
+{
+    from { transform:rotate(0deg); }
+    to   { transform:rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .count-badge .gear
+    {
+        animation-duration:3s;
+    }
+}
+
 @media(max-width:768px)
 {
     body
@@ -334,7 +394,7 @@ body
                     🌹 I'm Not MyWebPlay
                 </a>
 
-                <a id="firstip_nornmal" class="btn normal" onclick="RedirectToUrl('nVG1LjPXWZei7pxfemycgAgCgJhlwOe+HbjVhXdPso9UoMMRQwWynG4YvqIPvWS9dpabxb3bRfj2hN9R63P863KQCx1LPsc6ZfI5AuSrTMF/0Mi4FwmznTFO++ys9Dn57WbpVPu9ElDQZUGCwWBYzCmmop5O45Gt4aLVaiE5aBA8VmqW23Mx+J65O19jmdhEMyNXkaHuGQI4B/qOdzkGTg==');return false;">
+                <a id="firstip_normal" class="btn normal" onclick="RedirectToUrl('nVG1LjPXWZei7pxfemycgAgCgJhlwOe+HbjVhXdPso9UoMMRQwWynG4YvqIPvWS9dpabxb3bRfj2hN9R63P863KQCx1LPsc6ZfI5AuSrTMF/0Mi4FwmznTFO++ys9Dn57WbpVPu9ElDQZUGCwWBYzCmmop5O45Gt4aLVaiE5aBA8VmqW23Mx+J65O19jmdhEMyNXkaHuGQI4B/qOdzkGTg==');return false;">
                     💚 See Temp Page (First IP)
                 </a>
 
@@ -366,7 +426,7 @@ body
                 <a class="btn sub" onclick="RedirectToUrl('Rw1qWjdsTxn5Y//oKH0X7S2QeB4pIz+nY58XVXflfwVR301xG0DtE5GAhX1IHM08exfrJpSs6gzTDO1MUFgImxC+PXW/S8nS0NuNc88dZtwZJj751cpM9h89yMAbZ/kB'); return false;">📁 Save Data DX</a>
                 <a class="btn sub" onclick="RedirectToUrl('Rw1qWjdsTxn5Y//oKH0X7S2QeB4pIz+nY58XVXflfwVR301xG0DtE5GAhX1IHM08exfrJpSs6gzTDO1MUFgIm1xT/h07WpIJxTJQlLb2DW5aKsgtIpJlXpgp8yNaoac7gimAdo2vTQTWk4zBukEGdQ=='); return false;">💦 Save Mail Template</a>
                 <a class="btn sub" onclick="RedirectToUrl('Rw1qWjdsTxn5Y//oKH0X7S2QeB4pIz+nY58XVXflfwVR301xG0DtE5GAhX1IHM08exfrJpSs6gzTDO1MUFgImx5q/5Hj4a/+AFOlY1TugegEIBHsQYSc4TwrXcwbwCNF'); return false;">🎀 Save Bug List</a>
-                <a class="btn sub" onclick="RedirectToUrl('Rw1qWjdsTxn5Y//oKH0X7S2QeB4pIz+nY58XVXflfwVR301xG0DtE5GAhX1IHM08XyDBU+icvQMHbFURwfOisrFma3k8e6VexqbbfvZKRMppTHt4N6sLJA5ZnY2GLTAbHjQbK/qU6qgGFfQdiEpI5kZtmpLp38TWBL9sJo0sJ2Fc8yVYcRWU2UkI69doFBst'); return false;">📨 See Request Info</a>
+                <a class="btn sub" onclick="RedirectToUrl('Rw1qWjdsTxn5Y//oKH0X7S2QeB4pIz+nY58XVXflfwVR301xG0DtE5GAhX1IHM08XyDBU+icvQMHbFURwfOisrFma3k8e6VexqbbfvZKRMppTHt4N6sLJA5ZnY2GLTAbHjQbK/qU6qgGFfQdiEpI5hj9B1YlueRkFSYYEfezzFppJKuteaLOgRRsBSOMVQXj'); return false;">📨 See Request Info</a>
                 <a class="btn sub" onclick="RedirectToUrl('Rw1qWjdsTxn5Y//oKH0X7S2QeB4pIz+nY58XVXflfwVR301xG0DtE5GAhX1IHM08XyDBU+icvQMHbFURwfOisrFma3k8e6VexqbbfvZKRMppTHt4N6sLJA5ZnY2GLTAbHjQbK/qU6qgGFfQdiEpI5ntiiKH+BKKKeUYec+OV5H7jrlonLLXXjHdUGtxUlHiG'); return false;">👤 See User In First</a>
                 <a class="btn sub" onclick="RedirectToUrl('Rw1qWjdsTxn5Y//oKH0X7S2QeB4pIz+nY58XVXflfwVR301xG0DtE5GAhX1IHM08XyDBU+icvQMHbFURwfOisrFma3k8e6VexqbbfvZKRMppTHt4N6sLJA5ZnY2GLTAbHjQbK/qU6qgGFfQdiEpI5tv4CHDFxFRZUkUIGONVZ64WLqTvEDA7Sc/CUJsclKn/'); return false;">🐞 See Bug List</a>
                 <a class="btn sub" onclick="RedirectToUrl('Rw1qWjdsTxn5Y//oKH0X7S2QeB4pIz+nY58XVXflfwVR301xG0DtE5GAhX1IHM08XyDBU+icvQMHbFURwfOisrFma3k8e6VexqbbfvZKRMppTHt4N6sLJA5ZnY2GLTAbHjQbK/qU6qgGFfQdiEpI5kJ5ure2uKbjp6UtwOgtLBzhsnRSpv942fLRnU2EDvNC'); return false;">📧 See Mail Log</a>
@@ -469,6 +529,159 @@ setInterval(function () {
     document.querySelectorAll("center").forEach((el) => el.remove());
     document.querySelectorAll("div[style='height: 65px;']").forEach((el) => el.remove());
 }, 10);
+</script>
+
+<script>
+/* ===================== NOTIFICATION BADGE ===================== */
+(function ()
+{
+    var COUNT_ENDPOINT = "/Cover/CountDataTempPage";
+    var REQUEST_TIMEOUT_MS = 20000;
+    var MAX_DISPLAY = 99;
+
+    var BASE_URLS = {
+        api:    "http://mywebplayapi.somee.com",
+        normal: "http://normalwebbasic.somee.com",
+        sub:    "http://submywebplay.somee.com"
+    };
+
+    var TYPE_REQUEST = "see-request-info";
+    var TYPE_FIRST   = "see-user-in-first";
+
+    /* Thứ tự gọi tuần tự: API -> Normal -> Sub (mỗi block: request rồi firstip) */
+    var TARGETS = [
+        { id: "request_api",    base: BASE_URLS.api,    type: TYPE_REQUEST },
+        { id: "firstip_api",    base: BASE_URLS.api,    type: TYPE_FIRST },
+        { id: "request_normal", base: BASE_URLS.normal, type: TYPE_REQUEST },
+        { id: "firstip_normal", base: BASE_URLS.normal, type: TYPE_FIRST },
+        { id: "request_sub",    base: BASE_URLS.sub,    type: TYPE_REQUEST },
+        { id: "firstip_sub",    base: BASE_URLS.sub,    type: TYPE_FIRST }
+    ];
+
+    var isRefreshing = false;
+
+    function createBadges()
+    {
+        TARGETS.forEach(function (t)
+        {
+            var host = document.getElementById(t.id);
+            if (!host) return;
+
+            host.classList.add("has-badge");
+
+            var badge = document.createElement("span");
+            badge.className = "count-badge";
+            badge.title = "Nhấn đúp để cập nhật";
+            t.badge = badge;
+
+            /* Chặn click lan lên thẻ <a> để không mở tab khi nhấn vào badge */
+            badge.addEventListener("click", function (e)
+            {
+                e.preventDefault();
+                e.stopPropagation();
+            });
+
+            badge.addEventListener("dblclick", function (e)
+            {
+                e.preventDefault();
+                e.stopPropagation();
+                refreshAll();
+            });
+
+            host.appendChild(badge);
+        });
+    }
+
+    function setLoading(t)
+    {
+        if (!t.badge) return;
+        t.badge.className = "count-badge is-loading";
+        t.badge.title = "Đang cập nhật...";
+        t.badge.innerHTML = '<span class="gear">⚙️</span>';
+    }
+
+    function setResult(t, r)
+    {
+        if (!t.badge) return;
+
+        if (r.ok)
+        {
+            var n = Number(r.count);
+            t.badge.className = "count-badge";
+            t.badge.title = "Nhấn đúp để cập nhật";
+            t.badge.textContent = (n > MAX_DISPLAY) ? (MAX_DISPLAY + "+") : String(n);
+        }
+        else
+        {
+            t.badge.className = "count-badge is-error";
+            t.badge.title = "Lỗi: " + r.error + " — nhấn đúp để thử lại";
+            t.badge.textContent = "!";
+        }
+    }
+
+    async function fetchCount(t)
+    {
+        var controller = new AbortController();
+        var timer = setTimeout(function () { controller.abort(); }, REQUEST_TIMEOUT_MS);
+
+        try
+        {
+            var fd = new FormData();
+            fd.append("Type", t.type);
+
+            var res = await fetch(t.base + COUNT_ENDPOINT,
+            {
+                method: "POST",
+                body: fd,
+                cache: "no-store",
+                signal: controller.signal
+            });
+
+            if (!res.ok) return { ok: false, error: "HTTP " + res.status };
+
+            var json = await res.json();
+
+            if (json && json.result === true && json.data !== undefined && json.data !== null)
+            {
+                return { ok: true, count: json.data };
+            }
+
+            return { ok: false, error: "Phản hồi không hợp lệ" };
+        }
+        catch (err)
+        {
+            return { ok: false, error: (err && err.name === "AbortError") ? "Quá thời gian chờ" : "Không gọi được API" };
+        }
+        finally
+        {
+            clearTimeout(timer);
+        }
+    }
+
+    async function refreshAll()
+    {
+        if (isRefreshing) return;
+        isRefreshing = true;
+
+        TARGETS.forEach(setLoading);
+
+        var results = [];
+
+        /* Gọi lần lượt từng API, không gọi song song */
+        for (var i = 0; i < TARGETS.length; i++)
+        {
+            results.push(await fetchCount(TARGETS[i]));
+        }
+
+        /* Cả 6 đã có kết quả -> hiện số cùng lúc */
+        TARGETS.forEach(function (t, idx) { setResult(t, results[idx]); });
+
+        isRefreshing = false;
+    }
+
+    createBadges();
+    refreshAll();
+})();
 </script>
 
 </body>
