@@ -428,6 +428,13 @@ body
                 <a class="btn sub" onclick="RedirectToUrl('Rw1qWjdsTxn5Y//oKH0X7S2QeB4pIz+nY58XVXflfwVR301xG0DtE5GAhX1IHM08exfrJpSs6gzTDO1MUFgImx5q/5Hj4a/+AFOlY1TugegEIBHsQYSc4TwrXcwbwCNF'); return false;">🎀 Save Bug List</a>
                 <a class="btn sub" onclick="RedirectToUrl('Rw1qWjdsTxn5Y//oKH0X7S2QeB4pIz+nY58XVXflfwVR301xG0DtE5GAhX1IHM08XyDBU+icvQMHbFURwfOisrFma3k8e6VexqbbfvZKRMppTHt4N6sLJA5ZnY2GLTAbHjQbK/qU6qgGFfQdiEpI5hj9B1YlueRkFSYYEfezzFppJKuteaLOgRRsBSOMVQXj'); return false;">📨 See Request Info</a>
                 <a class="btn sub" onclick="RedirectToUrl('Rw1qWjdsTxn5Y//oKH0X7S2QeB4pIz+nY58XVXflfwVR301xG0DtE5GAhX1IHM08XyDBU+icvQMHbFURwfOisrFma3k8e6VexqbbfvZKRMppTHt4N6sLJA5ZnY2GLTAbHjQbK/qU6qgGFfQdiEpI5ntiiKH+BKKKeUYec+OV5H7jrlonLLXXjHdUGtxUlHiG'); return false;">👤 See User In First</a>
+                <a id="firstip_sub" class="btn sub" onclick="RedirectToUrl('Rw1qWjdsTxn5Y//oKH0X7S2QeB4pIz+nY58XVXflfwVR301xG0DtE5GAhX1IHM08XyDBU+icvQMHbFURwfOisgmCPKI39i/IUkLNZucHeLCPKpf7R/3wHJa/Or6FaEtMwU+uN6lUqXdz8QLKHg9Grgf56tV3r8yExJegaKfdfmKla+9FSTvQX2hO2YDTXKuJ');return false;">
+                    💚 See Temp Page (First IP)
+                </a>
+
+                <a id="request_sub" class="btn sub" onclick="RedirectToUrl('Rw1qWjdsTxn5Y//oKH0X7S2QeB4pIz+nY58XVXflfwVR301xG0DtE5GAhX1IHM08XyDBU+icvQMHbFURwfOisgmCPKI39i/IUkLNZucHeLCPKpf7R/3wHJa/Or6FaEtMwU+uN6lUqXdz8QLKHg9GrurFV1Z8Wb+rmEojWdQQRsJx+jA0mHm0KePs9fKYJ0TH');return false;">
+                    🧡 See Temp Page (Request Info)
+                </a>
                 <a class="btn sub" onclick="RedirectToUrl('Rw1qWjdsTxn5Y//oKH0X7S2QeB4pIz+nY58XVXflfwVR301xG0DtE5GAhX1IHM08XyDBU+icvQMHbFURwfOisrFma3k8e6VexqbbfvZKRMppTHt4N6sLJA5ZnY2GLTAbHjQbK/qU6qgGFfQdiEpI5tv4CHDFxFRZUkUIGONVZ64WLqTvEDA7Sc/CUJsclKn/'); return false;">🐞 See Bug List</a>
                 <a class="btn sub" onclick="RedirectToUrl('Rw1qWjdsTxn5Y//oKH0X7S2QeB4pIz+nY58XVXflfwVR301xG0DtE5GAhX1IHM08XyDBU+icvQMHbFURwfOisrFma3k8e6VexqbbfvZKRMppTHt4N6sLJA5ZnY2GLTAbHjQbK/qU6qgGFfQdiEpI5kJ5ure2uKbjp6UtwOgtLBzhsnRSpv942fLRnU2EDvNC'); return false;">📧 See Mail Log</a>
                 <a class="btn sub" onclick="RedirectToUrl('Rw1qWjdsTxn5Y//oKH0X7S2QeB4pIz+nY58XVXflfwVR301xG0DtE5GAhX1IHM08XyDBU+icvQMHbFURwfOisrFma3k8e6VexqbbfvZKRMppTHt4N6sLJA5ZnY2GLTAbHjQbK/qU6qgGFfQdiEpI5kjsxYlSUjWFDUl7b7knQw48CoHpdvvQJh4Az1Z8eLl/'); return false;">⚠️ See Error Log</a>
@@ -439,14 +446,6 @@ body
                 </a>
                 <a class="btn sub" href="http://submywebplay.somee.com/Cover/IAmNotMyWebPlay" target="_blank">
                     🌹 I'm Not MyWebPlay
-                </a>
-
-                <a id="firstip_sub" class="btn sub" onclick="RedirectToUrl('Rw1qWjdsTxn5Y//oKH0X7S2QeB4pIz+nY58XVXflfwVR301xG0DtE5GAhX1IHM08XyDBU+icvQMHbFURwfOisgmCPKI39i/IUkLNZucHeLCPKpf7R/3wHJa/Or6FaEtMwU+uN6lUqXdz8QLKHg9Grgf56tV3r8yExJegaKfdfmKla+9FSTvQX2hO2YDTXKuJ');return false;">
-                    💚 See Temp Page (First IP)
-                </a>
-
-                <a id="request_sub" class="btn sub" onclick="RedirectToUrl('Rw1qWjdsTxn5Y//oKH0X7S2QeB4pIz+nY58XVXflfwVR301xG0DtE5GAhX1IHM08XyDBU+icvQMHbFURwfOisgmCPKI39i/IUkLNZucHeLCPKpf7R/3wHJa/Or6FaEtMwU+uN6lUqXdz8QLKHg9GrurFV1Z8Wb+rmEojWdQQRsJx+jA0mHm0KePs9fKYJ0TH');return false;">
-                    🧡 See Temp Page (Request Info)
                 </a>
 
             </div>
