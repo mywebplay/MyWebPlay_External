@@ -69,11 +69,11 @@
 
     if (difference > 0)
     {
-        alert("Số lượng data của bạn đã tăng lên " + difference + " record mới kể từ lúc bạn truy cập vào lần cuối.");
+        alert("Số lượng data của bạn đã TĂNG LÊN " + difference + " record mới kể từ lúc bạn truy cập trang kết quả này vào lần cuối.");
     }
     else if (difference < 0)
     {
-        alert("Số lượng data của bạn đã giảm đi " + Math.abs(difference) + " record kể từ lúc bạn truy cập vào lần cuối.");
+        alert("Số lượng data của bạn đã GIẢM ĐI " + Math.abs(difference) + " record kể từ lúc bạn truy cập trang kết quả này vào lần cuối.");
     }
 
     // Cập nhật mốc lịch sử cho lần truy cập tiếp theo.
