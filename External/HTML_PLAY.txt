@@ -22,7 +22,8 @@
 .processing-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.15);          /* nền tối nhẹ, không che hết */
+    /* background: rgba(0, 0, 0, 0.15);   */       /* nền tối nhẹ, không che hết */
+    background: black;
     -webkit-backdrop-filter: blur(8px);       /* Safari / iOS */
     backdrop-filter: blur(8px);               /* làm mờ nội dung phía sau */
     display: flex;
