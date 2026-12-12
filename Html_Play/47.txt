@@ -1,1 +1,85 @@
+<!-- Theo dõi số lượng data thay đổi giữa các lần truy cập /Cover/SeeQueryDX -->
+<script>
+(function()
+{
+    var params = new URLSearchParams(window.location.search);
+    var code = params.get("code");
 
+    if (code !== "see-request-info" && code !== "see-user-in-first")
+    {
+        return;
+    }
+
+    var storageKey = "data_count_history";
+    var defaultData = {
+        "see-user-in-first": 0,
+        "see-request-info": 0
+    };
+
+    var historyData = localStorage.getItem(storageKey);
+
+    // Lần đầu áp dụng HTML PLAY: chỉ khởi tạo localStorage.
+    if (historyData === null)
+    {
+        localStorage.setItem(storageKey, JSON.stringify(defaultData));
+        return;
+    }
+
+    try
+    {
+        historyData = JSON.parse(historyData);
+    }
+    catch (e)
+    {
+        localStorage.setItem(storageKey, JSON.stringify(defaultData));
+        return;
+    }
+
+    // Kiểm tra dữ liệu lịch sử hợp lệ.
+    if (
+        typeof historyData !== "object" ||
+        historyData === null ||
+        typeof historyData[code] !== "number"
+    )
+    {
+        historyData = Object.assign({}, defaultData, historyData || {});
+        localStorage.setItem(storageKey, JSON.stringify(historyData));
+        return;
+    }
+
+    // Lấy số lượng data hiện tại từ trang cha.
+    var countElement = document.getElementById("rsCount");
+
+    if (!countElement)
+    {
+        return;
+    }
+
+    var currentCount = parseInt(countElement.textContent.trim(), 10);
+
+    if (isNaN(currentCount))
+    {
+        return;
+    }
+
+    var previousCount = historyData[code];
+
+    // So sánh số lượng data.
+    var difference = currentCount - previousCount;
+
+    if (difference > 0)
+    {
+        alert("Số lượng data của bạn đã tăng lên " + difference + " record mới kể từ lúc bạn truy cập vào lần cuối.");
+    }
+    else if (difference < 0)
+    {
+        alert("Số lượng data của bạn đã giảm đi " + Math.abs(difference) + " record kể từ lúc bạn truy cập vào lần cuối.");
+    }
+
+    // Cập nhật mốc lịch sử cho lần truy cập tiếp theo.
+    historyData[code] = currentCount;
+
+    localStorage.setItem(storageKey, JSON.stringify(historyData));
+
+})();
+</script>
