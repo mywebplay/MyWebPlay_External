@@ -235,7 +235,7 @@
 <div id="ipResultModal">
     <div class="ip-modal-box">
         <button type="button" class="ip-modal-close" onclick="hideIpResultModal()" aria-label="Đóng">&times;</button>
-        <h3 class="ip-modal-title">DANH SÁCH CÁC IP ĐÃ BỊ LỌC RA KHỎI DANH SÁCH CỦA BẠN</h3>
+        <h3 class="ip-modal-title">DANH SÁCH CÁC IP ĐÃ BỊ LỌC/LOẠI BỎ DUPLICATE</h3>
         <div id="ipResultBody" class="ip-modal-body"></div>
     </div>
 </div>
@@ -248,7 +248,7 @@
 	
 	    <div id="path">
 	        <label>
-	            <input type="radio" name="path"
+	            <input type="radio" name="path" id="rbFirstIP"
 	                   value="e2vGA8MtU7nzn9YxWFyXztliJpoIMmp7JFLrcGKhONfxgoAv0Z+KzrDtkFXGikzjQjXzNKbeG5sGDAFdkrksP7n6+trCAH3QpxMyjv4/cSTZfujqaMCWoH8RHOhIJ4VdmVikaTxAGyjKDtnJJ1PUTecRSSWhHriEueFlfVCXQ1xN4MDWaFtKTgPWlj8PYceGTGdctgwrjgsC5yo30MUlCSgaVFeHUnIK7OdHL1RHoB9vJUKRSTq0oRlT5tM2uO8VPm+7EzTzObQHawPinaf+GLQCaML+A6ptW/w/MysxUpQv22hk7d6qoSndUG/uenFL"
 	                   checked>
 	            ListIPComeToHereTheFirst
@@ -264,42 +264,37 @@
 	</div>
 	
 	<button id="action" onclick="callApi(event)">Hành động</button>
-	<br /><br />
-    <a style="display: block; text-align: center; color: green; cursor: pointer; text-decoration: none;" onclick="locIP()">Lọc danh sách IP truy cập lần đầu</a>
 </div>
 
 <script>
-    async function locIP()
-	{
-		showLoadingModal();
+	// Trả về mảng IP trùng nếu lọc thành công, trả về null nếu thất bại
+	async function locIP() {
 		try {
 			const formData = new FormData();
-       		formData.append("Key", "YbP2NXqq0QF7HwzMb2oYT28SO5omW5uRDMSYtM8CqEI=");
-            const response = await fetch("/Cover/FilterUserFirstIP", {
-                method: "POST",
-                body: formData
-            });
+			formData.append("Key", "YbP2NXqq0QF7HwzMb2oYT28SO5omW5uRDMSYtM8CqEI=");
 
-            const data = await response.json();
+			const response = await fetch("/Cover/FilterUserFirstIP", {
+				method: "POST",
+				body: formData
+			});
+			const data = await response.json();
 
-            if (data.result === true) {
-				var info = data.duplicateIP.join("\n");
-                var noi = (Array.isArray(data.duplicateIP) && data.duplicateIP.length > 0) ? '\n(một cửa sổ popup chứa kết quả danh sách các IP đã bị lọc của bạn sẽ hiện ra sau đó)' : '';
-                alert(data.message + noi);
-				if (Array.isArray(data.duplicateIP) && data.duplicateIP.length > 0) {
-				    showIpResultModal(info);
-				}
-            }
-			else
-			{
+			if (data.result !== true) {
 				alert(data.message);
+				return null;
 			}
-        } catch (err) {
-			alert("Đã xảy ra lỗi!");
-            console.log("API error:", err);
-        }
 
-		hideLoadingModal();
+			const list = Array.isArray(data.duplicateIP) ? data.duplicateIP : [];
+			const noi = list.length > 0
+				? '\n(một cửa sổ popup chứa kết quả danh sách các IP đã bị lọc của bạn sẽ hiện ra sau đó)'
+				: '';
+			alert(data.message + noi);
+			return list;
+		} catch (err) {
+			alert("Đã xảy ra lỗi!");
+			console.log("API error:", err);
+			return null;
+		}
 	}
 
 	function showIpResultModal(info) {
@@ -345,43 +340,57 @@
 	    modal.classList.remove("show");
 	}
 
-    async function callApi(e) {
-        showLoadingModal();
+	async function callApi(e) {
 		e.preventDefault();
-        document.getElementById("action").disabled = true;
-        const formData = new FormData();
-        formData.append("type", "READ_PART");
-		formData.append("path", document.querySelector('input[name="path"]:checked').value);
-        formData.append("split1", "[N-PLAY]");
-        formData.append("split2", "[T-PLAY]");
-		formData.append("colCount", "4");
-		formData.append("boquafirst", "true");
 
-        try {
-            const response = await fetch("/Cover/RegistForSecure", {
-                method: "POST",
-                body: formData
-            });
+		const button = document.getElementById("action");
+		const isFirstIP = document.getElementById("rbFirstIP").checked;
+		const path = document.querySelector('input[name="path"]:checked').value;
+		let duplicateIP = [];
 
-            const data = await response.json();
+		showLoadingModal();
+		button.disabled = true;
 
-            if (data.result === true) {
-                alert(`Thành công!\nSố lượng đã insert: ${data.count}`);
-				document.getElementById("action").disabled = false;
-            }
-			else
-			{
-				alert(`Thất bại!\nĐã xử lý đến record thứ ${data.count + 1} thì xảy ra lỗi.\nToàn bộ dữ liệu đã được rollback, không có record nào được lưu.`);
-				document.getElementById("action").disabled = false;
+		try {
+			if (isFirstIP) {
+				const result = await locIP();
+				if (result === null) return;   // lọc lỗi thì dừng, không insert
+
+				duplicateIP = result;
+				await new Promise(resolve => setTimeout(resolve, 3000));
 			}
-        } catch (err) {
-			alert("Đã xảy ra lỗi!");
-            console.log("API error:", err);
-            document.getElementById("action").disabled = false;
-        }
 
-		hideLoadingModal();
-    }
+			const formData = new FormData();
+			formData.append("type", "READ_PART");
+			formData.append("path", path);
+			formData.append("split1", "[N-PLAY]");
+			formData.append("split2", "[T-PLAY]");
+			formData.append("colCount", "4");
+			formData.append("boquafirst", "true");
+
+			const response = await fetch("/Cover/RegistForSecure", {
+				method: "POST",
+				body: formData
+			});
+			const data = await response.json();
+
+			if (data.result === true) {
+				alert(`Thành công!\nSố lượng đã insert: ${data.count}`);
+			} else {
+				alert(`Thất bại!\nĐã xử lý đến record thứ ${data.count + 1} thì xảy ra lỗi.\nToàn bộ dữ liệu đã được rollback, không có record nào được lưu.`);
+			}
+		} catch (err) {
+			alert("Đã xảy ra lỗi!");
+			console.log("API error:", err);
+		} finally {
+			button.disabled = false;
+			hideLoadingModal();
+
+			if (duplicateIP.length > 0) {
+				showIpResultModal(duplicateIP.join("\n"));
+			}
+		}
+	}
 
 setInterval(function () {
   document.querySelectorAll("div[style*='opacity: 0.9'][style*='z-index: 2147483647']").forEach((el) => el.remove());
