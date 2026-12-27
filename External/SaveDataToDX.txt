@@ -267,7 +267,7 @@
 </div>
 
 <script>
-	// Trả về mảng IP trùng nếu lọc thành công, trả về null nếu thất bại
+	// Trả về { message, list } nếu lọc thành công, trả về null nếu thất bại
 	async function locIP() {
 		try {
 			const formData = new FormData();
@@ -285,11 +285,7 @@
 			}
 
 			const list = Array.isArray(data.duplicateIP) ? data.duplicateIP : [];
-			const noi = list.length > 0
-				? '\n(một cửa sổ popup chứa kết quả danh sách các IP đã bị lọc của bạn sẽ hiện ra sau đó)'
-				: '';
-			alert(data.message + noi);
-			return list;
+			return { message: data.message, list: list };
 		} catch (err) {
 			alert("Đã xảy ra lỗi!");
 			console.log("API error:", err);
@@ -347,6 +343,7 @@
 		const isFirstIP = document.getElementById("rbFirstIP").checked;
 		const path = document.querySelector('input[name="path"]:checked').value;
 		let duplicateIP = [];
+		let filterMessage = "";   // thông báo của bước lọc, gộp vào alert cuối
 
 		showLoadingModal();
 		button.disabled = true;
@@ -356,7 +353,8 @@
 				const result = await locIP();
 				if (result === null) return;   // lọc lỗi thì dừng, không insert
 
-				duplicateIP = result;
+				duplicateIP = result.list;
+				filterMessage = result.message + "\n\n";
 				await new Promise(resolve => setTimeout(resolve, 3000));
 			}
 
@@ -374,13 +372,15 @@
 			});
 			const data = await response.json();
 
-			if (data.result === true) {
-				alert(`Thành công!\nSố lượng đã insert: ${data.count}`);
-			} else {
-				alert(`Thất bại!\nĐã xử lý đến record thứ ${data.count + 1} thì xảy ra lỗi.\nToàn bộ dữ liệu đã được rollback, không có record nào được lưu.`);
-			}
+			const insertMessage = data.result === true
+				? `Thành công!\nSố lượng đã insert: ${data.count}`
+				: `Thất bại!\nĐã xử lý đến record thứ ${data.count + 1} thì xảy ra lỗi.\nToàn bộ dữ liệu đã được rollback, không có record nào được lưu.`;
+			const note = duplicateIP.length > 0
+				? '\n\n(Đóng thông báo này để xem danh sách các IP đã bị lọc/loại bỏ duplicate)'
+				: '';
+			alert(filterMessage + insertMessage + note);
 		} catch (err) {
-			alert("Đã xảy ra lỗi!");
+			alert(filterMessage + "Đã xảy ra lỗi!");
 			console.log("API error:", err);
 		} finally {
 			button.disabled = false;
