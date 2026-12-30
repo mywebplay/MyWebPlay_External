@@ -3,6 +3,9 @@
 (function()
 {
     var params = new URLSearchParams(window.location.search);
+
+    if (window.location.search) return;
+    
     var code = params.get("code");
 
     if (code !== "see-request-info" && code !== "see-user-in-first")
