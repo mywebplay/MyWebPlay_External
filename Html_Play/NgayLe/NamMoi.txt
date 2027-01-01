@@ -1,0 +1,1088 @@
+<!-- Layout Happy New Year - Tết Việt Nam -->
+<div id="mwptet27_root">
+  <canvas id="mwptet27_fireworks"></canvas>
+  <canvas id="mwptet27_petals"></canvas>
+
+  <!-- Ánh trăng -->
+  <div class="mwptet27-moon"></div>
+
+  <!-- Bầu trời lấp lánh -->
+  <div class="mwptet27-stars">
+    <span>✦</span><span>✧</span><span>✦</span>
+    <span>✧</span><span>✦</span><span>✧</span>
+    <span>✧</span><span>✦</span><span>✧</span>
+  </div>
+
+  <!-- Lồng đèn bên trái -->
+  <div class="mwptet27-lantern mwptet27-lantern-l">
+    <div class="mwptet27-lantern-top"></div>
+    <div class="mwptet27-lantern-body">
+      <div class="mwptet27-lantern-rib"></div>
+      <span>福</span>
+    </div>
+    <div class="mwptet27-lantern-bottom"></div>
+    <div class="mwptet27-lantern-tassel"></div>
+  </div>
+
+  <!-- Lồng đèn bên phải -->
+  <div class="mwptet27-lantern mwptet27-lantern-r">
+    <div class="mwptet27-lantern-top"></div>
+    <div class="mwptet27-lantern-body">
+      <div class="mwptet27-lantern-rib"></div>
+      <span>春</span>
+    </div>
+    <div class="mwptet27-lantern-bottom"></div>
+    <div class="mwptet27-lantern-tassel"></div>
+  </div>
+
+  <!-- Cành hoa mai -->
+  <svg class="mwptet27-branch mwptet27-branch-l"
+       viewBox="0 0 330 330" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="mwptet27-wood" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#a36a35"/>
+        <stop offset="1" stop-color="#51301b"/>
+      </linearGradient>
+      <radialGradient id="mwptet27-yellow">
+        <stop offset="0" stop-color="#fff8b2"/>
+        <stop offset=".65" stop-color="#ffdf55"/>
+        <stop offset="1" stop-color="#d99116"/>
+      </radialGradient>
+    </defs>
+
+    <path d="M-20 300 Q70 230 90 160 Q110 100 180 75
+             M75 205 Q40 145 10 115
+             M100 155 Q160 160 195 125
+             M160 85 Q175 40 220 20
+             M195 125 Q250 115 285 70"
+          fill="none" stroke="url(#mwptet27-wood)"
+          stroke-width="8" stroke-linecap="round"/>
+
+    <g fill="#4d9b51">
+      <ellipse cx="38" cy="170" rx="9" ry="20" transform="rotate(-40 38 170)"/>
+      <ellipse cx="126" cy="143" rx="9" ry="20" transform="rotate(45 126 143)"/>
+      <ellipse cx="177" cy="47" rx="9" ry="20" transform="rotate(-40 177 47)"/>
+      <ellipse cx="224" cy="112" rx="9" ry="20" transform="rotate(50 224 112)"/>
+      <ellipse cx="272" cy="80" rx="9" ry="20" transform="rotate(55 272 80)"/>
+    </g>
+
+    <g fill="url(#mwptet27-yellow)" stroke="#dba12e" stroke-width="1">
+      <g transform="translate(85 145)">
+        <ellipse cy="-13" rx="9" ry="15"/>
+        <ellipse cy="-13" rx="9" ry="15" transform="rotate(72)"/>
+        <ellipse cy="-13" rx="9" ry="15" transform="rotate(144)"/>
+        <ellipse cy="-13" rx="9" ry="15" transform="rotate(216)"/>
+        <ellipse cy="-13" rx="9" ry="15" transform="rotate(288)"/>
+        <circle r="5" fill="#d97915"/>
+      </g>
+      <g transform="translate(155 88)">
+        <ellipse cy="-12" rx="9" ry="14"/>
+        <ellipse cy="-12" rx="9" ry="14" transform="rotate(72)"/>
+        <ellipse cy="-12" rx="9" ry="14" transform="rotate(144)"/>
+        <ellipse cy="-12" rx="9" ry="14" transform="rotate(216)"/>
+        <ellipse cy="-12" rx="9" ry="14" transform="rotate(288)"/>
+        <circle r="5" fill="#d97915"/>
+      </g>
+      <g transform="translate(216 23)">
+        <ellipse cy="-12" rx="8" ry="13"/>
+        <ellipse cy="-12" rx="8" ry="13" transform="rotate(72)"/>
+        <ellipse cy="-12" rx="8" ry="13" transform="rotate(144)"/>
+        <ellipse cy="-12" rx="8" ry="13" transform="rotate(216)"/>
+        <ellipse cy="-12" rx="8" ry="13" transform="rotate(288)"/>
+        <circle r="4" fill="#d97915"/>
+      </g>
+      <g transform="translate(282 67)">
+        <ellipse cy="-12" rx="8" ry="13"/>
+        <ellipse cy="-12" rx="8" ry="13" transform="rotate(72)"/>
+        <ellipse cy="-12" rx="8" ry="13" transform="rotate(144)"/>
+        <ellipse cy="-12" rx="8" ry="13" transform="rotate(216)"/>
+        <ellipse cy="-12" rx="8" ry="13" transform="rotate(288)"/>
+        <circle r="4" fill="#d97915"/>
+      </g>
+    </g>
+  </svg>
+
+  <!-- Cành hoa đào -->
+  <svg class="mwptet27-branch mwptet27-branch-r"
+       viewBox="0 0 330 330" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="mwptet27-pink">
+        <stop offset="0" stop-color="#fff1db"/>
+        <stop offset=".6" stop-color="#ff9db9"/>
+        <stop offset="1" stop-color="#d83d70"/>
+      </radialGradient>
+    </defs>
+
+    <path d="M350 300 Q260 230 240 160 Q220 100 150 75
+             M255 205 Q290 145 320 115
+             M230 155 Q170 160 135 125
+             M170 85 Q155 40 110 20
+             M135 125 Q80 115 45 70"
+          fill="none" stroke="#71422e"
+          stroke-width="8" stroke-linecap="round"/>
+
+    <g fill="#6b9b51">
+      <ellipse cx="290" cy="170" rx="8" ry="19" transform="rotate(40 290 170)"/>
+      <ellipse cx="204" cy="143" rx="8" ry="19" transform="rotate(-45 204 143)"/>
+      <ellipse cx="153" cy="47" rx="8" ry="19" transform="rotate(40 153 47)"/>
+    </g>
+
+    <g fill="url(#mwptet27-pink)" stroke="#e36b8b" stroke-width=".8">
+      <g transform="translate(245 145)">
+        <ellipse cy="-13" rx="9" ry="15"/>
+        <ellipse cy="-13" rx="9" ry="15" transform="rotate(72)"/>
+        <ellipse cy="-13" rx="9" ry="15" transform="rotate(144)"/>
+        <ellipse cy="-13" rx="9" ry="15" transform="rotate(216)"/>
+        <ellipse cy="-13" rx="9" ry="15" transform="rotate(288)"/>
+        <circle r="4" fill="#e3a02a"/>
+      </g>
+      <g transform="translate(175 88)">
+        <ellipse cy="-12" rx="9" ry="14"/>
+        <ellipse cy="-12" rx="9" ry="14" transform="rotate(72)"/>
+        <ellipse cy="-12" rx="9" ry="14" transform="rotate(144)"/>
+        <ellipse cy="-12" rx="9" ry="14" transform="rotate(216)"/>
+        <ellipse cy="-12" rx="9" ry="14" transform="rotate(288)"/>
+        <circle r="4" fill="#e3a02a"/>
+      </g>
+      <g transform="translate(112 23)">
+        <ellipse cy="-12" rx="8" ry="13"/>
+        <ellipse cy="-12" rx="8" ry="13" transform="rotate(72)"/>
+        <ellipse cy="-12" rx="8" ry="13" transform="rotate(144)"/>
+        <ellipse cy="-12" rx="8" ry="13" transform="rotate(216)"/>
+        <ellipse cy="-12" rx="8" ry="13" transform="rotate(288)"/>
+        <circle r="4" fill="#e3a02a"/>
+      </g>
+      <g transform="translate(48 67)">
+        <ellipse cy="-12" rx="8" ry="13"/>
+        <ellipse cy="-12" rx="8" ry="13" transform="rotate(72)"/>
+        <ellipse cy="-12" rx="8" ry="13" transform="rotate(144)"/>
+        <ellipse cy="-12" rx="8" ry="13" transform="rotate(216)"/>
+        <ellipse cy="-12" rx="8" ry="13" transform="rotate(288)"/>
+        <circle r="4" fill="#e3a02a"/>
+      </g>
+    </g>
+  </svg>
+
+  <!-- Dải trang trí phía trên -->
+  <div class="mwptet27-top-garland">
+    <span>✦</span><span>✧</span><span>❀</span>
+    <span>✧</span><span>✦</span><span>❀</span>
+    <span>✧</span><span>✦</span>
+  </div>
+
+  <!-- Phong bao lì xì -->
+  <div class="mwptet27-envelope mwptet27-envelope-l">
+    <div class="mwptet27-envelope-flap"></div>
+    <span>福</span>
+    <i>✦</i>
+  </div>
+
+  <div class="mwptet27-envelope mwptet27-envelope-r">
+    <div class="mwptet27-envelope-flap"></div>
+    <span>春</span>
+    <i>✦</i>
+  </div>
+
+  <!-- Lời chúc -->
+  <div class="mwptet27-greeting">
+    <div class="mwptet27-eyebrow">
+      ✨ A BRAND NEW BEGINNING ✨
+    </div>
+
+    <div class="mwptet27-title">
+      HAPPY
+      <span>NEW YEAR</span>
+    </div>
+
+    <div class="mwptet27-divider">
+      <i></i><span>❀</span><i></i>
+    </div>
+
+    <div class="mwptet27-vietnamese">
+      CHÚC MỪNG NĂM MỚI
+    </div>
+
+    <div class="mwptet27-year" id="mwptet27_year">
+      2027
+    </div>
+
+    <div class="mwptet27-wish">
+      An Khang · Thịnh Vượng · Vạn Sự Như Ý
+    </div>
+
+    <div class="mwptet27-bottom-text">
+      MAY YOUR DREAMS BLOOM AND YOUR DAYS SHINE
+    </div>
+  </div>
+
+  <!-- Mây vàng trang trí -->
+  <div class="mwptet27-cloud mwptet27-cloud-l">
+    <svg viewBox="0 0 220 80">
+      <path d="M5 58 Q30 20 60 45 Q85 -5 115 30
+               Q150 0 165 42 Q200 20 215 58"
+            fill="none" stroke="#e9bc62" stroke-width="4"/>
+      <path d="M10 70 Q70 48 110 65 Q160 45 210 68"
+            fill="none" stroke="#e9bc62" stroke-width="3"/>
+    </svg>
+  </div>
+
+  <div class="mwptet27-cloud mwptet27-cloud-r">
+    <svg viewBox="0 0 220 80">
+      <path d="M5 58 Q30 20 60 45 Q85 -5 115 30
+               Q150 0 165 42 Q200 20 215 58"
+            fill="none" stroke="#e9bc62" stroke-width="4"/>
+      <path d="M10 70 Q70 48 110 65 Q160 45 210 68"
+            fill="none" stroke="#e9bc62" stroke-width="3"/>
+    </svg>
+  </div>
+
+  <!-- Ánh sáng nền -->
+  <div class="mwptet27-halo"></div>
+
+  <!-- Đường viền vàng -->
+  <div class="mwptet27-frame"></div>
+</div>
+
+<style>
+#mwptet27_root{
+  position:fixed!important;
+  inset:0!important;
+  width:100%!important;
+  height:100vh!important;
+  height:100dvh!important;
+  overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 50% 45%,#8e1420 0%,#5b0715 45%,#22040e 100%)!important;
+  opacity:1;
+  z-index:2147483647!important;
+  isolation:isolate;
+  pointer-events:none!important;
+  user-select:none;
+  -webkit-user-select:none;
+  font-family:Georgia,serif;
+}
+
+#mwptet27_root *{
+  pointer-events:none!important;
+  box-sizing:border-box;
+}
+
+#mwptet27_root.mwptet27-closing{
+  opacity:0!important;
+  transition:opacity 2s ease!important;
+}
+
+/* Canvas */
+#mwptet27_fireworks,
+#mwptet27_petals{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+#mwptet27_fireworks{z-index:2}
+#mwptet27_petals{z-index:7}
+
+/* Ánh trăng */
+.mwptet27-moon{
+  position:absolute;
+  top:9%;
+  left:50%;
+  transform:translateX(-50%);
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,
+    #fffde5,#ffe9a0 50%,#e9ac35 100%);
+  box-shadow:
+    0 0 25px 10px rgba(255,215,110,.35),
+    0 0 75px 30px rgba(255,195,70,.16);
+  opacity:.85;
+  z-index:1;
+}
+
+/* Sao */
+.mwptet27-stars span{
+  position:absolute;
+  color:#ffe9a1;
+  text-shadow:
+    0 0 8px #fff,
+    0 0 18px #ffdf74,
+    0 0 30px #ffb82e;
+  animation:mwptet27-twinkle 2s ease-in-out infinite alternate;
+}
+
+.mwptet27-stars span:nth-child(1){top:12%;left:12%;font-size:28px}
+.mwptet27-stars span:nth-child(2){top:27%;left:27%;font-size:20px;animation-delay:.5s}
+.mwptet27-stars span:nth-child(3){top:18%;right:30%;font-size:25px;animation-delay:1s}
+.mwptet27-stars span:nth-child(4){top:45%;right:12%;font-size:23px;animation-delay:1.5s}
+.mwptet27-stars span:nth-child(5){top:65%;left:12%;font-size:22px;animation-delay:.8s}
+.mwptet27-stars span:nth-child(6){top:76%;right:30%;font-size:26px;animation-delay:1.2s}
+.mwptet27-stars span:nth-child(7){top:35%;left:8%;font-size:18px;animation-delay:1.8s}
+.mwptet27-stars span:nth-child(8){top:58%;right:8%;font-size:25px;animation-delay:.3s}
+.mwptet27-stars span:nth-child(9){top:9%;left:70%;font-size:18px;animation-delay:2s}
+
+@keyframes mwptet27-twinkle{
+  from{opacity:.4;transform:scale(.7) rotate(0)}
+  to{opacity:1;transform:scale(1.3) rotate(35deg)}
+}
+
+/* Lồng đèn */
+.mwptet27-lantern{
+  position:absolute;
+  top:0;
+  width:100px;
+  height:180px;
+  z-index:8;
+  transform-origin:top center;
+  animation:mwptet27-lantern-swing 3s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 12px rgba(255,160,50,.4));
+}
+
+.mwptet27-lantern-l{left:8%;animation-delay:-1s}
+.mwptet27-lantern-r{right:8%;animation-delay:-2s}
+
+.mwptet27-lantern:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:49px;
+  width:2px;
+  height:28px;
+  background:#e7bd70;
+}
+
+.mwptet27-lantern-top{
+  position:absolute;
+  top:26px;
+  left:34px;
+  width:32px;
+  height:8px;
+  border-radius:4px;
+  background:linear-gradient(90deg,#a46a23,#ffe09a,#a46a23);
+}
+
+.mwptet27-lantern-body{
+  position:absolute;
+  top:34px;
+  left:14px;
+  width:72px;
+  height:95px;
+  border-radius:40% 40% 45% 45%;
+  background:linear-gradient(90deg,#8e0918,#ed3034 35%,#b30c22 75%,#6e0612);
+  border:2px solid #e9bd62;
+  box-shadow:
+    inset 0 0 18px rgba(255,210,100,.3),
+    0 0 25px rgba(255,65,40,.3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.mwptet27-lantern-body:before,
+.mwptet27-lantern-body:after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:rgba(255,214,126,.6);
+}
+
+.mwptet27-lantern-body:before{left:18px}
+.mwptet27-lantern-body:after{right:18px}
+
+.mwptet27-lantern-rib{
+  position:absolute;
+  inset:8px 0;
+  border-top:1px solid rgba(255,214,126,.5);
+  border-bottom:1px solid rgba(255,214,126,.5);
+  border-radius:50%;
+}
+
+.mwptet27-lantern-body span{
+  color:#ffe5a0;
+  font-size:29px;
+  font-weight:bold;
+  text-shadow:0 0 8px #ffce6a;
+}
+
+.mwptet27-lantern-bottom{
+  position:absolute;
+  top:126px;
+  left:34px;
+  width:32px;
+  height:8px;
+  background:linear-gradient(90deg,#a46a23,#ffe09a,#a46a23);
+}
+
+.mwptet27-lantern-tassel{
+  position:absolute;
+  top:134px;
+  left:49px;
+  height:40px;
+  width:2px;
+  background:#e8b84c;
+}
+
+.mwptet27-lantern-tassel:after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:-7px;
+  width:15px;
+  height:15px;
+  border-radius:50% 50% 20% 20%;
+  background:#e6a52e;
+}
+
+@keyframes mwptet27-lantern-swing{
+  from{transform:rotate(-7deg)}
+  to{transform:rotate(7deg)}
+}
+
+/* Cành hoa */
+.mwptet27-branch{
+  position:absolute;
+  top:auto;
+  bottom:-35px;
+  width:clamp(170px,27vw,340px);
+  height:auto;
+  z-index:9;
+  filter:drop-shadow(0 0 9px rgba(255,195,70,.22));
+  animation:mwptet27-branch-sway 5s ease-in-out infinite alternate;
+}
+
+.mwptet27-branch-l{left:-15px;transform-origin:bottom left}
+.mwptet27-branch-r{right:-15px;transform-origin:bottom right}
+
+@keyframes mwptet27-branch-sway{
+  from{margin-bottom:-3px}
+  to{margin-bottom:8px}
+}
+
+/* Lì xì */
+.mwptet27-envelope{
+  position:absolute;
+  bottom:12%;
+  width:65px;
+  height:95px;
+  background:linear-gradient(130deg,#ef3438,#a40718);
+  border:2px solid #e9bc60;
+  border-radius:5px;
+  z-index:10;
+  box-shadow:0 0 20px rgba(255,190,65,.3);
+  animation:mwptet27-envelope-float 3s ease-in-out infinite alternate;
+}
+
+.mwptet27-envelope-l{left:19%;transform:rotate(-12deg)}
+.mwptet27-envelope-r{right:19%;transform:rotate(12deg);animation-delay:1s}
+
+.mwptet27-envelope-flap{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:35px;
+  background:linear-gradient(135deg,#f94a48,#b30a1c);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  border-bottom:1px solid #f2cb77;
+}
+
+.mwptet27-envelope span{
+  position:absolute;
+  top:38px;
+  width:100%;
+  text-align:center;
+  color:#ffe7a3;
+  font-size:25px;
+}
+
+.mwptet27-envelope i{
+  position:absolute;
+  bottom:5px;
+  right:7px;
+  color:#ffdc7e;
+  font-size:12px;
+}
+
+@keyframes mwptet27-envelope-float{
+  from{margin-bottom:-5px}
+  to{margin-bottom:10px}
+}
+
+/* Mây */
+.mwptet27-cloud{
+  position:absolute;
+  bottom:4%;
+  width:210px;
+  opacity:.65;
+  z-index:3;
+  filter:drop-shadow(0 0 8px rgba(255,200,100,.4));
+  animation:mwptet27-cloud-float 5s ease-in-out infinite alternate;
+}
+
+.mwptet27-cloud-l{left:4%}
+.mwptet27-cloud-r{right:4%;animation-delay:2s}
+
+.mwptet27-cloud svg{width:100%;height:auto}
+
+@keyframes mwptet27-cloud-float{
+  from{transform:translateY(0)}
+  to{transform:translateY(-12px)}
+}
+
+/* Dải trang trí */
+.mwptet27-top-garland{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:45px;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  color:#f9d47c;
+  font-size:22px;
+  text-shadow:0 0 10px #ffcc66;
+  opacity:.8;
+  z-index:5;
+}
+
+/* Vầng sáng trung tâm */
+.mwptet27-halo{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:min(750px,90vw);
+  height:min(430px,65vh);
+  transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse,
+    rgba(255,180,50,.17),
+    rgba(255,100,40,.06) 50%,
+    transparent 75%);
+  filter:blur(20px);
+  z-index:1;
+}
+
+/* Viền trang trí */
+.mwptet27-frame{
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(255,205,105,.28);
+  outline:1px solid rgba(255,205,105,.12);
+  outline-offset:5px;
+  z-index:15;
+}
+
+.mwptet27-frame:before,
+.mwptet27-frame:after{
+  content:"✦";
+  position:absolute;
+  color:#ffe0a0;
+  font-size:25px;
+  text-shadow:0 0 12px #ffd36d;
+}
+
+.mwptet27-frame:before{top:-12px;left:-10px}
+.mwptet27-frame:after{bottom:-12px;right:-10px}
+
+/* Lời chúc */
+.mwptet27-greeting{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:100%;
+  padding:0 15px;
+  text-align:center;
+  transform:translate(-50%,-50%);
+  z-index:12;
+  opacity:0;
+  animation:mwptet27-greet 13s ease-in-out .5s 1 both;
+}
+
+.mwptet27-eyebrow{
+  color:#ffe5ad;
+  font-size:clamp(10px,1.4vw,15px);
+  letter-spacing:.35em;
+  text-shadow:0 0 12px rgba(255,210,120,.8);
+  margin-bottom:18px;
+}
+
+.mwptet27-title{
+  font-family:Georgia,serif;
+  font-size:clamp(40px,8vw,100px);
+  font-weight:bold;
+  line-height:.95;
+  letter-spacing:.06em;
+  background:linear-gradient(180deg,
+    #fff8d9 0%,
+    #ffe8a1 20%,
+    #e5a52c 45%,
+    #fff0ba 65%,
+    #b7781c 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(94,25,0,.7))
+         drop-shadow(0 0 15px rgba(255,207,99,.65));
+}
+
+.mwptet27-title span{
+  display:block;
+  font-size:1.15em;
+  margin-top:9px;
+}
+
+.mwptet27-divider{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:15px;
+  margin:24px auto 17px;
+}
+
+.mwptet27-divider i{
+  width:clamp(35px,9vw,110px);
+  height:1px;
+  background:linear-gradient(90deg,transparent,#f9d77e);
+}
+
+.mwptet27-divider i:last-child{
+  transform:rotate(180deg);
+}
+
+.mwptet27-divider span{
+  color:#ffe29a;
+  font-size:24px;
+  text-shadow:0 0 12px #ffc34e;
+  animation:mwptet27-twinkle 2s infinite alternate;
+}
+
+.mwptet27-vietnamese{
+  color:#fff0cf;
+  font-size:clamp(14px,2.5vw,27px);
+  font-weight:bold;
+  letter-spacing:.22em;
+  text-shadow:0 0 12px rgba(255,217,140,.8);
+}
+
+.mwptet27-year{
+  margin-top:12px;
+  font-size:clamp(35px,5.5vw,64px);
+  font-weight:bold;
+  letter-spacing:.2em;
+  color:#ffda7a;
+  text-shadow:
+    0 0 8px #ffb52f,
+    0 0 20px rgba(255,192,70,.8),
+    0 0 40px rgba(255,170,40,.4);
+}
+
+.mwptet27-wish{
+  margin-top:14px;
+  color:#ffe9bd;
+  font-size:clamp(11px,1.8vw,18px);
+  letter-spacing:.12em;
+  text-shadow:0 0 10px rgba(255,220,150,.6);
+}
+
+.mwptet27-bottom-text{
+  margin-top:25px;
+  color:rgba(255,228,176,.65);
+  font-size:clamp(8px,1vw,11px);
+  letter-spacing:.22em;
+}
+
+@keyframes mwptet27-greet{
+  0%,10%{
+    opacity:0;
+    filter:blur(15px);
+    transform:translate(-50%,-45%) scale(.85);
+  }
+  23%,75%{
+    opacity:1;
+    filter:blur(0);
+    transform:translate(-50%,-50%) scale(1);
+  }
+  90%,100%{
+    opacity:0;
+    filter:blur(12px);
+    transform:translate(-50%,-55%) scale(1.06);
+  }
+}
+
+/* Responsive */
+@media(max-width:600px){
+  .mwptet27-moon{
+    width:65px;
+    height:65px;
+    top:12%;
+  }
+
+  .mwptet27-lantern{
+    transform:scale(.72);
+    transform-origin:top center;
+  }
+
+  .mwptet27-lantern-l{left:1%}
+  .mwptet27-lantern-r{right:1%}
+
+  .mwptet27-branch{
+    width:37vw;
+    bottom:-5px;
+  }
+
+  .mwptet27-envelope{
+    width:45px;
+    height:68px;
+    bottom:15%;
+  }
+
+  .mwptet27-envelope span{
+    top:28px;
+    font-size:18px;
+  }
+
+  .mwptet27-envelope-l{left:8%}
+  .mwptet27-envelope-r{right:8%}
+
+  .mwptet27-cloud{width:120px}
+
+  .mwptet27-greeting{
+    top:51%;
+  }
+
+  .mwptet27-eyebrow{letter-spacing:.2em}
+  .mwptet27-title{letter-spacing:.025em}
+  .mwptet27-divider{margin:17px auto 13px}
+  .mwptet27-wish{letter-spacing:.03em}
+  .mwptet27-bottom-text{letter-spacing:.08em}
+}
+
+@media(prefers-reduced-motion:reduce){
+  #mwptet27_root *{animation:none!important}
+  .mwptet27-greeting{opacity:1}
+}
+</style>
+
+<script>
+(function(){
+  var root=document.getElementById('mwptet27_root');
+
+  if(!root||root.getAttribute('data-init')==='1')return;
+
+  root.setAttribute('data-init','1');
+
+  /* Năm tự động */
+  var year=document.getElementById('mwptet27_year');
+
+  if(year){
+    year.textContent=new Date().getFullYear();
+  }
+
+  /* Canvas pháo hoa */
+  var cv=document.getElementById('mwptet27_fireworks');
+  var ctx=cv&&cv.getContext('2d');
+
+  var W=0;
+  var H=0;
+  var dpr=1;
+  var particles=[];
+  var rockets=[];
+  var raf=null;
+  var finished=false;
+  var lastLaunch=0;
+  var startTime=Date.now();
+
+  var colors=[
+    '#ffdf78',
+    '#ff4c55',
+    '#ff9c42',
+    '#ff75bb',
+    '#7ce9ff',
+    '#c6a1ff',
+    '#ffffff'
+  ];
+
+  function resize(){
+    if(finished||!root.isConnected)return;
+
+    dpr=Math.min(window.devicePixelRatio||1,2);
+
+    W=window.innerWidth;
+    H=window.innerHeight;
+
+    cv.width=W*dpr;
+    cv.height=H*dpr;
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+
+  /* Tạo pháo hoa */
+  function launchFirework(){
+    var x=W*(.12+Math.random()*.76);
+    var y=H*(.12+Math.random()*.43);
+
+    rockets.push({
+      x:x,
+      y:H+5,
+      tx:x,
+      ty:y,
+      speed:8+Math.random()*3,
+      color:colors[Math.floor(Math.random()*colors.length)]
+    });
+  }
+
+  function explode(x,y,color){
+    var count=65+Math.floor(Math.random()*35);
+    var offset=Math.random()*Math.PI*2;
+
+    for(var i=0;i<count;i++){
+      var angle=(Math.PI*2*i/count)+offset;
+      var speed=1.2+Math.random()*4.2;
+
+      particles.push({
+        x:x,
+        y:y,
+        vx:Math.cos(angle)*speed,
+        vy:Math.sin(angle)*speed,
+        life:1,
+        decay:.009+Math.random()*.012,
+        color:color,
+        size:Math.random()*2.2+1
+      });
+    }
+
+    /* Tia sáng phụ */
+    for(var j=0;j<12;j++){
+      particles.push({
+        x:x,
+        y:y,
+        vx:(Math.random()-.5)*3,
+        vy:(Math.random()-.5)*3,
+        life:1,
+        decay:.018,
+        color:'#fff3b0',
+        size:2.5
+      });
+    }
+  }
+
+  function drawFireworks(){
+    if(finished||!root.isConnected)return;
+
+    ctx.clearRect(0,0,W,H);
+
+    var now=Date.now();
+
+    /* Bắn pháo hoa định kỳ */
+    if(now-lastLaunch>650+Math.random()*500){
+      launchFirework();
+      lastLaunch=now;
+    }
+
+    /* Tên lửa bay */
+    for(var i=rockets.length-1;i>=0;i--){
+      var r=rockets[i];
+
+      var dx=r.tx-r.x;
+      var dy=r.ty-r.y;
+      var distance=Math.sqrt(dx*dx+dy*dy);
+
+      if(distance<r.speed){
+        explode(r.tx,r.ty,r.color);
+        rockets.splice(i,1);
+        continue;
+      }
+
+      r.x+=dx/distance*r.speed;
+      r.y+=dy/distance*r.speed;
+
+      ctx.beginPath();
+      ctx.arc(r.x,r.y,2,0,Math.PI*2);
+      ctx.fillStyle=r.color;
+      ctx.shadowBlur=12;
+      ctx.shadowColor=r.color;
+      ctx.fill();
+    }
+
+    /* Hạt pháo hoa */
+    for(var j=particles.length-1;j>=0;j--){
+      var p=particles[j];
+
+      p.x+=p.vx;
+      p.y+=p.vy;
+
+      p.vx*=.985;
+      p.vy=p.vy*.985+.025;
+
+      p.life-=p.decay;
+
+      if(p.life<=0){
+        particles.splice(j,1);
+        continue;
+      }
+
+      ctx.globalAlpha=p.life;
+      ctx.fillStyle=p.color;
+      ctx.shadowBlur=9;
+      ctx.shadowColor=p.color;
+
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+      ctx.fill();
+    }
+
+    ctx.globalAlpha=1;
+    ctx.shadowBlur=0;
+
+    raf=requestAnimationFrame(drawFireworks);
+  }
+
+  /* Cánh hoa mai và hoa đào */
+  var petalCv=document.getElementById('mwptet27_petals');
+  var pctx=petalCv&&petalCv.getContext('2d');
+
+  var petals=[];
+
+  function initPetals(){
+    petals=[];
+
+    var count=W<600?28:55;
+
+    for(var i=0;i<count;i++){
+      petals.push({
+        x:Math.random()*W,
+        y:Math.random()*H,
+        size:3+Math.random()*5,
+        speed:.5+Math.random()*1.4,
+        sway:Math.random()*2,
+        angle:Math.random()*6.28,
+        rotate:(Math.random()-.5)*.04,
+        color:Math.random()>.5?'#ffb3b9':'#ffdc69',
+        opacity:.5+Math.random()*.5
+      });
+    }
+  }
+
+  function drawPetals(){
+    if(finished||!root.isConnected)return;
+
+    pctx.clearRect(0,0,W,H);
+
+    for(var i=0;i<petals.length;i++){
+      var p=petals[i];
+
+      p.y+=p.speed;
+      p.x+=Math.sin(p.angle)*.65;
+      p.angle+=.015;
+      p.sway+=.03;
+
+      if(p.y>H+15){
+        p.y=-15;
+        p.x=Math.random()*W;
+      }
+
+      if(p.x>W+10)p.x=-10;
+      if(p.x<-10)p.x=W+10;
+
+      pctx.save();
+      pctx.translate(p.x,p.y);
+      pctx.rotate(p.angle);
+
+      pctx.globalAlpha=p.opacity;
+
+      pctx.fillStyle=p.color;
+      pctx.shadowBlur=8;
+      pctx.shadowColor=p.color;
+
+      pctx.beginPath();
+      pctx.ellipse(0,0,p.size*.65,p.size*1.5,0,0,Math.PI*2);
+      pctx.fill();
+
+      pctx.restore();
+    }
+
+    rafPetals=requestAnimationFrame(drawPetals);
+  }
+
+  var rafPetals=null;
+
+  /* Dừng và dọn hiệu ứng */
+  function finishTet(){
+    if(finished)return;
+
+    finished=true;
+
+    if(raf!==null){
+      cancelAnimationFrame(raf);
+      raf=null;
+    }
+
+    if(rafPetals!==null){
+      cancelAnimationFrame(rafPetals);
+      rafPetals=null;
+    }
+
+    window.removeEventListener('resize',resize);
+    document.removeEventListener('visibilitychange',visibilityHandler);
+
+    root.classList.add('mwptet27-closing');
+
+    window.setTimeout(function(){
+      if(root&&root.parentNode){
+        root.parentNode.removeChild(root);
+      }
+    },2100);
+  }
+
+  /* Tạm dừng khi tab ẩn */
+  function visibilityHandler(){
+    if(document.hidden){
+      if(raf!==null){
+        cancelAnimationFrame(raf);
+        raf=null;
+      }
+
+      if(rafPetals!==null){
+        cancelAnimationFrame(rafPetals);
+        rafPetals=null;
+      }
+
+    }else if(!finished&&root.isConnected){
+      if(raf===null)drawFireworks();
+      if(rafPetals===null)drawPetals();
+    }
+  }
+
+  /* Kết thúc theo animation lời chúc */
+  var greeting=root.querySelector('.mwptet27-greeting');
+
+  if(greeting){
+    greeting.addEventListener('animationend',function(e){
+      if(e.target===greeting&&e.animationName==='mwptet27-greet'){
+        finishTet();
+      }
+    });
+  }
+
+  window.addEventListener('resize',function(){
+    resize();
+    initPetals();
+  });
+
+  document.addEventListener('visibilitychange',visibilityHandler);
+
+  resize();
+  initPetals();
+
+  drawFireworks();
+  drawPetals();
+
+  /* Dự phòng */
+  window.setTimeout(finishTet,16500);
+
+})();
+</script>
