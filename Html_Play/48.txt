@@ -45,6 +45,13 @@
     var mwpx_json_hide_timer = null;
     var mwpx_json_selection_timer = null;
 
+    // Khôi phục trạng thái ban đầu của tooltip
+    function mwpx_json_reset_tooltip() {
+        mwpx_json_tooltip.textContent = 'Copy with beauty format json';
+        mwpx_json_tooltip.style.background = '';
+        mwpx_json_tooltip.style.borderColor = '';
+    }
+
     // Lấy vị trí ký tự không phải khoảng trắng tiếp theo
     function mwpx_json_next_non_space(text, index) {
         while (index < text.length && /\s/.test(text[index])) {
@@ -137,8 +144,6 @@
         if (start === -1) return null;
 
         var opener = text[start];
-        var closer = opener === '{' ? '}' : ']';
-
         var stack = [];
         var inString = false;
         var escaped = false;
@@ -458,12 +463,14 @@
         return null;
     }
 
-    // Ẩn nút
+    // Ẩn nút và khôi phục trạng thái ban đầu
     function mwpx_json_hide() {
         clearTimeout(mwpx_json_hide_timer);
 
         mwpx_json_tooltip.style.display = 'none';
         mwpx_json_selected_text = '';
+
+        mwpx_json_reset_tooltip();
     }
 
     // Hiển thị nút
@@ -487,6 +494,9 @@
             return;
         }
 
+        // Mỗi vùng chọn JSON mới đều bắt đầu bằng trạng thái ban đầu
+        mwpx_json_reset_tooltip();
+
         mwpx_json_selected_text = selected;
 
         var rect = selection.getRangeAt(0).getBoundingClientRect();
@@ -495,6 +505,9 @@
             mwpx_json_hide();
             return;
         }
+
+        // Đo kích thước sau khi hiển thị tạm thời
+        mwpx_json_tooltip.style.display = 'block';
 
         var width = mwpx_json_tooltip.offsetWidth;
         var height = mwpx_json_tooltip.offsetHeight;
@@ -512,7 +525,6 @@
 
         mwpx_json_tooltip.style.left = left + 'px';
         mwpx_json_tooltip.style.top = top + 'px';
-        mwpx_json_tooltip.style.display = 'block';
     }
 
     // Theo dõi vùng được bôi đen
@@ -600,10 +612,6 @@
 
             mwpx_json_hide_timer = setTimeout(function () {
                 mwpx_json_hide();
-
-                mwpx_json_tooltip.textContent = 'Copy with beauty format json';
-                mwpx_json_tooltip.style.background = '';
-                mwpx_json_tooltip.style.borderColor = '';
             }, 1000);
         } else {
             mwpx_json_tooltip.textContent = 'Copy failed!';
@@ -611,7 +619,7 @@
             clearTimeout(mwpx_json_hide_timer);
 
             mwpx_json_hide_timer = setTimeout(function () {
-                mwpx_json_tooltip.textContent = 'Copy with beauty format json';
+                mwpx_json_hide();
             }, 1200);
         }
     }
