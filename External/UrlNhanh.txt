@@ -448,6 +448,10 @@ body
                     🌹 I'm Not MyWebPlay
                 </a>
 
+                <a class="btn sub" onclick="RedirectToUrl('Rw1qWjdsTxn5Y//oKH0X7S2QeB4pIz+nY58XVXflfwVR301xG0DtE5GAhX1IHM08Fnp/E3VkANuTMgP3CTKFT9t9H1wlklh2hIMi4UfwvrFj/sTG/NLInNMIUWHX6CYd'); return false;">
+                   📊 Request Analytics
+                </a>
+
             </div>
         </div>
 
