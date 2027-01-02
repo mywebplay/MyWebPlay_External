@@ -139,7 +139,7 @@ input[type=file]{display:none}
 <div id="app">
   <header class="topbar">
     <div class="brand"><div class="brand-mark">✦</div><div>MyWebPlay Analytics<small>CSV REQUEST INSIGHTS</small></div></div>
-    <div class="top-actions">
+    <div class="top-actions" style="display:none">
       <button class="icon-btn" id="settingsBtn" aria-label="Cài đặt biểu đồ" title="Cài đặt">⚙️</button>
       <button class="filter-btn" id="filterBtn">Bộ lọc <span>⏷</span></button>
     </div>
@@ -348,11 +348,11 @@ async function readFiles(fileList){
     }
     state.rows=parsed;state.files=names;state.texts=texts;
     state.metric="ip";state.chart="bar";state.sites=[...SITE_HOSTS];state.allSites=true;state.time="all";state.from="";state.to="";state.ips=[];state.paths=[];
-    syncControls();$("uploadView").style.display="none";$("dashboard").style.display="flex";
+    syncControls();$("uploadView").style.display="none";$("dashboard").style.display="flex";document.querySelector(".top-actions").style.display="flex";
     await renderWithBusy("Đang tổng hợp dữ liệu...");
     if(skipped)toast("Đã bỏ qua "+skipped+" file trùng nội dung.");
   }catch(e){
-    hideBusy();$("uploadView").style.display="grid";$("dashboard").style.display="none";
+    hideBusy();$("uploadView").style.display="grid";$("dashboard").style.display="none";document.querySelector(".top-actions").style.display="none";
     $("uploadError").style.display="block";$("uploadError").textContent=e.message;
   }
 }
@@ -575,7 +575,7 @@ $("moreFilesInput").addEventListener("change",async e=>{
   }catch(err){state.rows=oldRows;state.files=oldFiles;hideBusy();toast(err.message);}
 });
 $("resetBtn").addEventListener("click",()=>{
-  state.rows=[];state.files=[];$("dashboard").style.display="none";$("uploadView").style.display="grid";$("uploadError").style.display="none";closePops();
+  state.rows=[];state.files=[];$("dashboard").style.display="none";document.querySelector(".top-actions").style.display="none";$("uploadView").style.display="grid";$("uploadError").style.display="none";closePops();
 });
 window.addEventListener("resize",()=>{if(state.rows.length&&!$("busy").classList.contains("show"))render();});
 })();
