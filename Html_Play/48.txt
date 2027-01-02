@@ -1,120 +1,236 @@
-<!-- Format JSON khi bôi đen văn bản trên trang cha -->
+```html
+<!-- Copy with beauty format JSON khi bôi đen văn bản trên trang cha -->
+
 <style>
-    #mwp_json_format_tooltip {
+    #mwpx_json_format_tooltip {
         position: fixed;
         z-index: 2147483647;
         display: none;
         padding: 5px 9px;
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        border-radius: 6px;
+        border: 1px solid #444;
+        border-radius: 5px;
         background: #252525;
-        color: #ffffff;
+        color: #fff;
         font-family: Arial, sans-serif;
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 600;
         line-height: 16px;
+        white-space: nowrap;
         cursor: pointer;
         user-select: none;
-        white-space: nowrap;
-        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
-        transition: opacity 0.12s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     }
 
-    #mwp_json_format_tooltip:hover {
-        background: #3b82f6;
-        border-color: #3b82f6;
+    #mwpx_json_format_tooltip:hover {
+        background: #2563eb;
+        border-color: #2563eb;
     }
 </style>
 
-<div id="mwp_json_format_tooltip">Copy with format json<div>
+<div id="mwpx_json_format_tooltip">Copy with beauty format json</div>
 
 <script>
 (function () {
-    var mwp_json_tooltip = document.getElementById('mwp_json_format_tooltip');
+    var mwpx_json_global = window;
+    var mwpx_json_tooltip = document.getElementById('mwpx_json_format_tooltip');
 
-    if (!mwp_json_tooltip || mwp_json_tooltip.dataset.initialized === '1') return;
+    if (!mwpx_json_tooltip) return;
 
-    mwp_json_tooltip.dataset.initialized = '1';
+    // Cleanup phiên bản cũ nếu HTML PLAY được load lại
+    if (typeof mwpx_json_global.mwpx_json_cleanup === 'function') {
+        mwpx_json_global.mwpx_json_cleanup();
+    }
 
-    var mwp_json_selected_text = '';
-    var mwp_json_hide_timer = null;
-    var mwp_json_selection_timer = null;
-    var mwp_json_is_hovering = false;
+    var mwpx_json_selected_text = '';
+    var mwpx_json_hide_timer = null;
+    var mwpx_json_selection_timer = null;
 
-    // Kiểm tra JSON hợp lệ
-    function mwp_json_try_parse(text) {
-        try {
-            var result = JSON.parse(text);
+    // Kiểm tra ký tự kết thúc chuỗi JSON
+    function mwpx_json_is_delimiter(char) {
+        return !char || char === ',' || char === '}' || char === ']' || char === ':';
+    }
 
-            if (result === null || typeof result !== 'object') {
-                return null;
+    // Chuẩn hóa các escape không hợp lệ bên trong chuỗi JSON
+    function mwpx_json_fix_escapes(text) {
+        var result = '';
+        var in_string = false;
+
+        for (var i = 0; i < text.length; i++) {
+            var c = text[i];
+
+            if (!in_string) {
+                result += c;
+
+                if (c === '"') {
+                    in_string = true;
+                }
+
+                continue;
             }
 
-            return result;
-        } catch (e) {
-            return null;
+            if (c === '\\') {
+                var next = text[i + 1];
+
+                if (next === undefined) {
+                    result += '\\\\';
+                    continue;
+                }
+
+                if ('"\\/bfnrt'.indexOf(next) !== -1) {
+                    result += c + next;
+                    i++;
+                    continue;
+                }
+
+                if (next === 'u' && /^[0-9a-fA-F]{4}$/.test(text.substring(i + 2, i + 6))) {
+                    result += text.substring(i, i + 6);
+                    i += 5;
+                    continue;
+                }
+
+                // Giữ lại dấu backslash dưới dạng ký tự thông thường
+                result += '\\\\';
+                continue;
+            }
+
+            if (c === '"') {
+                var j = i + 1;
+
+                while (j < text.length && /\s/.test(text[j])) {
+                    j++;
+                }
+
+                // Có dấu nháy kép liên tiếp: kiểm tra dấu nháy kế tiếp
+                if (text[j] === '"') {
+                    var k = j + 1;
+
+                    while (k < text.length && /\s/.test(text[k])) {
+                        k++;
+                    }
+
+                    if (mwpx_json_is_delimiter(text[k])) {
+                        // Dấu nháy hiện tại là dấu nháy bên trong chuỗi
+                        result += '\\"';
+                        continue;
+                    }
+                }
+
+                if (mwpx_json_is_delimiter(text[j])) {
+                    result += '"';
+                    in_string = false;
+                    continue;
+                }
+
+                // Dấu nháy nằm bên trong giá trị chuỗi
+                result += '\\"';
+                continue;
+            }
+
+            result += c;
         }
+
+        return result;
+    }
+
+    // Thử parse JSON và phục hồi khi cần
+    function mwpx_json_parse(text) {
+        var original = text.trim();
+
+        if (!original) return null;
+
+        // Ưu tiên JSON chuẩn, không chỉnh sửa
+        try {
+            var direct = JSON.parse(original);
+
+            if (direct !== null && typeof direct === 'object') {
+                return {
+                    data: direct,
+                    recovered: false
+                };
+            }
+        } catch (e) {
+        }
+
+        // Thử phục hồi cú pháp
+        try {
+            var repaired = mwpx_json_fix_escapes(original);
+            var parsed = JSON.parse(repaired);
+
+            if (parsed !== null && typeof parsed === 'object') {
+                return {
+                    data: parsed,
+                    recovered: true
+                };
+            }
+        } catch (e) {
+        }
+
+        return null;
     }
 
     // Ẩn nút
-    function mwp_json_hide_tooltip() {
-        clearTimeout(mwp_json_hide_timer);
-        mwp_json_tooltip.style.display = 'none';
-        mwp_json_selected_text = '';
+    function mwpx_json_hide() {
+        clearTimeout(mwpx_json_hide_timer);
+
+        mwpx_json_tooltip.style.display = 'none';
+        mwpx_json_selected_text = '';
     }
 
-    // Hiển thị nút tại vị trí vùng chọn
-    function mwp_json_show_tooltip(selection) {
-        if (!selection || selection.rangeCount === 0) return;
+    // Hiển thị nút
+    function mwpx_json_show(selection) {
+        if (!selection || selection.rangeCount === 0) {
+            mwpx_json_hide();
+            return;
+        }
+
+        var selected = selection.toString().trim();
+
+        if (!selected) {
+            mwpx_json_hide();
+            return;
+        }
+
+        var parsed = mwpx_json_parse(selected);
+
+        if (!parsed) {
+            mwpx_json_hide();
+            return;
+        }
+
+        mwpx_json_selected_text = selected;
 
         var range = selection.getRangeAt(0);
         var rect = range.getBoundingClientRect();
 
-        if (!rect || (!rect.width && !rect.height)) return;
-
-        mwp_json_selected_text = selection.toString().trim();
-
-        if (!mwp_json_selected_text || !mwp_json_try_parse(mwp_json_selected_text)) {
-            mwp_json_hide_tooltip();
+        if (!rect || (!rect.width && !rect.height)) {
+            mwpx_json_hide();
             return;
         }
 
-        var button_width = mwp_json_tooltip.offsetWidth || 100;
-        var button_height = mwp_json_tooltip.offsetHeight || 27;
+        var button_width = mwpx_json_tooltip.offsetWidth || 190;
+        var button_height = mwpx_json_tooltip.offsetHeight || 27;
 
-        var left = rect.left + (rect.width / 2) - (button_width / 2);
-        var top = rect.bottom + 7;
+        var left = rect.left + rect.width / 2 - button_width / 2;
+        var top = rect.bottom + 5;
 
-        // Tránh tràn khỏi màn hình
         left = Math.max(5, Math.min(left, window.innerWidth - button_width - 5));
 
         if (top + button_height > window.innerHeight - 5) {
-            top = rect.top - button_height - 7;
+            top = rect.top - button_height - 5;
         }
 
         top = Math.max(5, top);
 
-        mwp_json_tooltip.style.left = left + 'px';
-        mwp_json_tooltip.style.top = top + 'px';
-        mwp_json_tooltip.style.display = 'block';
+        mwpx_json_tooltip.style.left = left + 'px';
+        mwpx_json_tooltip.style.top = top + 'px';
+        mwpx_json_tooltip.style.display = 'block';
     }
 
-    // Theo dõi thao tác bôi đen
-    document.addEventListener('selectionchange', function () {
-        clearTimeout(mwp_json_selection_timer);
+    // Theo dõi vùng văn bản được bôi đen
+    function mwpx_json_on_selection() {
+        clearTimeout(mwpx_json_selection_timer);
 
-        mwp_json_selection_timer = setTimeout(function () {
-            var selection = window.getSelection();
-            var selected = selection ? selection.toString().trim() : '';
-
-            if (!selected) {
-                if (!mwp_json_is_hovering) {
-                    mwp_json_hide_tooltip();
-                }
-                return;
-            }
-
-            // Không xử lý khi đang chọn nội dung trong input/textarea
+        mwpx_json_selection_timer = setTimeout(function () {
             var active = document.activeElement;
 
             if (active && (
@@ -122,111 +238,4 @@
                 active.tagName === 'TEXTAREA' ||
                 active.isContentEditable
             )) {
-                mwp_json_hide_tooltip();
-                return;
-            }
-
-            mwp_json_show_tooltip(selection);
-        }, 120);
-    });
-
-    // Giữ nút khi rê chuột vào
-    mwp_json_tooltip.addEventListener('mouseenter', function () {
-        mwp_json_is_hovering = true;
-        clearTimeout(mwp_json_hide_timer);
-    });
-
-    // Rời nút thì kiểm tra lại vùng chọn
-    mwp_json_tooltip.addEventListener('mouseleave', function () {
-        mwp_json_is_hovering = false;
-
-        mwp_json_hide_timer = setTimeout(function () {
-            var selection = window.getSelection();
-
-            if (!selection || !selection.toString().trim()) {
-                mwp_json_hide_tooltip();
-            } else {
-                mwp_json_show_tooltip(selection);
-            }
-        }, 250);
-    });
-
-    // Copy bằng execCommand, không cần HTTPS
-    function mwp_json_copy_text(text) {
-        var textarea = document.createElement('textarea');
-
-        textarea.value = text;
-        textarea.style.position = 'fixed';
-        textarea.style.left = '-9999px';
-        textarea.style.top = '0';
-        textarea.style.opacity = '0';
-
-        document.body.appendChild(textarea);
-
-        textarea.focus();
-        textarea.select();
-
-        var success = false;
-
-        try {
-            success = document.execCommand('copy');
-        } catch (e) {
-            success = false;
-        }
-
-        document.body.removeChild(textarea);
-
-        return success;
-    }
-
-    // Format và copy JSON
-    mwp_json_tooltip.addEventListener('mousedown', function (e) {
-        // Không làm mất vùng chọn khi click
-        e.preventDefault();
-    });
-
-    mwp_json_tooltip.addEventListener('click', function () {
-        var json = mwp_json_try_parse(mwp_json_selected_text);
-
-        if (json === null) {
-            mwp_json_hide_tooltip();
-            return;
-        }
-
-        var formatted = JSON.stringify(json, null, 4);
-
-        if (mwp_json_copy_text(formatted)) {
-            mwp_json_tooltip.textContent = '✓ Copied!';
-            mwp_json_tooltip.style.background = '#16803c';
-
-            clearTimeout(mwp_json_hide_timer);
-
-            mwp_json_hide_timer = setTimeout(function () {
-                mwp_json_hide_tooltip();
-                mwp_json_tooltip.textContent = 'Copy with format json';
-                mwp_json_tooltip.style.background = '';
-            }, 1000);
-        } else {
-            mwp_json_tooltip.textContent = 'Copy failed!';
-            
-            setTimeout(function () {
-                mwp_json_tooltip.textContent = 'Copy with format json';
-            }, 1200);
-        }
-    });
-
-    // Ẩn khi cuộn trang
-    window.addEventListener('scroll', function () {
-        if (!mwp_json_is_hovering) {
-            mwp_json_hide_tooltip();
-        }
-    }, true);
-
-    window.addEventListener('resize', function () {
-        if (!mwp_json_is_hovering) {
-            mwp_json_hide_tooltip();
-        }
-    });
-
-})();
-</script>
+                mwpx_json_hide
