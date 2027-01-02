@@ -432,17 +432,55 @@
 
         if (!value) return '';
 
-        // Chuỗi đã có dấu nháy JSON
+        // Thử giải mã nhiều lớp JSON string
         if (value.charAt(0) === '"') {
-            try {
-                return JSON.parse(value);
-            } catch (e) {
-                // Giữ nguyên chuỗi nếu dữ liệu có dấu nháy lỗi
-                return value;
+            var decoded = value;
+
+            for (var depth = 0; depth < 5; depth++) {
+                try {
+                    decoded = JSON.parse(decoded);
+                } catch (e) {
+                    return depth === 0 ? value : decoded;
+                }
+
+                // Nếu sau khi giải mã là object hoặc array thì trả về cấu trúc thực
+                if (decoded !== null && typeof decoded === 'object') {
+                    return decoded;
+                }
+
+                // Nếu là chuỗi chứa JSON thì tiếp tục giải mã
+                if (typeof decoded === 'string') {
+                    var nestedText = decoded.trim();
+
+                    if (
+                        nestedText.charAt(0) === '{' ||
+                        nestedText.charAt(0) === '['
+                    ) {
+                        try {
+                            var nestedResult = JSON.parse(nestedText);
+
+                            if (
+                                nestedResult !== null &&
+                                typeof nestedResult === 'object'
+                            ) {
+                                return nestedResult;
+                            }
+                        } catch (e) {
+                            // Chuỗi JSON bên trong không hợp lệ: giữ nguyên chuỗi đã giải mã
+                            return decoded;
+                        }
+                    }
+
+                    return decoded;
+                }
+
+                return decoded;
             }
+
+            return decoded;
         }
 
-        // Object hoặc array lồng nhau
+        // Object hoặc array JSON trực tiếp
         if (value.charAt(0) === '{' || value.charAt(0) === '[') {
             try {
                 var nested = mwpx_json_parse(value);
@@ -500,15 +538,12 @@
             var key = part.substring(0, keySeparator).trim();
             var value = part.substring(keySeparator + 3).trim();
 
-            // Key phải có nội dung, nhưng được phép chứa ký tự đặc biệt
             if (!key) return null;
 
-            // Không cho phép key chứa dấu phân cách cấu trúc
             if (key.indexOf('=&&=') !== -1 || key.indexOf(':=:') !== -1) {
                 return null;
             }
 
-            // Không chấp nhận value rỗng ở giữa do thiếu dấu phân cách
             if (!value && j < parts.length - 1) {
                 return null;
             }
