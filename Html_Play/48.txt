@@ -1,6 +1,4 @@
-```html
-<!-- Copy with beauty format JSON khi bôi đen văn bản trên trang cha -->
-
+<!-- Format JSON khi bôi đen văn bản trên trang cha -->
 <style>
     #mwpx_json_format_tooltip {
         position: fixed;
@@ -238,4 +236,132 @@
                 active.tagName === 'TEXTAREA' ||
                 active.isContentEditable
             )) {
-                mwpx_json_hide
+                mwpx_json_hide();
+                return;
+            }
+
+            mwpx_json_show(window.getSelection());
+        }, 120);
+    }
+
+    // Xử lý khi rời chuột khỏi nút
+    function mwpx_json_on_mouseleave() {
+        clearTimeout(mwpx_json_hide_timer);
+
+        mwpx_json_hide_timer = setTimeout(function () {
+            mwpx_json_hide();
+        }, 180);
+    }
+
+    // Không làm mất vùng chọn khi click nút
+    function mwpx_json_on_mousedown(e) {
+        e.preventDefault();
+    }
+
+    // Copy JSON đã format
+    function mwpx_json_copy(text) {
+        var textarea = document.createElement('textarea');
+
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        textarea.style.top = '0';
+        textarea.style.opacity = '0';
+
+        document.body.appendChild(textarea);
+
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+
+        var success = false;
+
+        try {
+            success = document.execCommand('copy');
+        } catch (e) {
+            success = false;
+        }
+
+        document.body.removeChild(textarea);
+
+        return success;
+    }
+
+    // Sự kiện click nút
+    function mwpx_json_on_click() {
+        var parsed = mwpx_json_parse(mwpx_json_selected_text);
+
+        if (!parsed) {
+            mwpx_json_hide();
+            return;
+        }
+
+        var formatted = JSON.stringify(parsed.data, null, 4);
+
+        if (mwpx_json_copy(formatted)) {
+            mwpx_json_tooltip.textContent = '✓ Copied!';
+            mwpx_json_tooltip.style.background = '#16803c';
+            mwpx_json_tooltip.style.borderColor = '#16803c';
+
+            clearTimeout(mwpx_json_hide_timer);
+
+            mwpx_json_hide_timer = setTimeout(function () {
+                mwpx_json_hide();
+
+                mwpx_json_tooltip.textContent = 'Copy with beauty format json';
+                mwpx_json_tooltip.style.background = '';
+                mwpx_json_tooltip.style.borderColor = '';
+            }, 1000);
+        } else {
+            mwpx_json_tooltip.textContent = 'Copy failed!';
+
+            clearTimeout(mwpx_json_hide_timer);
+
+            mwpx_json_hide_timer = setTimeout(function () {
+                mwpx_json_tooltip.textContent = 'Copy with beauty format json';
+            }, 1200);
+        }
+    }
+
+    // Ẩn khi cuộn hoặc thay đổi kích thước
+    function mwpx_json_on_scroll() {
+        mwpx_json_hide();
+    }
+
+    function mwpx_json_on_resize() {
+        mwpx_json_hide();
+    }
+
+    // Đăng ký sự kiện
+    document.addEventListener('selectionchange', mwpx_json_on_selection);
+    mwpx_json_tooltip.addEventListener('mousedown', mwpx_json_on_mousedown);
+    mwpx_json_tooltip.addEventListener('mouseleave', mwpx_json_on_mouseleave);
+    mwpx_json_tooltip.addEventListener('click', mwpx_json_on_click);
+
+    window.addEventListener('scroll', mwpx_json_on_scroll, true);
+    window.addEventListener('resize', mwpx_json_on_resize);
+
+    // Cleanup để tránh đăng ký sự kiện trùng khi inject lại
+    mwpx_json_global.mwpx_json_cleanup = function () {
+        clearTimeout(mwpx_json_hide_timer);
+        clearTimeout(mwpx_json_selection_timer);
+
+        document.removeEventListener('selectionchange', mwpx_json_on_selection);
+        mwpx_json_tooltip.removeEventListener('mousedown', mwpx_json_on_mousedown);
+        mwpx_json_tooltip.removeEventListener('mouseleave', mwpx_json_on_mouseleave);
+        mwpx_json_tooltip.removeEventListener('click', mwpx_json_on_click);
+
+        window.removeEventListener('scroll', mwpx_json_on_scroll, true);
+        window.removeEventListener('resize', mwpx_json_on_resize);
+
+        if (mwpx_json_tooltip.parentNode) {
+            mwpx_json_tooltip.parentNode.removeChild(mwpx_json_tooltip);
+        }
+
+        delete mwpx_json_global.mwpx_json_cleanup;
+    };
+
+})();
+</script>
