@@ -26,7 +26,7 @@
     }
 </style>
 
-<div id="mwp_json_format_tooltip">Format JSON</div>
+<div id="mwp_json_format_tooltip">Copy with format json<div>
 
 <script>
 (function () {
@@ -203,14 +203,14 @@
 
             mwp_json_hide_timer = setTimeout(function () {
                 mwp_json_hide_tooltip();
-                mwp_json_tooltip.textContent = 'Format JSON';
+                mwp_json_tooltip.textContent = 'Copy with format json';
                 mwp_json_tooltip.style.background = '';
             }, 1000);
         } else {
             mwp_json_tooltip.textContent = 'Copy failed!';
             
             setTimeout(function () {
-                mwp_json_tooltip.textContent = 'Format JSON';
+                mwp_json_tooltip.textContent = 'Copy with format json';
             }, 1200);
         }
     });
