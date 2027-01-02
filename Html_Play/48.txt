@@ -83,7 +83,6 @@
 
             if (c === '"') {
                 var next = mwpx_json_next_non_space(text, i + 1);
-
                 return text[next] === ':';
             }
         }
@@ -97,9 +96,7 @@
         var c = text[next];
 
         if (next >= text.length) return true;
-
         if (c === ':') return true;
-
         if (c === '}' || c === ']') return true;
 
         if (c === ',') {
@@ -173,6 +170,7 @@
     }
 
     // Tách JSON khỏi phần văn bản bên ngoài
+    // Chấp nhận cả JSON bị thiếu dấu đóng ở cuối
     function mwpx_json_extract(text) {
         var firstObject = text.indexOf('{');
         var firstArray = text.indexOf('[');
@@ -239,11 +237,98 @@
             }
         }
 
-        // Không trả về JSON chưa có đủ dấu đóng
+        // Trả về phần JSON chưa hoàn chỉnh để thử phục hồi
+        if (stack.length || inString) {
+            return text.substring(start);
+        }
+
         return null;
     }
 
+    // Hoàn thiện JSON bị cắt ở cuối
+    function mwpx_json_complete_partial(text) {
+        var output = '';
+        var stack = [];
+        var inString = false;
+        var quote = '';
+        var escaped = false;
+        var invalidStructure = false;
+
+        for (var i = 0; i < text.length; i++) {
+            var c = text[i];
+
+            if (inString) {
+                output += c;
+
+                if (escaped) {
+                    escaped = false;
+                    continue;
+                }
+
+                if (c === '\\') {
+                    escaped = true;
+                    continue;
+                }
+
+                if (c === quote) {
+                    inString = false;
+                    quote = '';
+                }
+
+                continue;
+            }
+
+            if (c === '"' || c === "'") {
+                inString = true;
+                quote = c;
+                output += c === "'" ? '"' : c;
+                continue;
+            }
+
+            if (c === '{' || c === '[') {
+                stack.push(c);
+                output += c;
+                continue;
+            }
+
+            if (c === '}' || c === ']') {
+                var expected = c === '}' ? '{' : '[';
+
+                if (!stack.length || stack[stack.length - 1] !== expected) {
+                    invalidStructure = true;
+                    break;
+                }
+
+                stack.pop();
+                output += c;
+                continue;
+            }
+
+            output += c;
+        }
+
+        if (invalidStructure) return null;
+
+        // Đóng chuỗi đang bị cắt và đánh dấu phần dữ liệu còn thiếu
+        if (inString) {
+            if (escaped) {
+                output += '\\';
+            }
+
+            output += '..."';
+        }
+
+        // Đóng các object / array còn thiếu
+        while (stack.length) {
+            var opener = stack.pop();
+            output += opener === '{' ? '}' : ']';
+        }
+
+        return output;
+    }
+
     // Quét dấu phân cách ở cấp ngoài cùng, không tách bên trong JSON hoặc chuỗi
+    // Cho phép chuỗi hoặc cấu trúc bị thiếu ở cuối
     function mwpx_json_find_custom_separators(text, separator) {
         var positions = [];
         var stack = [];
@@ -301,8 +386,7 @@
             }
         }
 
-        if (inString || stack.length) return null;
-
+        // Không từ chối chỉ vì phần cuối đang nằm trong chuỗi hoặc object
         return positions;
     }
 
@@ -311,6 +395,11 @@
         text = text.trim();
 
         if (text.charAt(0) !== '(' || text.charAt(text.length - 1) !== ')') {
+            // Chấp nhận biểu thức bị thiếu dấu ngoặc đóng
+            if (text.charAt(0) === '(') {
+                return text.substring(1).trim();
+            }
+
             return text;
         }
 
@@ -362,6 +451,11 @@
 
         if (depth === 0 && !inString) {
             return text.substring(1, text.length - 1).trim();
+        }
+
+        // Cặp ngoặc ngoài cùng chưa đóng: vẫn lấy phần bên trong
+        if (depth === 1 && text.charAt(0) === '(') {
+            return text.substring(1).trim();
         }
 
         return text;
@@ -426,6 +520,72 @@
         return -1;
     }
 
+    // Giải mã một JSON string chưa hoàn chỉnh
+    function mwpx_json_decode_partial_string(value) {
+        if (!value || value.charAt(0) !== '"') return null;
+
+        var output = '';
+        var escaped = false;
+
+        for (var i = 1; i < value.length; i++) {
+            var c = value[i];
+
+            if (escaped) {
+                escaped = false;
+
+                if (c === '"' || c === '\\' || c === '/') {
+                    output += c;
+                } else if (c === 'b') {
+                    output += '\b';
+                } else if (c === 'f') {
+                    output += '\f';
+                } else if (c === 'n') {
+                    output += '\n';
+                } else if (c === 'r') {
+                    output += '\r';
+                } else if (c === 't') {
+                    output += '\t';
+                } else if (c === 'u') {
+                    var hex = value.substring(i + 1, i + 5);
+
+                    if (/^[0-9a-fA-F]{4}$/.test(hex)) {
+                        output += String.fromCharCode(parseInt(hex, 16));
+                        i += 4;
+                    } else {
+                        output += '\\u';
+                    }
+                } else {
+                    output += '\\' + c;
+                }
+
+                continue;
+            }
+
+            if (c === '\\') {
+                escaped = true;
+                continue;
+            }
+
+            if (c === '"') {
+                // Chuỗi đã đóng: thử giải mã chuẩn
+                try {
+                    return JSON.parse(value);
+                } catch (e) {
+                    return output;
+                }
+            }
+
+            output += c;
+        }
+
+        // Dấu escape cuối cùng bị cắt giữa chừng
+        if (escaped) {
+            output += '\\';
+        }
+
+        return output + '...';
+    }
+
     // Chuyển value custom thành kiểu dữ liệu phù hợp
     function mwpx_json_parse_custom_value(value) {
         value = value.trim();
@@ -434,44 +594,40 @@
 
         // Thử giải mã nhiều lớp JSON string
         if (value.charAt(0) === '"') {
-            var decoded = value;
+            var decoded;
 
-            for (var depth = 0; depth < 5; depth++) {
-                try {
-                    decoded = JSON.parse(decoded);
-                } catch (e) {
-                    return depth === 0 ? value : decoded;
-                }
+            try {
+                decoded = JSON.parse(value);
+            } catch (e) {
+                decoded = mwpx_json_decode_partial_string(value);
+            }
 
-                // Nếu sau khi giải mã là object hoặc array thì trả về cấu trúc thực
-                if (decoded !== null && typeof decoded === 'object') {
-                    return decoded;
-                }
+            if (decoded !== null && typeof decoded === 'object') {
+                return decoded;
+            }
 
-                // Nếu là chuỗi chứa JSON thì tiếp tục giải mã
-                if (typeof decoded === 'string') {
-                    var nestedText = decoded.trim();
+            if (typeof decoded === 'string') {
+                var nestedText = decoded.trim();
 
-                    if (
-                        nestedText.charAt(0) === '{' ||
-                        nestedText.charAt(0) === '['
-                    ) {
-                        try {
-                            var nestedResult = JSON.parse(nestedText);
-
-                            if (
-                                nestedResult !== null &&
-                                typeof nestedResult === 'object'
-                            ) {
-                                return nestedResult;
-                            }
-                        } catch (e) {
-                            // Chuỗi JSON bên trong không hợp lệ: giữ nguyên chuỗi đã giải mã
-                            return decoded;
-                        }
+                if (
+                    nestedText.charAt(0) === '{' ||
+                    nestedText.charAt(0) === '['
+                ) {
+                    // Thử parse JSON lồng hoàn chỉnh trước
+                    try {
+                        return JSON.parse(nestedText);
+                    } catch (e) {
                     }
 
-                    return decoded;
+                    // JSON lồng bị cắt: hoàn thiện phần cuối
+                    var completedNested = mwpx_json_complete_partial(nestedText);
+
+                    if (completedNested) {
+                        try {
+                            return JSON.parse(completedNested);
+                        } catch (e) {
+                        }
+                    }
                 }
 
                 return decoded;
@@ -483,12 +639,17 @@
         // Object hoặc array JSON trực tiếp
         if (value.charAt(0) === '{' || value.charAt(0) === '[') {
             try {
-                var nested = mwpx_json_parse(value);
-
-                if (nested !== null && typeof nested === 'object') {
-                    return nested;
-                }
+                return mwpx_json_parse(value);
             } catch (e) {
+            }
+
+            var completed = mwpx_json_complete_partial(value);
+
+            if (completed) {
+                try {
+                    return JSON.parse(completed);
+                } catch (e) {
+                }
             }
         }
 
@@ -508,7 +669,6 @@
             return null;
         }
 
-        // Tìm các dấu phân cách giữa những cặp key/value
         var separators = mwpx_json_find_custom_separators(content, '=&&=');
 
         if (separators === null) return null;
@@ -544,10 +704,6 @@
                 return null;
             }
 
-            if (!value && j < parts.length - 1) {
-                return null;
-            }
-
             result[key] = mwpx_json_parse_custom_value(value);
             hasValidField = true;
         }
@@ -570,7 +726,6 @@
             var c = text[i];
 
             if (inString) {
-
                 if (escaped) {
                     if ('"\\/bfnrt'.indexOf(c) !== -1) {
                         output += '\\' + c;
@@ -735,10 +890,23 @@
             output += c;
         }
 
-        // Chỉ chấp nhận cấu trúc đã được quét đầy đủ
-        // Không tự đóng chuỗi hoặc object / array còn thiếu
-        if (inString || escaped || stack.length || invalidStructure) {
+        // Tự đóng chuỗi bị cắt
+        if (inString) {
+            if (escaped) {
+                output += '\\\\';
+            }
+
+            output += '..."';
+        }
+
+        if (invalidStructure) {
             return null;
+        }
+
+        // Tự đóng object / array còn thiếu
+        while (stack.length) {
+            var opener = stack.pop();
+            output += opener === '{' ? '}' : ']';
         }
 
         return output.trim();
@@ -790,7 +958,7 @@
         } catch (e) {
         }
 
-        // Trích xuất JSON hoàn chỉnh
+        // Trích xuất JSON, kể cả khi chưa đủ dấu đóng
         var candidate = mwpx_json_extract(cleaned);
 
         if (!candidate) return null;
@@ -804,7 +972,7 @@
         } catch (e) {
         }
 
-        // Phục hồi cú pháp nhưng không tự bổ sung cấu trúc còn thiếu
+        // Thử sửa cú pháp JSON không chuẩn
         try {
             var repaired = mwpx_json_repair(candidate);
 
@@ -852,7 +1020,6 @@
             return;
         }
 
-        // Mỗi vùng chọn mới đều bắt đầu bằng trạng thái ban đầu
         mwpx_json_reset_tooltip();
 
         mwpx_json_selected_text = selected;
