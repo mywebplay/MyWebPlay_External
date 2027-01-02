@@ -612,3 +612,65 @@
   window.setTimeout(finishChristmas,14500);
 })();
 </script>
+
+
+<!-- Thanh đếm ngược: dán ngay SAU thẻ </script> cuối của layout (dùng chung cho Giáng sinh và Tết) -->
+<script>
+(function(){
+  /* false: về 0 khi UI chính BẮT ĐẦU hiện ra
+     true : về 0 khi layout đã MỜ HẲN */
+  var INCLUDE_FADE = false;
+
+  [
+    {id:'mwpxmas26_root', driver:'.mwpxmas26-fly',     closing:'mwpxmas26-closing', backup:14500, fade:2500},
+    {id:'mwptet27_root',  driver:'.mwptet27-greeting', closing:'mwptet27-closing',  backup:16500, fade:2000}
+  ].forEach(function(cfg){
+    var root = document.getElementById(cfg.id);
+    if(!root || root.getAttribute('data-bar') === '1') return;
+    root.setAttribute('data-bar','1');
+
+    var track = document.createElement('div');
+    track.style.cssText = 'position:absolute;left:5%;width:90%;bottom:calc(24px + env(safe-area-inset-bottom,0px));height:18px;padding:2px;z-index:20;background:#000;border:2px solid #fff;border-radius:11px';
+
+    var fill = document.createElement('div');
+    fill.style.cssText = 'width:100%;height:100%;background:#00e640;border-radius:7px;transform-origin:left center';
+
+    track.appendChild(fill);
+    root.appendChild(track);
+
+    /* Bám theo đúng animation đang điều khiển việc đóng layout */
+    var el = root.querySelector(cfg.driver);
+    var anim = el && el.getAnimations ? el.getAnimations()[0] : null;
+    var start = performance.now();
+    var closedAt = null;
+
+    function tick(){
+      if(!root.isConnected) return;
+
+      var now = performance.now();
+      var total = cfg.backup;      /* dùng khi animation bị tắt (reduced motion) */
+      var elapsed = now - start;
+
+      if(anim){
+        total = anim.effect.getComputedTiming().endTime;
+        elapsed = anim.currentTime || 0;
+      }
+
+      var closing = root.classList.contains(cfg.closing);
+
+      if(INCLUDE_FADE){
+        if(closing && closedAt === null) closedAt = now;
+        if(closing) elapsed = total + (now - closedAt);
+        total += cfg.fade;
+      }else if(closing){
+        elapsed = total;
+      }
+
+      fill.style.transform = 'scaleX(' + Math.max(0, 1 - elapsed / total) + ')';
+      requestAnimationFrame(tick);
+    }
+
+    tick();
+  });
+})();
+</script>
