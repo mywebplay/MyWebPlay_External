@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phân tích dữ liệu MyWebPlay</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#293650;
+  --text:#edf3ff;--muted:#91a0bb;--accent:#69a7ff;--accent2:#8b7cff;
+  --good:#32c997;--bad:#ff7185;--shadow:0 18px 55px rgba(0,0,0,.28);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% -20%,#1d3155 0%,transparent 52%),var(--bg);color:var(--text)}
+button,input{font:inherit}
+button{color:inherit}
+#app{width:100%;height:100%;min-height:0;display:flex;flex-direction:column}
+.topbar{height:66px;flex:0 0 66px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,2.4vw,38px);border-bottom:1px solid rgba(145,160,187,.16);background:rgba(9,15,29,.7);backdrop-filter:blur(14px);position:relative;z-index:10}
+.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:.2px}
+.brand-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#448fff,#866bff);box-shadow:0 6px 20px #3978e544;font-size:17px}
+.brand small{display:block;color:var(--muted);font-size:10px;font-weight:550;letter-spacing:1.25px;margin-top:2px}
+.top-actions{display:flex;gap:10px;align-items:center}
+.icon-btn,.filter-btn{height:40px;border:1px solid var(--line);background:#17233a;border-radius:11px;cursor:pointer;transition:.18s;display:flex;align-items:center;justify-content:center}
+.icon-btn{width:42px;font-size:19px}
+.filter-btn{padding:0 14px;gap:9px;font-size:13px;font-weight:650}
+.icon-btn:hover,.filter-btn:hover{border-color:#628bd0;background:#1d2d4b}
+.icon-btn:focus-visible,.filter-btn:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.workspace{flex:1;min-height:0;padding:clamp(12px,2vw,28px);display:flex;flex-direction:column;gap:15px}
+.upload-view{flex:1;min-height:0;display:grid;place-items:center}
+.upload-card{width:min(660px,100%);padding:clamp(22px,4vw,42px);border:1px solid #30415f;border-radius:24px;background:linear-gradient(145deg,rgba(26,39,64,.96),rgba(15,24,42,.96));box-shadow:var(--shadow);text-align:center}
+.upload-icon{width:66px;height:66px;margin:0 auto 18px;border-radius:20px;background:#243c64;color:#8dbaff;display:grid;place-items:center;font-size:29px}
+.upload-card h1{font-size:clamp(21px,3vw,29px);margin:0 0 10px;letter-spacing:-.5px}
+.upload-card p{margin:0 auto;color:var(--muted);font-size:13px;line-height:1.65;max-width:490px}
+.dropzone{margin-top:25px;padding:25px 16px;border:1.5px dashed #526b92;border-radius:16px;background:rgba(69,119,190,.07);cursor:pointer;transition:.18s}
+.dropzone.dragover{border-color:#8dbaff;background:rgba(69,119,190,.18);transform:scale(1.01)}
+.dropzone strong{display:block;font-size:14px;margin-bottom:6px}
+.dropzone span{color:var(--muted);font-size:12px}
+.primary-btn{border:0;border-radius:10px;background:linear-gradient(110deg,#478ff4,#7968f5);padding:11px 19px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 8px 22px #467cf333}
+.primary-btn:hover{filter:brightness(1.1)}
+.upload-foot{margin-top:17px!important;font-size:11px!important}
+.error-box{display:none;margin-top:14px;padding:11px 13px;border-radius:10px;text-align:left;color:#ff9aaa;background:#57243266;border:1px solid #a84c61;font-size:12px;line-height:1.5;white-space:pre-wrap;max-height:130px;overflow:auto}
+input[type=file]{display:none}
+.dashboard{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;flex:0 0 auto}
+.stat{min-width:0;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(140deg,#17243b,#111a2d)}
+.stat-label{color:var(--muted);font-size:11px;font-weight:650;letter-spacing:.4px}
+.stat-value{font-size:clamp(19px,2.3vw,27px);font-weight:800;letter-spacing:-.6px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-sub{font-size:10px;color:#7f91b1;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chart-panel{flex:1;min-height:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,rgba(21,31,51,.98),rgba(13,21,37,.98));box-shadow:var(--shadow);padding:clamp(12px,1.6vw,22px);overflow:hidden}
+.chart-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex:0 0 auto;margin-bottom:7px}
+.chart-title{font-size:clamp(16px,2vw,21px);font-weight:760;letter-spacing:-.3px}
+.chart-subtitle{color:var(--muted);font-size:11px;margin-top:4px}
+.chart-badge{border:1px solid #35517c;background:#1b3151;color:#a9cbff;border-radius:20px;padding:6px 10px;font-size:10px;font-weight:700;white-space:nowrap}
+.chart-area{position:relative;flex:1;min-height:100px;width:100%}
+#chartCanvas{width:100%;height:100%;display:block}
+.legend-wrap{flex:0 0 auto;border-top:1px solid rgba(145,160,187,.14);padding-top:10px;margin-top:5px}
+.legend-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.55px;text-transform:uppercase}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:6px 16px;max-height:clamp(55px,15vh,130px);overflow:hidden;align-content:start}
+.legend-item{display:flex;align-items:center;gap:8px;min-width:0;font-size:11px;color:#c7d2e7}
+.swatch{width:10px;height:10px;flex:0 0 10px;border-radius:3px;box-shadow:0 0 10px currentColor}
+.legend-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.legend-value{margin-left:auto;color:#91a0bb;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:10px}
+.dashboard-footer{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#7586a4;font-size:10px;flex:0 0 auto}
+.footer-actions{display:flex;gap:8px;align-items:center}
+.ghost-btn{border:1px solid var(--line);background:#17233a;border-radius:8px;padding:7px 10px;font-size:10px;cursor:pointer}
+.ghost-btn:hover{border-color:#628bd0}
+.popover{position:absolute;top:56px;right:clamp(12px,2.4vw,38px);width:min(340px,calc(100vw - 24px));max-height:min(76vh,650px);overflow:auto;display:none;padding:15px;border:1px solid #3a4d6d;border-radius:15px;background:#111c30;box-shadow:0 20px 55px #0009;z-index:30}
+.popover.open{display:block;animation:pop .14s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.pop-title{font-size:12px;font-weight:800;margin-bottom:10px}
+.pop-section{padding:11px 0;border-top:1px solid rgba(145,160,187,.14)}
+.pop-section:first-of-type{border-top:0;padding-top:0}
+.pop-section-title{color:#91a0bb;font-size:10px;font-weight:750;letter-spacing:.65px;text-transform:uppercase;margin-bottom:9px}
+.option-list{display:grid;gap:5px}
+.option{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:8px;color:#d4def0;font-size:12px;cursor:pointer}
+.option:hover{background:#1b2a43}
+.option.active{background:#203a60;color:#b9d5ff}
+.option input{accent-color:#6ba5ff}
+.site-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.check-option{display:flex;gap:7px;align-items:center;font-size:11px;color:#c5d0e4;padding:7px 5px}
+.check-option input{accent-color:#6ba5ff}
+.date-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.date-row label{font-size:10px;color:var(--muted)}
+.date-row input{width:100%;margin-top:5px;background:#0d1729;border:1px solid #34445f;border-radius:7px;padding:7px;color:var(--text);font-size:11px;color-scheme:dark}
+.pop-note{font-size:10px;color:#8192b0;line-height:1.45;margin-top:8px}
+#busy{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at center,#1b3153 0%,#0b1020 62%);display:none;align-items:center;justify-content:center;flex-direction:column;gap:17px}
+#busy.show{display:flex}
+.spinner{width:54px;height:54px;border:4px solid #304463;border-top-color:#79b3ff;border-right-color:#8c7cff;border-radius:50%;animation:spin .8s linear infinite;box-shadow:0 0 28px #4c8fff33}
+@keyframes spin{to{transform:rotate(360deg)}}
+.busy-title{font-weight:750;font-size:15px}
+.busy-detail{font-size:11px;color:#91a0bb}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:120;padding:10px 15px;background:#40232c;border:1px solid #a34b60;color:#ffb2bf;border-radius:10px;font-size:12px;box-shadow:var(--shadow);display:none;max-width:calc(100vw - 30px)}
+.toast.show{display:block}
+@media(max-width:700px){
+ .topbar{height:56px;flex-basis:56px;padding:0 12px}
+ .brand{font-size:13px}.brand-mark{width:30px;height:30px}
+ .workspace{padding:10px;gap:9px}
+ .summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .stat{padding:9px 11px;border-radius:11px}
+ .stat-label{font-size:9px}.stat-value{font-size:19px;margin-top:3px}.stat-sub{font-size:9px}
+ .chart-panel{padding:10px;border-radius:13px;gap:0}
+ .chart-heading{margin-bottom:2px}
+ .chart-title{font-size:15px}.chart-subtitle{font-size:9px}
+ .chart-badge{font-size:9px;padding:5px 7px}
+ .legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 9px;max-height:clamp(48px,17vh,105px)}
+ .legend-item{font-size:9px;gap:6px}.legend-value{font-size:9px}
+ .swatch{width:8px;height:8px;flex-basis:8px}
+ .dashboard{gap:8px}
+ .dashboard-footer{font-size:9px}
+ .filter-btn{height:36px;padding:0 10px;font-size:11px}
+ .icon-btn{height:36px;width:38px}
+ .popover{top:49px;right:9px;width:min(330px,calc(100vw - 18px))}
+}
+@media(max-width:380px){
+ .brand small{display:none}
+ .summary{gap:6px}
+ .stat-value{font-size:17px}
+ .chart-badge{display:none}
+ .legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.legend{gap:6px 10px;max-height:none}
+.legend-item{border:1px solid rgba(145,160,187,.24);background:rgba(145,160,187,.07);border-radius:8px;padding:4px 10px}
+.apply-bar{position:sticky;bottom:-15px;background:#111c30;padding:10px 0 15px;margin-bottom:-15px}
+.apply-bar .primary-btn{width:100%}
+@media(max-width:700px){.legend{max-height:none}.legend-item{padding:3px 7px}}
+.legend{grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr))}
+@media(max-width:700px){.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.legend-item{transition:border-color .15s,background .15s;cursor:pointer}
+.legend-item.hl{border-color:#8fbcff;background:#203a60;color:#fff}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">✦</div><div>MyWebPlay Analytics<small>CSV REQUEST INSIGHTS</small></div></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="settingsBtn" aria-label="Cài đặt biểu đồ" title="Cài đặt">⚙️</button>
+      <button class="filter-btn" id="filterBtn">Bộ lọc <span>⏷</span></button>
+    </div>
+    <div class="popover" id="settingsPop">
+      <div class="pop-title">Kiểu biểu đồ</div>
+      <div class="option-list">
+        <label class="option active" data-chart="bar"><input type="radio" name="chartType" value="bar" checked>▥ Biểu đồ cột</label>
+        <label class="option" data-chart="pie"><input type="radio" name="chartType" value="pie">◉ Biểu đồ tròn</label>
+      </div>
+    </div>
+    <div class="popover" id="filterPop">
+      <div class="pop-title">Bộ lọc & phân tích</div>
+      <div class="pop-section">
+        <div class="pop-section-title">Nội dung thống kê</div>
+        <div class="option-list" id="metricOptions">
+          <label class="option active"><input type="radio" name="metric" value="ip" checked>Top 10 IP truy cập nhiều nhất</label>
+          <label class="option"><input type="radio" name="metric" value="path">Top 10 Path truy cập nhiều nhất</label>
+          <label class="option"><input type="radio" name="metric" value="status">OK / Không OK</label>
+        </div>
+      </div>
+      <div class="pop-section">
+        <div class="pop-section-title">Website</div>
+        <div class="site-options">
+          <label class="check-option"><input type="checkbox" id="siteAll" checked>Tất cả</label>
+          <label class="check-option"><input type="checkbox" class="siteCheck" value="mywebplayapi.somee.com" checked>Site API</label>
+          <label class="check-option"><input type="checkbox" class="siteCheck" value="normalwebbasic.somee.com" checked>Site Normal</label>
+          <label class="check-option"><input type="checkbox" class="siteCheck" value="submywebplay.somee.com" checked>Site Sub</label>
+        </div>
+        
+      </div>
+      <div class="pop-section">
+        <div class="pop-section-title">Khoảng thời gian</div>
+        <div class="option-list" style="margin-bottom:9px">
+          <label class="option active"><input type="radio" name="timePreset" value="all" checked>Tất cả thời gian</label>
+          <label class="option"><input type="radio" name="timePreset" value="today">Hôm nay</label>
+          <label class="option"><input type="radio" name="timePreset" value="24h">24 giờ gần nhất</label>
+          <label class="option"><input type="radio" name="timePreset" value="7d">7 ngày gần nhất</label>
+          <label class="option"><input type="radio" name="timePreset" value="30d">30 ngày gần nhất</label>
+          <label class="option"><input type="radio" name="timePreset" value="custom">Tùy chỉnh</label>
+        </div>
+        <div class="date-row" id="customDates" style="display:none">
+          <label>Từ ngày<input type="datetime-local" id="dateFrom"></label>
+          <label>Đến ngày<input type="datetime-local" id="dateTo"></label>
+        </div>
+      </div>
+      <div class="apply-bar"><button type="button" class="primary-btn" id="applyBtn">Lọc</button></div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="upload-view" id="uploadView">
+      <div class="upload-card">
+        <div class="upload-icon">⇧</div>
+        <h1>Phân tích dữ liệu MyWebPlay</h1>
+        <p>Tải lên một hoặc nhiều file CSV để tổng hợp request, nhận diện IP và theo dõi lưu lượng giữa các website.</p>
+        <div class="dropzone" id="dropzone">
+          <strong>Kéo thả file CSV vào đây</strong>
+          <span>hoặc chọn file từ thiết bị của bạn</span>
+          <div style="margin-top:17px"><button class="primary-btn" id="chooseBtn">Chọn CSV</button></div>
+        </div>
+        <input type="file" id="fileInput" accept=".csv,text/csv" multiple>
+        <div class="error-box" id="uploadError"></div>
+        <p class="upload-foot">Yêu cầu mỗi file có đủ 5 cột bắt buộc. Thứ tự và các cột bổ sung không quan trọng.</p>
+      </div>
+    </section>
+
+    <section class="dashboard" id="dashboard" style="display:none">
+      <div class="summary">
+        <div class="stat"><div class="stat-label">TỔNG REQUEST</div><div class="stat-value" id="totalRequests">—</div><div class="stat-sub">Sau khi áp dụng bộ lọc</div></div>
+        <div class="stat"><div class="stat-label">IP DUY NHẤT</div><div class="stat-value" id="uniqueIps">—</div><div class="stat-sub">Địa chỉ IP khác nhau</div></div>
+        <div class="stat"><div class="stat-label">PATH DUY NHẤT</div><div class="stat-value" id="uniquePaths">—</div><div class="stat-sub">Đường dẫn khác nhau</div></div>
+        <div class="stat"><div class="stat-label">TỶ LỆ OK</div><div class="stat-value" id="okRate">—</div><div class="stat-sub" id="okSub">OK / tổng request</div></div>
+      </div>
+      <div class="chart-panel">
+        <div class="chart-heading">
+          <div><div class="chart-title" id="chartTitle">Top IP truy cập nhiều nhất</div><div class="chart-subtitle" id="chartSubtitle">Phân bố số lượt request theo địa chỉ IP</div></div>
+          <div class="chart-badge" id="chartBadge">BIỂU ĐỒ CỘT</div>
+        </div>
+        <div class="chart-area"><canvas id="chartCanvas"></canvas></div>
+        <div class="legend-wrap">
+          <div class="legend-head"><span>Chú giải màu</span><span id="legendCount"></span></div>
+          <div class="legend" id="legend"></div>
+        </div>
+      </div>
+      <div class="dashboard-footer">
+        <span id="fileSummary">Chưa có dữ liệu</span>
+        <div class="footer-actions">
+          <button class="ghost-btn" id="newFilesBtn">＋ Thêm CSV</button>
+          <button class="ghost-btn" id="resetBtn">Tải bộ CSV khác</button>
+        </div>
+      </div>
+      <input type="file" id="moreFilesInput" accept=".csv,text/csv" multiple>
+    </section>
+  </main>
+</div>
+<div id="busy"><div class="spinner"></div><div class="busy-title" id="busyTitle">Đang xử lý dữ liệu...</div><div class="busy-detail" id="busyDetail">Vui lòng chờ trong giây lát</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+const REQUIRED=["Địa chỉ IP","Host","Ngày truy cập","Thông tin truy cập","Trạng thái"];
+const SITE_HOSTS=["mywebplayapi.somee.com","normalwebbasic.somee.com","submywebplay.somee.com"];
+const COLORS=["#54a5ff","#32c997","#ad8bff","#ffb454","#ff7185","#4dd0e1","#e58acb","#a6d66f","#f18d62","#8298ff","#d5b85c","#62c5a8","#d28aff","#ff8eaa","#7fbee9","#c4a2ff","#9cc66e","#e5a15b","#68b7b0","#d98585"];
+const state={rows:[],files:[],metric:"ip",chart:"bar",sites:[...SITE_HOSTS],allSites:true,time:"all",from:"",to:"",processing:false,texts:new Set()};
+const $=id=>document.getElementById(id);
+const nf=new Intl.NumberFormat("vi-VN");
+function showBusy(title,detail){$("busyTitle").textContent=title;$("busyDetail").textContent=detail||"Vui lòng chờ trong giây lát";$("busy").classList.add("show");}
+function hideBusy(){$("busy").classList.remove("show");}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),3800);}
+function normalizeHeader(s){return String(s||"").replace(/^\uFEFF/,"").trim().normalize("NFC");}
+function isOk(s){s=String(s).normalize("NFC");return /\bOK\b/i.test(s)&&!/(NOT|KHÔNG|KHONG)[\s_-]*OK\b/i.test(s);}
+function parseCSV(text){
+  const rows=[];let row=[],field="",quoted=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(quoted){
+      if(ch==='"'&&text[i+1]==='"'){field+='"';i++;}
+      else if(ch==='"')quoted=false;
+      else field+=ch;
+    }else{
+      if(ch==='"'&&field.length===0)quoted=true;
+      else if(ch===","){row.push(field);field="";}
+      else if(ch==="\n"){row.push(field);rows.push(row);row=[];field="";}
+      else if(ch==="\r"){if(text[i+1]==="\n")i++;row.push(field);rows.push(row);row=[];field="";}
+      else field+=ch;
+    }
+  }
+  if(quoted)throw new Error("Có dấu ngoặc kép chưa được đóng.");
+  if(field.length||row.length){row.push(field);rows.push(row);}
+  while(rows.length&&rows[rows.length-1].every(v=>String(v).trim()===""))rows.pop();
+  return rows;
+}
+function parseDate(s){
+  const m=String(s||"").trim().match(/^(\d{2})\/(\d{2})\/(\d{4})[ T](\d{2}):(\d{2}):(\d{2})$/);
+  if(!m)return null;
+  const d=new Date(+m[3],+m[2]-1,+m[1],+m[4],+m[5],+m[6]);
+  if(d.getFullYear()!==+m[3]||d.getMonth()!==+m[2]-1||d.getDate()!==+m[1]||d.getHours()!==+m[4]||d.getMinutes()!==+m[5]||d.getSeconds()!==+m[6])return null;
+  return d;
+}
+function validIP(ip){
+  ip=String(ip||"").trim();
+  if(ip.includes(":"))return /^[0-9a-fA-F:.%]+$/.test(ip)&&ip.includes(":");
+  const p=ip.split(".");
+  return p.length===4&&p.every(x=>/^\d{1,3}$/.test(x)&&+x>=0&&+x<=255);
+}
+function parseRequest(info){
+  const s=String(info||"");
+  const method=(s.match(/\[\s*Method\s*:\s*([A-Z]+)\b/i)||s.match(/\bMethod\s*:\s*([A-Z]+)\b/i)||[])[1]||"Không rõ";
+  const path=(s.match(/\[\s*Path\s*:\s*([^\r\n]*?)\][ \t,;|-]*(?=\[|$)/im)||s.match(/\[\s*Path\s*:\s*([^\r\n]*)/i)||s.match(/\bPath\s*:\s*([^\r\n]*)/i)||[])[1]||"Không rõ";
+  return {method:method.toUpperCase(),path:path.trim()||"Không rõ"};
+}
+function validateAndRead(text,name){
+  const table=parseCSV(text);
+  if(table.length<2)throw new Error(name+": Không có dòng dữ liệu.");
+  const headers=table[0].map(normalizeHeader), indexes={};
+  for(const h of REQUIRED){
+    const hits=[];headers.forEach((v,i)=>{if(v===h)hits.push(i);});
+    if(hits.length===0)throw new Error(name+": Thiếu cột bắt buộc “"+h+"”.");
+    if(hits.length>1)throw new Error(name+": Cột “"+h+"” bị lặp.");
+    indexes[h]=hits[0];
+  }
+  const out=[],errors=[];
+  for(let r=1;r<table.length;r++){
+    const cells=table[r];
+    if(cells.every(v=>String(v??"").trim()===""))continue;
+    const get=h=>String(cells[indexes[h]]??"").trim();
+    const ip=get("Địa chỉ IP"),host=get("Host"),dateText=get("Ngày truy cập"),info=get("Thông tin truy cập"),status=get("Trạng thái");
+    const date=parseDate(dateText),problems=[];
+    if(!validIP(ip))problems.push("Địa chỉ IP không đúng định dạng");
+    if(!host)problems.push("Host trống");
+    if(!date)problems.push("Ngày truy cập phải theo dạng dd/MM/yyyy HH:mm:ss");
+    if(!info)problems.push("Thông tin truy cập trống");
+    if(!status)problems.push("Trạng thái trống");
+    if(problems.length){if(errors.length<8)errors.push("Dòng "+(r+1)+": "+problems.join("; "));continue;}
+    const req=parseRequest(info);
+    out.push({ip,host:host.toLowerCase(),date:date.getTime(),info,status,method:req.method,path:req.path,file:name,ok:isOk(status)});
+  }
+  if(errors.length)throw new Error(name+": dữ liệu không hợp lệ.\n"+errors.join("\n")+(table.length>9?"\n...":""));
+  if(!out.length)throw new Error(name+": Không tìm thấy dòng dữ liệu hợp lệ.");
+  return out;
+}
+async function readFiles(fileList){
+  const files=Array.from(fileList||[]);
+  if(!files.length)return;
+  const parsed=[],names=[],texts=new Set();let skipped=0;
+  showBusy("Đang đọc và kiểm tra CSV...",files.length+" file được chọn");
+  await new Promise(r=>setTimeout(r,40));
+  try{
+    for(let i=0;i<files.length;i++){
+      const f=files[i];
+      if(!/\.csv$/i.test(f.name))throw new Error(f.name+": Chỉ chấp nhận file .csv.");
+      const text=await f.text();
+      if(texts.has(text))skipped++;else{parsed.push(...validateAndRead(text,f.name));names.push(f.name);texts.add(text);}
+      $("busyDetail").textContent="Đã kiểm tra "+(i+1)+"/"+files.length+" file";
+    }
+    state.rows=parsed;state.files=names;state.texts=texts;
+    state.metric="ip";state.chart="bar";state.sites=[...SITE_HOSTS];state.allSites=true;state.time="all";state.from="";state.to="";
+    syncControls();$("uploadView").style.display="none";$("dashboard").style.display="flex";
+    await renderWithBusy("Đang tổng hợp dữ liệu...");
+    if(skipped)toast("Đã bỏ qua "+skipped+" file trùng nội dung.");
+  }catch(e){
+    hideBusy();$("uploadView").style.display="grid";$("dashboard").style.display="none";
+    $("uploadError").style.display="block";$("uploadError").textContent=e.message;
+  }
+}
+function syncControls(){
+  document.querySelectorAll('input[name="metric"]').forEach(x=>x.checked=x.value===state.metric);
+  document.querySelectorAll('input[name="chartType"]').forEach(x=>x.checked=x.value===state.chart);
+  document.querySelectorAll('input[name="timePreset"]').forEach(x=>x.checked=x.value===state.time);
+  document.querySelectorAll(".siteCheck").forEach(x=>x.checked=state.sites.includes(x.value));
+  $("siteAll").checked=state.allSites;
+  $("customDates").style.display=state.time==="custom"?"grid":"none";
+  $("dateFrom").value=state.from;$("dateTo").value=state.to;
+  document.querySelectorAll(".option").forEach(el=>{
+    const input=el.querySelector("input");if(input)el.classList.toggle("active",input.checked);
+  });
+}
+function filteredRows(){
+  let rows=state.rows;
+  if(!state.allSites)rows=rows.filter(r=>state.sites.includes(r.host));
+  const now=Date.now();
+  if(state.time==="today"){const d=new Date();d.setHours(0,0,0,0);rows=rows.filter(r=>r.date>=d.getTime());}
+  if(state.time==="24h")rows=rows.filter(r=>r.date>=now-86400000&&r.date<=now);
+  if(state.time==="7d")rows=rows.filter(r=>r.date>=now-7*86400000&&r.date<=now);
+  if(state.time==="30d")rows=rows.filter(r=>r.date>=now-30*86400000&&r.date<=now);
+  if(state.time==="custom"){
+    const from=state.from?new Date(state.from).getTime():-Infinity,to=state.to?new Date(state.to).getTime()+(state.to.length===16?59999:999):Infinity;
+    rows=rows.filter(r=>r.date>=from&&r.date<=to);
+  }
+  return rows;
+}
+function aggregate(rows){
+  if(state.metric==="status"){
+    const ok=rows.filter(r=>r.ok).length,bad=rows.length-ok;
+    return [{name:"OK",value:ok},{name:"Không OK",value:bad}].filter(x=>x.value>0);
+  }
+  const map=new Map();
+  rows.forEach(r=>{
+    let key=state.metric==="ip"?r.ip:state.metric==="path"?r.path:state.metric==="method"?r.method:r.host;
+    if(!key)key="Không rõ";map.set(key,(map.get(key)||0)+1);
+  });
+  return [...map.entries()].map(([name,value])=>({name,value})).sort((a,b)=>b.value-a.value||a.name.localeCompare(b.name,"vi"));
+}
+function chartLabels(metric){
+  return {ip:["Top IP truy cập nhiều nhất","Phân bố số lượt request theo địa chỉ IP"],path:["Top Path truy cập nhiều nhất","Phân bố số lượt request theo đường dẫn"],status:["Tình trạng request","So sánh request OK và Không OK"],method:["Top HTTP Method","Phân bố request theo phương thức HTTP"],host:["Top Host truy cập nhiều nhất","Phân bố request theo Host"]}[metric];
+}
+function topN(){
+  const w=window.innerWidth,pie=state.chart==="pie";
+  if(w<700)return pie?6:8;
+  if(w<1100)return 10;
+  return pie?12:15;
+}
+function updateTopLabels(){
+  const names={ip:"IP truy cập nhiều nhất",path:"Path truy cập nhiều nhất",method:"HTTP Method",host:"Host"};
+  document.querySelectorAll('input[name="metric"]').forEach(x=>{if(names[x.value])x.parentElement.lastChild.textContent="Top "+topN()+" "+names[x.value];});
+}
+let hover=-1,hits=[],shown={items:[],total:0};
+function setHover(i){
+  if(i===hover)return;hover=i;
+  [...$("legend").children].forEach((el,k)=>el.classList.toggle("hl",k===i));
+  drawChart(shown.items,shown.total);
+}
+function hitTest(e){
+  const b=$("chartCanvas").getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+  return hits.findIndex(f=>f(x,y));
+}
+function drawChart(items,total){
+  shown={items,total};hits=[];
+  const canvas=$("chartCanvas"),ctx=canvas.getContext("2d"),rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+  const w=Math.max(1,rect.width),h=Math.max(1,rect.height),mobile=w<600;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  if(!items.length){ctx.fillStyle="#91a0bb";ctx.font="13px system-ui";ctx.textAlign="center";ctx.fillText("Không có dữ liệu phù hợp với bộ lọc.",w/2,h/2);return;}
+  const colors=items.map((_,i)=>state.metric==="status"?(items[i].name==="OK"?"#32c997":"#ff7185"):COLORS[i%COLORS.length]);
+  if(state.chart==="pie"){
+    const sum=items.reduce((a,x)=>a+x.value,0)||1, cx=w/2,cy=h/2,outer=Math.min(w*.46,h*.48),inner=outer*.53;
+    let angle=-Math.PI/2;
+    items.forEach((item,i)=>{
+      const sweep=item.value/sum*Math.PI*2;
+      const from=angle,radius=hover===i?outer+4:outer;
+      hits.push((x,y)=>{const d=Math.hypot(x-cx,y-cy),a=(Math.atan2(y-cy,x-cx)+Math.PI*2.5)%(Math.PI*2),s0=from+Math.PI/2;return d>=inner&&d<=outer+4&&a>=s0&&a<s0+sweep;});
+      ctx.globalAlpha=hover<0||hover===i?1:.55;
+      ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,radius,angle,angle+sweep);ctx.closePath();ctx.fillStyle=colors[i];ctx.fill();
+      ctx.strokeStyle="#111b2e";ctx.lineWidth=2;ctx.stroke();angle+=sweep;
+    });
+    ctx.globalAlpha=1;ctx.beginPath();ctx.arc(cx,cy,inner,0,Math.PI*2);ctx.fillStyle="#152139";ctx.fill();
+    ctx.textAlign="center";ctx.fillStyle="#91a0bb";ctx.font="600 11px system-ui";ctx.fillText(total<filteredRows().length?"TOP "+items.length:"TỔNG",cx,cy-7);
+    ctx.fillStyle="#edf3ff";ctx.font="800 19px system-ui";ctx.fillText(nf.format(total),cx,cy+17);
+    let labelAngle=-Math.PI/2;
+    items.forEach((item,i)=>{
+      const sweep=item.value/sum*Math.PI*2,mid=labelAngle+sweep/2;
+      if(sweep>=.3){
+        const r=outer*.76,x=cx+Math.cos(mid)*r,y=cy+Math.sin(mid)*r;
+        ctx.fillStyle="#fff";ctx.font="700 10px system-ui";ctx.textAlign="center";
+        ctx.fillText((item.value/sum*100).toFixed(1)+"%",x,y);
+      }
+      labelAngle+=sweep;
+    });
+  }else{
+    const left=mobilePad(w),right=18,top=15,bottom=31,plotW=w-left-right,plotH=h-top-bottom;
+    const max=Math.max(...items.map(x=>x.value),1),ticks=4,step=Math.ceil(max/ticks)||1,axisMax=step*ticks;
+    ctx.font="10px system-ui";ctx.textAlign="right";ctx.textBaseline="middle";
+    for(let i=0;i<=ticks;i++){
+      const val=step*i,y=top+plotH-(val/axisMax)*plotH;
+      ctx.strokeStyle="rgba(145,160,187,.18)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();
+      ctx.fillStyle="#91a0bb";ctx.fillText(nf.format(val),left-9,y);
+    }
+    const slot=plotW/items.length,gap=Math.min(mobile?Math.max(5,slot*.23):Math.max(9,slot*.22),mobile?15:24),barW=Math.max(4,slot-gap);
+    items.forEach((item,i)=>{
+      const bh=item.value/axisMax*plotH,x=left+i*slot+(slot-barW)/2,y=top+plotH-bh;
+      const grad=ctx.createLinearGradient(0,y,0,top+plotH);grad.addColorStop(0,colors[i]);grad.addColorStop(1,colors[i]+"88");
+      hits.push((px,py)=>px>=x&&px<=x+barW&&py>=Math.min(y,top+plotH-12)&&py<=h);
+      ctx.globalAlpha=hover<0||hover===i?1:.55;
+      ctx.fillStyle=grad;roundRect(ctx,x,y,barW,bh,Math.min(7,barW/3));
+      if(hover===i){ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=1.5;ctx.stroke();}
+      if(slot>22){
+        ctx.fillStyle="#dce7fa";ctx.font="10px system-ui";ctx.textAlign="center";ctx.textBaseline="bottom";
+        ctx.fillText(nf.format(item.value),x+barW/2,Math.max(10,y-4));
+      }
+      ctx.save();ctx.translate(x+barW/2,top+plotH+9);ctx.rotate(-Math.PI/5);ctx.fillStyle="#9cacc6";ctx.font=(mobile?"9px":"10px")+" system-ui";ctx.textAlign="right";ctx.textBaseline="middle";
+      ctx.fillText(String(i+1),0,0);ctx.restore();ctx.globalAlpha=1;
+    });
+  }
+  function mobilePad(width){return width<600?45:64;}
+}
+function roundRect(ctx,x,y,w,h,r){if(h<1)h=1;ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();ctx.fill();}
+function render(){
+  const rows=filteredRows(),allTotal=rows.length,agg=aggregate(rows),visible=agg.slice(0,topN());
+  updateTopLabels();
+  const topTotal=visible.reduce((a,x)=>a+x.value,0);
+  $("totalRequests").textContent=nf.format(allTotal);
+  $("uniqueIps").textContent=nf.format(new Set(rows.map(r=>r.ip)).size);
+  $("uniquePaths").textContent=nf.format(new Set(rows.map(r=>r.path)).size);
+  const ok=rows.filter(r=>r.ok).length;$("okRate").textContent=allTotal?(ok/allTotal*100).toFixed(1)+"%":"—";$("okSub").textContent=nf.format(ok)+" OK / "+nf.format(allTotal)+" request";
+  const labels=chartLabels(state.metric);$("chartTitle").textContent=(state.metric==="status"||!visible.length)?labels[0]:labels[0].replace("Top","Top "+visible.length);$("chartSubtitle").textContent=labels[1];
+  $("chartBadge").textContent=state.chart==="bar"?"BIỂU ĐỒ CỘT":"BIỂU ĐỒ TRÒN";
+  $("legendCount").textContent=visible.length+" mục hiển thị";
+  $("legend").innerHTML="";
+  visible.forEach((item,i)=>{
+    const color=state.metric==="status"?(item.name==="OK"?"#32c997":"#ff7185"):COLORS[i%COLORS.length];
+    const el=document.createElement("div");el.className="legend-item";
+    const sw=document.createElement("span");sw.className="swatch";sw.style.background=color;sw.style.color=color;
+    const name=document.createElement("span");name.className="legend-name";name.title=item.name;name.textContent=item.name;
+    const val=document.createElement("span");val.className="legend-value";val.textContent=state.chart==="pie"?(topTotal?((item.value/topTotal)*100).toFixed(1)+"%":"0%"):nf.format(item.value);
+    el.append(sw,name,val);$("legend").append(el);
+    el.addEventListener("pointerenter",()=>setHover(i));
+    el.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")setHover(-1);});
+    el.addEventListener("pointerdown",()=>setHover(i));
+  });
+  hover=-1;drawChart(visible,topTotal);
+  const period=state.time==="all"?"Toàn bộ thời gian":state.time==="today"?"Hôm nay":state.time==="24h"?"24 giờ gần nhất":state.time==="7d"?"7 ngày gần nhất":state.time==="30d"?"30 ngày gần nhất":"Khoảng tùy chỉnh";
+  $("fileSummary").textContent=state.files.length+" file • "+nf.format(state.rows.length)+" dòng hợp lệ • "+period;
+}
+async function renderWithBusy(title){
+  closePops();showBusy(title,"Đang áp dụng bộ lọc và dựng lại biểu đồ");
+  await new Promise(r=>setTimeout(r,90));
+  const started=Date.now();render();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  if(Date.now()-started<1000)await new Promise(r=>setTimeout(r,3000));
+  hideBusy();
+}
+function closePops(){$("settingsPop").classList.remove("open");$("filterPop").classList.remove("open");}
+function togglePop(id){const el=$(id),was=el.classList.contains("open");closePops();if(!was)el.classList.add("open");}
+$("settingsBtn").addEventListener("click",()=>togglePop("settingsPop"));
+$("filterBtn").addEventListener("click",()=>{syncControls();togglePop("filterPop");});
+document.addEventListener("click",e=>{if(!e.target.closest(".popover")&&!e.target.closest("#settingsBtn")&&!e.target.closest("#filterBtn"))closePops();});
+document.querySelectorAll('input[name="chartType"]').forEach(input=>input.addEventListener("change",async()=>{
+  if(input.value===state.chart)return;state.chart=input.value;syncControls();await renderWithBusy("Đang chuyển kiểu biểu đồ...");
+}));
+const checkedValue=n=>document.querySelector('input[name="'+n+'"]:checked').value;
+function markDraft(){
+  $("customDates").style.display=checkedValue("timePreset")==="custom"?"grid":"none";
+  $("filterPop").querySelectorAll(".option").forEach(el=>el.classList.toggle("active",el.querySelector("input").checked));
+}
+$("siteAll").addEventListener("change",()=>{document.querySelectorAll(".siteCheck").forEach(x=>x.checked=$("siteAll").checked);});
+document.querySelectorAll(".siteCheck").forEach(input=>input.addEventListener("change",()=>{$("siteAll").checked=document.querySelectorAll(".siteCheck:checked").length===SITE_HOSTS.length;}));
+document.querySelectorAll('input[name="metric"],input[name="timePreset"]').forEach(x=>x.addEventListener("change",markDraft));
+$("applyBtn").addEventListener("click",async()=>{
+  const sites=[...document.querySelectorAll(".siteCheck:checked")].map(x=>x.value);
+  const next={metric:checkedValue("metric"),sites,allSites:$("siteAll").checked,time:checkedValue("timePreset"),from:$("dateFrom").value,to:$("dateTo").value};
+  if(next.time==="custom"&&next.from&&next.to&&new Date(next.from)>new Date(next.to)){toast("Thời điểm bắt đầu không được lớn hơn thời điểm kết thúc.");return;}
+  if(Object.keys(next).every(k=>String(next[k])===String(state[k]))){closePops();return;}
+  Object.assign(state,next);syncControls();await renderWithBusy("Đang áp dụng bộ lọc...");
+});
+$("chartCanvas").addEventListener("pointermove",e=>setHover(hitTest(e)));
+$("chartCanvas").addEventListener("pointerdown",e=>setHover(hitTest(e)));
+$("chartCanvas").addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")setHover(-1);});
+document.addEventListener("pointerdown",e=>{if(e.target.id!=="chartCanvas"&&!e.target.closest(".legend-item"))setHover(-1);});
+$("chooseBtn").addEventListener("click",()=>$("fileInput").click());
+$("dropzone").addEventListener("click",e=>{if(e.target.id!=="chooseBtn")$("fileInput").click();});
+$("fileInput").addEventListener("change",e=>{readFiles(e.target.files);e.target.value="";});
+$("dropzone").addEventListener("dragover",e=>{e.preventDefault();$("dropzone").classList.add("dragover");});
+$("dropzone").addEventListener("dragleave",()=>$("dropzone").classList.remove("dragover"));
+$("dropzone").addEventListener("drop",e=>{e.preventDefault();$("dropzone").classList.remove("dragover");readFiles(e.dataTransfer.files);});
+$("newFilesBtn").addEventListener("click",()=>$("moreFilesInput").click());
+$("moreFilesInput").addEventListener("change",async e=>{
+  const added=Array.from(e.target.files);e.target.value="";if(!added.length)return;
+  const oldRows=state.rows.slice(),oldFiles=state.files.slice();
+  try{
+    showBusy("Đang thêm CSV...","Đang kiểm tra các file mới");
+    const newRows=[],newNames=[],texts=new Set(state.texts);let skipped=0;
+    for(const f of added){if(!/\.csv$/i.test(f.name))throw new Error(f.name+": Chỉ chấp nhận file .csv.");const text=await f.text();if(texts.has(text)){skipped++;continue;}newRows.push(...validateAndRead(text,f.name));newNames.push(f.name);texts.add(text);}
+    state.rows=oldRows.concat(newRows);state.files=oldFiles.concat(newNames);state.texts=texts;
+    await renderWithBusy("Đang tổng hợp dữ liệu...");
+    if(skipped)toast("Đã bỏ qua "+skipped+" file trùng nội dung.");
+  }catch(err){state.rows=oldRows;state.files=oldFiles;hideBusy();toast(err.message);}
+});
+$("resetBtn").addEventListener("click",()=>{
+  state.rows=[];state.files=[];$("dashboard").style.display="none";$("uploadView").style.display="grid";$("uploadError").style.display="none";closePops();
+});
+window.addEventListener("resize",()=>{if(state.rows.length&&!$("busy").classList.contains("show"))render();});
+})();
+</script>
+</body>
+</html>
